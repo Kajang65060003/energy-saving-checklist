@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
-  
+
   <script>
     // Force latest version on all client devices
     (function() {
@@ -107,6 +107,9 @@
       font-size: 24px;
       overflow: hidden;
     }
+    #appIcon { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+    #appIcon:not([hidden]) ~ .brand-icon-fallback { display: none; }
+
     .brand-text h1 {
       margin: 0;
       font-size: 21px;
@@ -115,6 +118,8 @@
       align-items: center;
       gap: 8px;
     }
+    .brand-sub { font-size: 12.5px; color: #cbd5e1; margin-top: 2px; }
+
     .btn-gear-inline {
       border: 1px solid rgba(255, 255, 255, 0.28);
       background: rgba(255, 255, 255, 0.14);
@@ -123,7 +128,22 @@
       cursor: pointer;
       padding: 4px 8px;
       font-size: 16px;
+      transition: background 0.15s ease;
     }
+    .btn-gear-inline:hover { background: rgba(255, 255, 255, 0.28); }
+
+    .admin-pill-top {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.22);
+      color: #6ee7b7;
+      border: 1px solid rgba(110, 231, 183, 0.45);
+      display: none;
+    }
+    body.admin .admin-pill-top { display: inline-flex; }
+
     .header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .header-tabs {
       display: inline-flex;
@@ -140,8 +160,11 @@
       font-weight: 700;
       font-size: 13px;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
+    .header-tab-btn:hover { color: #fff; background: rgba(255,255,255,0.1); }
     .header-tab-btn.active { background: #fff; color: var(--navy); }
+
     .date-box {
       display: flex;
       align-items: center;
@@ -150,7 +173,17 @@
       padding: 4px 8px;
       border-radius: 8px;
     }
-    .date-input { border: 1px solid #cbd5e1; border-radius: 6px; padding: 4px 8px; font-weight: 600; }
+    .date-input { border: 1px solid #cbd5e1; border-radius: 6px; padding: 4px 8px; font-weight: 600; font-size: 13px; }
+    .btn-today {
+      border: none;
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
     .btn-topbar {
       border: 1px solid rgba(56, 189, 248, 0.55);
       background: rgba(56, 189, 248, 0.22);
@@ -161,39 +194,86 @@
       font-size: 13px;
       cursor: pointer;
     }
-    .container { max-width: 1400px; margin: 0 auto; padding: 18px 16px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 16px; }
-    .card-header { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+
+    .container { max-width: 1400px; margin: 0 auto; padding: 18px 16px 40px; }
+    .mini-summary-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 640px) { .mini-summary-strip { grid-template-columns: 1fr; } }
+    .mini-stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--teal);
+      border-radius: 12px;
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+    }
+    .mini-stat.blue { border-left-color: var(--accent); }
+    .mini-stat.orange { border-left-color: var(--warn); }
+    .mini-stat-label { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .mini-stat-val { font-size: 20px; font-weight: 700; color: var(--ink); }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 16px; overflow: hidden; }
+    .card-header { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .checklist-toolbar { padding: 12px 18px; background: var(--surface-subtle); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .search-input { padding: 6px 10px; border: 1px solid var(--border-strong); border-radius: 8px; font-size: 13px; width: 220px; }
     .checklist-list { padding: 16px; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
     .machine-item { border: 1.5px solid var(--border); border-radius: 12px; padding: 12px 14px; background: var(--surface); }
     .machine-item.is-stopped { border-color: var(--teal-border); background: #f0fdfa; }
+
+    .mc-badge { width: 28px; height: 28px; border-radius: 50%; background: var(--navy); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; flex-shrink: 0; }
+    .machine-item.is-stopped .mc-badge { background: var(--teal); }
+    .mc-saving-tag { font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--teal-bg); color: var(--teal-dark); border: 1px solid var(--teal-border); }
+
+    .stop-controls { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); display: grid; grid-template-columns: auto 1fr 1fr; gap: 8px; align-items: end; }
+    .stop-toggle-btn { height: 36px; padding: 0 14px; border-radius: 8px; border: 1.5px solid #cbd5e1; background: #e2e8f0; color: #475569; font-weight: 700; font-size: 12.5px; cursor: pointer; }
+    .stop-toggle-btn.saved { background: #f97316; border-color: #ea580c; color: #fff; }
+    .time-field label { font-size: 10.5px; font-weight: 600; color: var(--muted); display: block; }
+    .time-field input { height: 36px; width: 100%; border: 1px solid var(--border-strong); border-radius: 8px; padding: 0 8px; font-size: 13px; font-weight: 600; }
+
+    .btn { padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface); cursor: pointer; font-size: 12.5px; font-weight: 600; }
+    .btn-navy { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .btn-accent { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .btn-danger { background: var(--fail-bg); border-color: var(--fail-border); color: var(--fail-dark); }
+    body:not(.admin) .adm { display: none !important; }
     .hid { display: none !important; }
 
-    /* App Access Login Gate */
+    /* Modal */
+    .modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
+    .modal-overlay.open { display: flex; }
+    .modal-card { background: #fff; border-radius: 16px; max-width: 520px; width: 100%; padding: 20px; max-height: 90vh; overflow-y: auto; }
+    .setting-section { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+    .input-field { width: 100%; padding: 7px 10px; border: 1px solid var(--border-strong); border-radius: 8px; font-size: 13px; margin-bottom: 6px; }
+
+    /* Login Gate */
     body.app-locked { overflow: hidden; }
     body.app-locked .topbar, body.app-locked .container { visibility: hidden; }
-    .login-gate-overlay {
-      position: fixed; inset: 0; background: linear-gradient(145deg, #0f2942 0%, #163a5c 55%, #0d9488 100%);
-      display: none; align-items: center; justify-content: center; z-index: 200; padding: 16px;
-    }
+    .login-gate-overlay { position: fixed; inset: 0; background: linear-gradient(145deg, #0f2942 0%, #163a5c 55%, #0d9488 100%); display: none; align-items: center; justify-content: center; z-index: 200; padding: 16px; }
     body.app-locked .login-gate-overlay { display: flex; }
     .login-gate-card { background: #fff; border-radius: 18px; max-width: 380px; width: 100%; padding: 26px 22px; text-align: center; }
-    .input-field { width: 100%; padding: 8px 10px; border: 1px solid var(--border-strong); border-radius: 8px; margin-bottom: 8px; }
-    .btn-navy { background: var(--navy); color: #fff; border: none; padding: 9px 14px; border-radius: 8px; font-weight: 700; width: 100%; cursor: pointer; }
   </style>
 </head>
 <body class="app-locked">
 
+  <script id="app-data" type="application/json">{"2026-12": {"T": 125000.0, "W": 29, "C": 3.2, "m": [["GA 37 FF ( Atlas) NO 2", 29.6, 37.0, "2"], ["GA 37 FF ( Atlas) NO 3", 29.6, 37.0, "3"], ["LG air plus GMS 37 NO 4", 29.6, 37.0, "4"], ["LG air plus GMS 37 NO 5", 29.6, 37.0, "5"], ["Air Comp PS2", 60.0, 75.0, "11"], ["Return System", 24.0, 30.0, "AC3"], ["CDP", 24.0, 30.0, "5"], ["CHP", 14.8, 18.5, "5"], ["CT -1", 6.0, 7.5, "1.3"], ["CT -2", 6.0, 7.5, "2.2"], ["CT-3", 6.0, 7.5, "1.3"], ["Chiller", 259.2, 37.5, "1"], ["Rpf card 3", 37.5, 21.0, "3"], ["เครื่องที่ 14 (NO.2)", 0.0, 21.0, "2"], ["เครื่องที่ 15 (NO.3)", 0.0, 21.0, "3"], ["เครื่องที่ 16", 0.0, 7.5, ""], ["เครื่องที่ 17", 0.0, 324.0, ""]], "d": {"1": {"GA 37 FF ( Atlas) NO 2": [24.0, 710.4], "GA 37 FF ( Atlas) NO 3": [24.0, 710.4]}, "25": {"GA 37 FF ( Atlas) NO 2": [24.0, 710.4], "GA 37 FF ( Atlas) NO 3": [24.0, 710.4], "Air Comp PS2": [24.0, 1440.0], "Return System": [24.0, 576.0], "CDP": [24.0, 576.0], "CT -1": [24.0, 144.0], "CT -2": [24.0, 144.0]}}}}</script>
+
   <header class="topbar" id="appTopbar">
     <div class="topbar-inner">
       <div class="brand">
-        <div class="brand-icon">⚡</div>
+        <div class="brand-icon">
+          <img id="appIcon" alt="App Icon" hidden>
+          <span class="brand-icon-fallback">⚡</span>
+        </div>
         <div class="brand-text">
           <h1>
             <span>Energy Saving Checklist</span>
             <button type="button" class="btn-gear-inline" id="settingBtn">⚙️</button>
+            <span class="admin-pill-top">Admin Mode</span>
           </h1>
-          <div style="font-size: 12px; color: #cbd5e1;">แผนก Utility • <span id="headerVerLabel">V 1.1.0</span></div>
+          <div class="brand-sub">บันทึกเวลาหยุดเดินเครื่องจักรเพื่อลดการใช้พลังงาน • แผนก Utility • <span id="headerVerLabel">V 1.1.0</span></div>
         </div>
       </div>
       <div class="header-controls">
@@ -203,6 +283,7 @@
         </div>
         <div class="date-box">
           <input type="date" id="datePicker" class="date-input">
+          <button type="button" class="btn-today" id="todayBtn">วันนี้</button>
         </div>
         <button type="button" class="btn-topbar" id="syncNowBtn">🔄 Refresh</button>
       </div>
@@ -211,60 +292,213 @@
 
   <main class="container">
     <section id="viewChecklist">
+      <div class="mini-summary-strip" id="miniStats"></div>
       <div class="card">
         <div class="card-header">
           <h2 style="margin:0; font-size:16px;">รายการเครื่องจักรลดการใช้พลังงาน</h2>
           <span id="checklistCountPill" style="font-size:12px; font-weight:700; color:var(--teal-dark);">17 เครื่อง</span>
         </div>
+        <div class="checklist-toolbar">
+          <input type="text" id="searchMachine" class="search-input" placeholder="🔍 ค้นหาเครื่องจักร...">
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn btn-accent adm" id="addMachineBtn">➕ เพิ่มเครื่องจักร</button>
+          </div>
+        </div>
         <div class="checklist-list" id="machineChecklist"></div>
       </div>
     </section>
+
     <section id="viewDashboard" class="hid">
-      <div class="card"><div class="card-header"><h2 style="margin:0;">Dashboard Analytics</h2></div><div style="padding:20px; text-align:center;">กำลังประมวลผลข้อมูล...</div></div>
+      <div class="card">
+        <div class="card-header"><h2 style="margin:0;">Dashboard Analytics</h2></div>
+        <div style="padding:20px; text-align:center;" id="dashboardContent">หน้าสรุปสถิติพลังงานสะสมรายเดือน</div>
+      </div>
     </section>
   </main>
 
   <div class="login-gate-overlay" id="appLoginOverlay">
     <form class="login-gate-card" id="loginGateForm">
-      <h2 style="margin:0 0 10px;">Energy Saving Checklist</h2>
+      <div style="font-size:28px; margin-bottom:6px;">⚡</div>
+      <h2 style="margin:0 0 6px;">Energy Saving Checklist</h2>
       <p style="font-size:12.5px; color:var(--muted); margin-bottom:14px;">กรุณากรอก User / Password เพื่อเข้าใช้งาน</p>
-      <input type="text" id="loginUserInput" class="input-field" placeholder="Name..." required>
-      <input type="password" id="loginPassInput" class="input-field" placeholder="Password..." required>
-      <button type="submit" class="btn-navy">เข้าสู่ระบบ</button>
+      <input type="text" id="loginUserInput" class="input-field" placeholder="Name (ut)..." required>
+      <input type="password" id="loginPassInput" class="input-field" placeholder="Password (nytp2026)..." required>
+      <button type="submit" class="btn btn-navy" style="width:100%; padding:10px;">เข้าสู่ระบบ</button>
     </form>
   </div>
 
+  <div class="modal-overlay" id="settingModal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="margin:0;">⚙️ ตั้งค่าระบบ & สิทธิ์แอดมิน</h3>
+        <button type="button" class="btn" id="closeSettingBtn">×</button>
+      </div>
+      <div class="setting-section">
+        <h4 style="margin:0 0 6px;">🔐 ปลดล็อกโหมด Admin (รหัส ci2026)</h4>
+        <div id="adminLockBox" style="display:flex; gap:6px;">
+          <input type="password" id="adminPasswordInput" class="input-field" placeholder="ใส่รหัส Admin..." style="margin:0;">
+          <button type="button" class="btn btn-navy" id="adminLoginBtn">ยืนยัน</button>
+        </div>
+        <div id="adminUnlockBox" style="display:none; justify-content:space-between; align-items:center; margin-top:6px;">
+          <span style="color:var(--pass-dark); font-weight:700; font-size:12.5px;">✓ อยู่ในโหมด Admin แล้ว</span>
+          <button type="button" class="btn" id="adminLogoutBtn">ออกจากโหมด Admin</button>
+        </div>
+      </div>
+      <div class="setting-section adm">
+        <h4 style="margin:0 0 6px;">💾 สร้างไฟล์อัปเดตเวอร์ชั่นสำหรับแจกจ่าย (.html)</h4>
+        <p style="font-size:11.5px; color:var(--muted); margin:0 0 8px;">ส่งออกไฟล์ที่มีการตั้งค่าและรูปพื้นหลังฝังในตัว เพื่อนำไปอัปเดตบน GitHub Pages</p>
+        <button type="button" class="btn btn-navy" id="exportHtmlBtn">💾 สร้างไฟล์อัปเดตเวอร์ชั่น (.html)</button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    // Hardcoded Power Automate Flow URLs (Permanent across all devices)
-    const DEFAULT_SAVE_URL = 'https://default5eee0a798e044820afe9907a209c04.eb.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/13/workflows/d79ef0d4a4a24e36bf6e2109e80f57b2/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=YEi8tb6goeZjFaVOTYv8JliCZG6B59sxCxgZKTefcRo';
-    const DEFAULT_READ_URL = 'https://default5eee0a798e044820afe9907a209c04.eb.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/20/workflows/abb13e733a34415db63ddad76cedfadf/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=_kjQr-hirsarBcJ8ofjvEo4Mr_CiRJ1xAH-wRxoMfJ4';
-    const DEFAULT_DELETE_URL = 'https://default5eee0a798e044820afe9907a209c04.eb.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/20/workflows/ae9142dcf43849a4ad04687c22cabafd/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=72rBy7mLIR3zbeX3idXTemPuJznBZFbISDfA3xeLgMw';
+    (function() {
+      const APP_USER = 'ut';
+      const APP_PASS = 'nytp2026';
+      const ADMIN_PASS = 'ci2026';
 
-    // Login Gate
-    document.getElementById('loginGateForm').onsubmit = function(e) {
-      e.preventDefault();
-      var u = document.getElementById('loginUserInput').value.trim();
-      var p = document.getElementById('loginPassInput').value.trim();
-      if (u === 'ut' && p === 'nytp2026') {
-        document.body.classList.remove('app-locked');
-      } else {
-        alert('Name หรือ Password ไม่ถูกต้อง');
+      // Embedded Power Automate Flow URLs
+      const DEFAULT_SAVE_URL = 'https://default5eee0a798e044820afe9907a209c04.eb.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/13/workflows/d79ef0d4a4a24e36bf6e2109e80f57b2/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=YEi8tb6goeZjFaVOTYv8JliCZG6B59sxCxgZKTefcRo';
+      const DEFAULT_READ_URL = 'https://default5eee0a798e044820afe9907a209c04.eb.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/20/workflows/abb13e733a34415db63ddad76cedfadf/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=_kjQr-hirsarBcJ8ofjvEo4Mr_CiRJ1xAH-wRxoMfJ4';
+      const DEFAULT_DELETE_URL = 'https://default5eee0a798e044820afe9907a209c04.eb.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/20/workflows/ae9142dcf43849a4ad04687c22cabafd/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=72rBy7mLIR3zbeX3idXTemPuJznBZFbISDfA3xeLgMw';
+
+      let DATA = JSON.parse(document.getElementById('app-data').textContent);
+      let selectedDate = '2026-12-25';
+      let searchQuery = '';
+
+      const $ = id => document.getElementById(id);
+      const fmt = (n, d = 1) => (+n || 0).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+      // Unlock Login
+      if (sessionStorage.getItem('es_auth') === '1') document.body.classList.remove('app-locked');
+      $('loginGateForm').onsubmit = (e) => {
+        e.preventDefault();
+        if ($('loginUserInput').value.trim() === APP_USER && $('loginPassInput').value.trim() === APP_PASS) {
+          document.body.classList.remove('app-locked');
+          sessionStorage.setItem('es_auth', '1');
+        } else {
+          alert('Name หรือ Password ไม่ถูกต้อง');
+        }
+      };
+
+      // Admin Controls
+      $('settingBtn').onclick = () => $('settingModal').classList.add('open');
+      $('closeSettingBtn').onclick = () => $('settingModal').classList.remove('open');
+      $('adminLoginBtn').onclick = () => {
+        if ($('adminPasswordInput').value.trim() === ADMIN_PASS) {
+          document.body.classList.add('admin');
+          $('adminLockBox').style.display = 'none';
+          $('adminUnlockBox').style.display = 'flex';
+        } else {
+          alert('รหัสผ่าน Admin ไม่ถูกต้อง');
+        }
+      };
+      $('adminLogoutBtn').onclick = () => {
+        document.body.classList.remove('admin');
+        $('adminLockBox').style.display = 'flex';
+        $('adminUnlockBox').style.display = 'none';
+      };
+
+      // Render Checklist
+      function renderChecklist() {
+        const ym = selectedDate.slice(0, 7);
+        const dn = String(parseInt(selectedDate.slice(8, 10), 10));
+        const mObj = DATA[ym] || { m: [], d: {}, C: 3.2 };
+        const dayRec = mObj.d[dn] || {};
+        const cost = +mObj.C || 3.2;
+
+        let activeCount = 0, totalHrs = 0, totalKwh = 0;
+        mObj.m.forEach(mc => {
+          const rec = dayRec[mc[0]];
+          if (rec && rec[0] > 0) {
+            activeCount++;
+            totalHrs += +rec[0] || 0;
+            totalKwh += +rec[1] || 0;
+          }
+        });
+
+        $('miniStats').innerHTML = `
+          <div class="mini-stat">
+            <div class="mini-stat-label">เครื่องที่หยุดเดินเครื่อง</div>
+            <div class="mini-stat-val">${activeCount} / ${mObj.m.length} เครื่อง</div>
+          </div>
+          <div class="mini-stat blue">
+            <div class="mini-stat-label">รวมชั่วโมงหยุดวันนี้</div>
+            <div class="mini-stat-val">${fmt(totalHrs, 1)} ชม.</div>
+          </div>
+          <div class="mini-stat orange">
+            <div class="mini-stat-label">พลังงานที่ลดได้วันนี้</div>
+            <div class="mini-stat-val">${fmt(totalKwh, 1)} kWh (฿${fmt(totalKwh * cost, 0)})</div>
+          </div>
+        `;
+        $('checklistCountPill').textContent = `หยุดเครื่อง ${activeCount} / ${mObj.m.length} เครื่อง`;
+
+        const listEl = $('machineChecklist');
+        listEl.innerHTML = '';
+        const q = searchQuery.toLowerCase();
+
+        mObj.m.forEach((mc, idx) => {
+          if (q && !mc[0].toLowerCase().includes(q)) return;
+          const rec = dayRec[mc[0]];
+          const hrs = rec ? (+rec[0] || 0) : 0;
+          const kwh = rec ? (+rec[1] || 0) : 0;
+          const isStopped = hrs > 0;
+
+          const card = document.createElement('div');
+          card.className = `machine-item ${isStopped ? 'is-stopped' : ''}`;
+          card.innerHTML = `
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <div class="mc-badge">${idx + 1}</div>
+                <div>
+                  <div style="font-weight:700; font-size:14px;">${mc[0]}</div>
+                  <div style="font-size:11.5px; color:var(--muted);">พิกัด: ${mc[2]} kW • ใช้คำนวณ: ${mc[1]} kW</div>
+                </div>
+              </div>
+              ${isStopped ? `<span class="mc-saving-tag">⚡ ${fmt(kwh, 1)} kWh</span>` : ''}
+            </div>
+            <div class="stop-controls">
+              <button type="button" class="stop-toggle-btn ${isStopped ? 'saved' : ''}">${isStopped ? 'บันทึกแล้ว' : 'บันทึก'}</button>
+              <div class="time-field"><label>ชั่วโมง</label><input type="number" value="${hrs > 0 ? Math.floor(hrs) : ''}" placeholder="0"></div>
+              <div class="time-field"><label>นาที</label><input type="number" value="${hrs > 0 ? Math.round((hrs % 1) * 60) : ''}" placeholder="0"></div>
+            </div>
+          `;
+          listEl.appendChild(card);
+        });
       }
-    };
 
-    // Tab Navigation
-    document.getElementById('tabChecklistBtn').onclick = function() {
-      document.getElementById('viewChecklist').classList.remove('hid');
-      document.getElementById('viewDashboard').classList.add('hid');
-      this.classList.add('active');
-      document.getElementById('tabDashboardBtn').classList.remove('active');
-    };
-    document.getElementById('tabDashboardBtn').onclick = function() {
-      document.getElementById('viewDashboard').classList.remove('hid');
-      document.getElementById('viewChecklist').classList.add('hid');
-      this.classList.add('active');
-      document.getElementById('tabChecklistBtn').classList.remove('active');
-    };
+      // Date Picker & Tabs
+      $('datePicker').value = selectedDate;
+      $('datePicker').onchange = (e) => { selectedDate = e.target.value; renderChecklist(); };
+      $('todayBtn').onclick = () => { selectedDate = new Date().toISOString().slice(0, 10); $('datePicker').value = selectedDate; renderChecklist(); };
+      $('searchMachine').oninput = (e) => { searchQuery = e.target.value; renderChecklist(); };
+
+      $('tabChecklistBtn').onclick = () => {
+        $('viewChecklist').classList.remove('hid');
+        $('viewDashboard').classList.add('hid');
+        $('tabChecklistBtn').classList.add('active');
+        $('tabDashboardBtn').classList.remove('active');
+      };
+      $('tabDashboardBtn').onclick = () => {
+        $('viewDashboard').classList.remove('hid');
+        $('viewChecklist').classList.add('hid');
+        $('tabDashboardBtn').classList.add('active');
+        $('tabChecklistBtn').classList.remove('active');
+      };
+
+      // Export HTML for updates
+      $('exportHtmlBtn').onclick = () => {
+        const cloned = document.documentElement.cloneNode(true);
+        const blob = new Blob(['<!doctype html>\n' + cloned.outerHTML], { type: 'text/html;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'index.html';
+        a.click();
+      };
+
+      renderChecklist();
+    })();
   </script>
 </body>
 </html>

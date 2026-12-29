@@ -3,11 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <!-- ป้องกันเบราว์เซอร์จำแคชเก่า เพื่อให้อุปกรณ์ทุกเครื่องได้รับเวอร์ชันล่าสุดเสมอ -->
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <!-- ป้องกันแคชระดับเบราว์เซอร์และ CDN -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate, max-age=0">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <title>Energy Saving Checklist — Utility Department</title>
+
+  <!-- สคริปต์บังคับให้อุปกรณ์ทุกเครื่องอัปเดตเวอร์ชันล่าสุดทันทีโดยอัตโนมัติ -->
+  <script>
+    (function () {
+      var LATEST_VER = '1.1.0';
+      var params = new URLSearchParams(window.location.search);
+      if (params.get('v') !== LATEST_VER) {
+        params.set('v', LATEST_VER);
+        window.location.replace(window.location.pathname + '?' + params.toString());
+      }
+    })();
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1412,14 +1425,13 @@
         const installedVer = localStorage.getItem(STORAGE_CLIENT_VER);
         if (installedVer !== APP_VERSION) {
           localStorage.setItem(STORAGE_CLIENT_VER, APP_VERSION);
-          // หากเป็นเวอร์ชันใหม่ ให้เคลียร์แคชชั่วคราวเพื่อให้โหลดข้อมูลถูกต้อง
           if (installedVer && 'caches' in window) {
             caches.keys().then(names => names.forEach(name => caches.delete(name)));
           }
         }
       } catch (e) {}
 
-      // เช็กไฟล์ index.html บนเซิร์ฟเวอร์แบบเงียบๆ ทุก 60 วินาทีเพื่อโหลดเวอร์ชันใหม่อัตโนมัติเมื่อแอดมินอัปเดต
+      // เช็กไฟล์ index.html บนเซิร์ฟเวอร์แบบเงียบๆ ทุก 30 วินาทีเพื่อโหลดเวอร์ชันใหม่อัตโนมัติเมื่อแอดมินอัปเดต
       setInterval(async () => {
         try {
           const res = await fetch('index.html?_=' + Date.now(), { cache: 'no-store' });
@@ -1432,7 +1444,7 @@
             }
           }
         } catch (e) {}
-      }, 60000);
+      }, 30000);
 
       function unlockApp() {
         document.body.classList.remove('app-locked');

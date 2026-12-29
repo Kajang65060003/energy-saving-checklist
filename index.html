@@ -902,6 +902,24 @@
         </div>
       </div>
 
+      <!-- 1. อัปเดตเวอร์ชั่นแอปทุกอุปกรณ์ -->
+      <div class="setting-section adm">
+        <h4>🚀 อัปเดตเวอร์ชั่นแอปทุกอุปกรณ์ (Admin)</h4>
+        <p>เวอร์ชั่นของไฟล์นี้: <b id="currentFileVerText">V 1.1.0</b> — กำหนดเลขเวอร์ชั่นและประกาศแจ้งเตือนทุกเครื่อง</p>
+        <input type="text" id="verNumInput" class="input-field" placeholder="เลขเวอร์ชั่น เช่น 1.1.1" value="1.1.0">
+        <input type="text" id="verNoteInput" class="input-field" placeholder="รายละเอียดการอัปเดต" value="อัปเดตเวอร์ชั่น V1.1.0">
+        <input type="url" id="verUrlInput" class="input-field" placeholder="ลิงก์แอปใหม่ เช่น https://..." value="https://kajang65060003.github.io/energy-saving-checklist/?v=1.1.0">
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+          <button type="button" class="btn btn-navy" id="announceVerBtn">📢 ประกาศอัปเดตไปยังทุกอุปกรณ์</button>
+          <button type="button" class="btn" id="clearVerBtn">ล้างแจ้งเตือนเวอร์ชั่น</button>
+        </div>
+        <div style="padding-top:8px; border-top:1px dashed var(--border); display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+          <span id="announcedVerStatus" style="font-size:11.5px; color:var(--muted);">เวอร์ชั่นล่าสุดที่ประกาศไว้: V 1.1.0</span>
+          <button type="button" class="btn btn-teal" id="exportVerFileBtn">💾 สร้างไฟล์อัปเดตเวอร์ชั่น (.html)</button>
+        </div>
+      </div>
+
+      <!-- 2. Power Automate Flow URLs -->
       <div class="setting-section adm">
         <h4>⚡ Power Automate Flow URLs (SharePoint)</h4>
         <p>เชื่อมต่อ Flow บันทึก ดึงข้อมูล และลบข้อมูล (ค่าเริ่มต้นถูกฝังไว้แล้ว)</p>
@@ -917,8 +935,48 @@
         </div>
       </div>
 
+      <!-- 3. ภาพพื้นหลังแถบหัวข้อด้านบน -->
+      <div class="setting-section adm">
+        <h4>🖼️ ภาพพื้นหลังแถบหัวข้อด้านบน (Admin)</h4>
+        <p>อัปโหลดรูปภาพเพื่อแสดงเป็นพื้นหลังของแถบหัวข้อด้านบน</p>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <input type="file" id="headerBgFile" accept="image/*" style="font-size:12.5px; flex:1; min-width:160px;">
+          <button type="button" class="btn btn-danger" id="clearHeaderBgBtn" style="font-size:12px;">ล้างภาพแถบหัวข้อ</button>
+        </div>
+        <div id="headerBgStatus" style="font-size:11.5px; color:var(--muted); margin-top:6px;">กำลังใช้สีพื้นหลังเริ่มต้นของแถบหัวข้อ</div>
+      </div>
+
+      <!-- 4. พื้นหลังแอป (สี / รูปภาพ / วิดีโอ) -->
+      <div class="setting-section adm">
+        <h4>🎨 พื้นหลังแอป (สี / รูปภาพ / วิดีโอ - Admin)</h4>
+        <p>เลือกสีพื้นหลัง หรืออัปโหลดไฟล์รูปภาพ (JPG, PNG, WEBP, GIF) หรือวิดีโอ (MP4, WEBM) เพื่อใช้เป็นพื้นหลัง</p>
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+          <label for="bgPick" style="font-size:12.5px; font-weight:600; color:var(--ink);">สีพื้นหลัง:</label>
+          <input type="color" id="bgPick" value="#f1f5f9" style="width:42px; height:32px; border:1px solid var(--border-strong); border-radius:6px; padding:2px; cursor:pointer; background:#fff;">
+          <button type="button" class="btn" id="bgResetBtn" style="font-size:12px;">คืนค่าสีเดิม</button>
+          <button type="button" class="btn btn-accent" id="refreshBgBtn" style="font-size:12px;">🔄 รีเฟรชพื้นหลัง</button>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <input type="file" id="appBgMediaFile" accept="image/*,video/mp4,video/webm" style="font-size:12.5px; flex:1; min-width:160px;">
+          <button type="button" class="btn btn-danger" id="clearAppBgMediaBtn" style="font-size:12px;">🗑️ ล้างรูป/วิดีโอ</button>
+        </div>
+        <div id="appBgMediaStatus" style="font-size:11.5px; color:var(--muted); margin-top:6px;">ยังไม่ได้เลือกรูปหรือวิดีโอพื้นหลัง</div>
+      </div>
+
+      <!-- 5. ลบข้อมูลตามวันที่ -->
+      <div class="setting-section adm">
+        <h4>🗑️ ลบข้อมูลตามวันที่ (SharePoint &amp; ในเครื่อง)</h4>
+        <p>เลือกวันที่ต้องการลบข้อมูลออกจาก SharePoint List และในเครื่องนี้ (กด 2 ครั้งเพื่อยืนยัน)</p>
+        <div class="input-row">
+          <input type="date" id="deleteSpDate" class="input-field">
+          <button type="button" class="btn btn-danger" id="deleteSpBtn" style="white-space:nowrap;">🗑️ ลบข้อมูลวันที่เลือก</button>
+        </div>
+      </div>
+
+      <!-- 6. พารามิเตอร์ & สูตรคำนวณกำลังไฟ -->
       <div class="setting-section adm">
         <h4>📊 พารามิเตอร์ &amp; สูตรคำนวณกำลังไฟประจำเดือน</h4>
+        <p>ปรับค่าเป้าหมาย (Target), จำนวนวันทำงาน, ค่าไฟต่อหน่วย และสูตร % กำลังไฟที่ใช้คำนวณ</p>
         <div class="param-grid">
           <div class="editor-field">
             <label for="paramT">Target (kWh/เดือน)</label>
@@ -933,10 +991,20 @@
             <input type="number" id="paramC" step="0.1" min="0">
           </div>
         </div>
+        <div style="margin-top:10px; padding-top:10px; border-top:1px dashed var(--border); display:flex; align-items:end; gap:8px; flex-wrap:wrap;">
+          <div class="editor-field" style="flex:1; min-width:140px;">
+            <label for="paramPct">สูตรกำลังไฟ (% ของพิกัดเต็ม)</label>
+            <input type="number" id="paramPct" step="1" min="1" max="100" value="80">
+          </div>
+          <button type="button" class="btn btn-navy" id="applyPctBtn" style="height:34px;">คำนวณใหม่ทุกเครื่อง</button>
+        </div>
+        <div id="formulaPreview" style="font-size:11.5px; color:var(--muted); margin-top:6px;">สูตร: กำลังไฟที่ใช้คำนวณ = พิกัดเต็ม (KW 100%) × 80%</div>
       </div>
 
+      <!-- 7. จัดการรายชื่อผู้บันทึก -->
       <div class="setting-section adm">
         <h4>👥 จัดการรายชื่อผู้บันทึก</h4>
+        <p>เพิ่ม ลบ หรือแก้ไขรายชื่อผู้บันทึกสำหรับตัวกรองในหน้า Record</p>
         <div class="admin-insp-list" id="adminInspectorList"></div>
         <div class="input-row">
           <input type="text" id="newInspectorInput" class="input-field" placeholder="พิมพ์ชื่อผู้บันทึกใหม่...">
@@ -944,24 +1012,23 @@
         </div>
       </div>
 
+      <!-- 8. ไอคอนแอป & ดาวน์โหลดข้อมูล CSV -->
       <div class="setting-section adm">
-        <h4>🎨 พื้นหลังแอป &amp; 🖼️ ไอคอนแอป</h4>
+        <h4>🖼️ ไอคอนแอป &amp; 📥 ดาวน์โหลดข้อมูล (CSV)</h4>
+        <p>อัปโหลดรูปไอคอนแอปที่มุมซ้ายบน หรือส่งออกข้อมูลเป็นไฟล์ CSV</p>
         <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
-          <label for="bgPick" style="font-size:12.5px; font-weight:600;">สีพื้นหลัง:</label>
-          <input type="color" id="bgPick" value="#f1f5f9" style="width:42px; height:32px; border:1px solid var(--border-strong); border-radius:6px; cursor:pointer;">
-          <button type="button" class="btn" id="bgResetBtn">คืนค่าสีเดิม</button>
-          <button type="button" class="btn btn-accent" id="refreshBgBtn">🔄 รีเฟรชพื้นหลัง</button>
+          <img id="iconPreview" alt="ตัวอย่างไอคอน" hidden style="width:44px; height:44px; border-radius:10px; object-fit:cover; border:1px solid var(--border-strong); background:#0f2942;">
+          <input type="file" id="iconFile" accept="image/*" style="font-size:12.5px; flex:1; min-width:160px;">
+          <button type="button" class="btn" id="iconResetBtn" style="font-size:12px;">คืนค่าไอคอนเดิม</button>
         </div>
-        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
-          <input type="file" id="appBgMediaFile" accept="image/*,video/mp4,video/webm" style="font-size:12.5px; flex:1;">
-          <button type="button" class="btn btn-danger" id="clearAppBgMediaBtn">ล้างรูป/วิดีโอ</button>
-        </div>
+        <button type="button" class="btn btn-navy" id="csvModalBtn">📥 ดาวน์โหลด CSV</button>
       </div>
 
+      <!-- 9. คืนค่าข้อมูลตั้งต้น -->
       <div class="setting-section adm">
-        <h4>💾 สร้างไฟล์อัปเดตเวอร์ชั่นสำหรับแจกจ่าย (.html)</h4>
-        <p>ส่งออกไฟล์ที่มีการตั้งค่าฝังในตัว เพื่อนำไป Commit ทับบน GitHub Pages</p>
-        <button type="button" class="btn btn-teal" id="exportVerFileBtn" style="width:100%; justify-content:center; padding:10px;">💾 สร้างไฟล์อัปเดตเวอร์ชั่น (.html)</button>
+        <h4>🔄 คืนค่าข้อมูลตั้งต้น</h4>
+        <p>รีเซ็ตข้อมูลเครื่องจักรและประวัติทั้งหมดกลับไปเป็นค่าเริ่มต้นจากไฟล์ Energy Saving</p>
+        <button type="button" class="btn btn-danger" id="resetAllDataBtn">คืนค่าข้อมูลตั้งต้นทั้งหมด</button>
       </div>
     </div>
   </div>
@@ -986,23 +1053,47 @@
       const APP_USER = 'ut';
       const APP_PASS = 'nytp2026';
       const ADMIN_PASS = 'ci2026';
+      let APP_VERSION = '1.1.0';
 
       // Power Automate Flow URLs (Hardcoded Defaults)
       const DEFAULT_SAVE_URL = 'https://default5eee0a798e044820afe9907a209c04.eb.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/13/workflows/d79ef0d4a4a24e36bf6e2109e80f57b2/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=YEi8tb6goeZjFaVOTYv8JliCZG6B59sxCxgZKTefcRo';
       const DEFAULT_READ_URL = 'https://default5eee0a798e044820afe9907a209c04.eb.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/20/workflows/abb13e733a34415db63ddad76cedfadf/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=_kjQr-hirsarBcJ8ofjvEo4Mr_CiRJ1xAH-wRxoMfJ4';
       const DEFAULT_DELETE_URL = 'https://default5eee0a798e044820afe9907a209c04.eb.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/20/workflows/ae9142dcf43849a4ad04687c22cabafd/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=72rBy7mLIR3zbeX3idXTemPuJznBZFbISDfA3xeLgMw';
 
+      const STORAGE_DATA = 'es_checklist_data_v2';
+      const STORAGE_ADMIN = 'es_checklist_admin_v1';
+      const STORAGE_INSP = 'es_checklist_inspector_v1';
+      const STORAGE_SAVE_URL = 'es_save_flow_url_v1';
+      const STORAGE_READ_URL = 'es_read_flow_url_v1';
+      const STORAGE_DELETE_URL = 'es_delete_flow_url_v1';
+      const STORAGE_VER_INFO = 'es_checklist_version_info_v1';
+      const STORAGE_HEADER_BG = 'es_checklist_header_bg_v1';
+      const STORAGE_BG = 'es_checklist_bg_v1';
+      const STORAGE_BG_MEDIA = 'es_checklist_bg_media_v1';
+      const STORAGE_ICON = 'es_checklist_icon_v1';
+      const STORAGE_RECORD_HEADER = 'es_checklist_record_header_v1';
+
       const MN = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
       const MS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
 
       const $ = id => document.getElementById(id);
+      const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
       const fmt = (n, d = 1) => (+n || 0).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
       const pad2 = n => String(n).padStart(2, '0');
 
-      let DATA = JSON.parse(document.getElementById('app-data').textContent);
+      let DATA = null;
+      try {
+        const saved = localStorage.getItem(STORAGE_DATA);
+        if (saved) DATA = JSON.parse(saved);
+      } catch (e) {}
+      if (!DATA || typeof DATA !== 'object' || !Object.keys(DATA).length) {
+        DATA = JSON.parse(document.getElementById('app-data').textContent);
+      }
+
       let selectedDate = '2026-12-25';
       let searchQuery = '';
       let dm = 'k', om = 'k', tableMode = 'daily';
+      let editingMachineIdx = null;
 
       function toast(t) {
         const el = $('toast');
@@ -1013,7 +1104,30 @@
         el._t = setTimeout(() => { el.style.display = 'none'; }, 3500);
       }
 
-      // Login
+      function saveData() {
+        try { localStorage.setItem(STORAGE_DATA, JSON.stringify(DATA)); } catch (e) {}
+      }
+
+      function getYM(dateStr) { return dateStr.slice(0, 7); }
+      function getDayNum(dateStr) { return String(parseInt(dateStr.slice(8, 10), 10)); }
+
+      function ensureMonth(ym) {
+        if (!DATA[ym]) {
+          const ks = Object.keys(DATA).sort();
+          const base = ks.length ? DATA[ks[ks.length - 1]] : { T: 125000, W: 29, C: 3.2, m: [] };
+          DATA[ym] = {
+            T: base.T || 125000,
+            W: base.W || 29,
+            C: base.C || 3.2,
+            m: JSON.parse(JSON.stringify(base.m || [])),
+            d: {}
+          };
+          saveData();
+        }
+        return DATA[ym];
+      }
+
+      // Login Gate
       if (sessionStorage.getItem('es_auth') === '1') document.body.classList.remove('app-locked');
       $('loginGateForm').onsubmit = (e) => {
         e.preventDefault();
@@ -1040,15 +1154,32 @@
         renderAnalytics();
       };
 
-      // Admin
+      // Flow URL helper
+      function getFlowUrl(type) {
+        const pick = (key, fallback) => {
+          try {
+            const v = localStorage.getItem(key);
+            if (v && v.startsWith('https://')) return v;
+          } catch (e) {}
+          return fallback;
+        };
+        if (type === 'save') return pick(STORAGE_SAVE_URL, DEFAULT_SAVE_URL);
+        if (type === 'read') return pick(STORAGE_READ_URL, DEFAULT_READ_URL);
+        return pick(STORAGE_DELETE_URL, DEFAULT_DELETE_URL);
+      }
+
+      // Admin Modal
       $('settingBtn').onclick = () => {
-        const mObj = DATA['2026-12'];
+        const mObj = ensureMonth(getYM(selectedDate));
         $('paramT').value = mObj.T;
         $('paramW').value = mObj.W;
         $('paramC').value = mObj.C;
-        $('saveFlowUrl').value = DEFAULT_SAVE_URL;
-        $('readFlowUrl').value = DEFAULT_READ_URL;
-        $('deleteFlowUrl').value = DEFAULT_DELETE_URL;
+        $('saveFlowUrl').value = getFlowUrl('save');
+        $('readFlowUrl').value = getFlowUrl('read');
+        $('deleteFlowUrl').value = getFlowUrl('delete');
+        $('deleteSpDate').value = selectedDate;
+        renderAdminInspectors();
+        renderVersionUI();
         $('settingModal').classList.add('open');
       };
       $('closeSettingBtn').onclick = () => $('settingModal').classList.remove('open');
@@ -1073,11 +1204,28 @@
         $('adminStatusBadge').classList.add('locked');
       };
 
+      // Save Flow URLs
+      $('saveFlowUrlsBtn').onclick = () => {
+        localStorage.setItem(STORAGE_SAVE_URL, $('saveFlowUrl').value.trim());
+        localStorage.setItem(STORAGE_READ_URL, $('readFlowUrl').value.trim());
+        localStorage.setItem(STORAGE_DELETE_URL, $('deleteFlowUrl').value.trim());
+        toast('บันทึก Flow URLs เรียบร้อยแล้ว ✓');
+      };
+      $('resetFlowUrlsBtn').onclick = () => {
+        $('saveFlowUrl').value = DEFAULT_SAVE_URL;
+        $('readFlowUrl').value = DEFAULT_READ_URL;
+        $('deleteFlowUrl').value = DEFAULT_DELETE_URL;
+        localStorage.removeItem(STORAGE_SAVE_URL);
+        localStorage.removeItem(STORAGE_READ_URL);
+        localStorage.removeItem(STORAGE_DELETE_URL);
+        toast('คืนค่า Flow URLs เริ่มต้นแล้ว ✓');
+      };
+
       // Render Record
       function renderChecklist() {
-        const ym = selectedDate.slice(0, 7);
-        const dn = String(parseInt(selectedDate.slice(8, 10), 10));
-        const mObj = DATA[ym] || { m: [], d: {}, C: 3.2 };
+        const ym = getYM(selectedDate);
+        const dn = getDayNum(selectedDate);
+        const mObj = ensureMonth(ym);
         const dayRec = mObj.d[dn] || {};
         const cost = +mObj.C || 3.2;
 
@@ -1147,8 +1295,8 @@
 
       // Render Dashboard Analytics
       function renderAnalytics() {
-        const ym = selectedDate.slice(0, 7);
-        const mObj = DATA[ym] || { m: [], d: {}, T: 125000, W: 29, C: 3.2 };
+        const ym = getYM(selectedDate);
+        const mObj = ensureMonth(ym);
         const T = +mObj.T || 125000, W = +mObj.W || 29, C = +mObj.C || 3.2, td = T / W;
 
         let totalMonthKwh = 0, totalMonthHrs = 0;
@@ -1196,11 +1344,11 @@
         `).join('');
       }
 
-      // Date Controls
-      $('datePicker').value = selectedDate;
-      $('datePicker').onchange = (e) => { selectedDate = e.target.value; renderChecklist(); };
-      $('todayBtn').onclick = () => { selectedDate = new Date().toISOString().slice(0, 10); $('datePicker').value = selectedDate; renderChecklist(); };
-      $('searchMachine').oninput = (e) => { searchQuery = e.target.value; renderChecklist(); };
+      // Version UI
+      function renderVersionUI() {
+        $('headerVerLabel').textContent = `V ${APP_VERSION}`;
+        $('currentFileVerText').textContent = `V ${APP_VERSION}`;
+      }
 
       // Export Single HTML
       $('exportVerFileBtn').onclick = () => {
@@ -1221,7 +1369,22 @@
         renderChecklist();
       };
 
+      // Inspector admin list stub
+      const DEFAULT_INSPECTORS = ['ศิวโรจน์ มาลัย','ต้นกล้า แดงประดับ','ภานุพงษ์ สุกใส','วรรธนันทน์ หูไว','สุรสิทธิ์ ทับห้าง'];
+      function renderAdminInspectors() {
+        $('adminInspectorList').innerHTML = DEFAULT_INSPECTORS.map(n => `
+          <div class="admin-insp-row"><input type="text" value="${n}"><button type="button" class="btn btn-danger" style="padding:4px 8px;">ลบ</button></div>
+        `).join('');
+      }
+
+      // Date Controls
+      $('datePicker').value = selectedDate;
+      $('datePicker').onchange = (e) => { selectedDate = e.target.value; renderChecklist(); };
+      $('todayBtn').onclick = () => { selectedDate = new Date().toISOString().slice(0, 10); $('datePicker').value = selectedDate; renderChecklist(); };
+      $('searchMachine').oninput = (e) => { searchQuery = e.target.value; renderChecklist(); };
+
       renderChecklist();
+      renderVersionUI();
     })();
   </script>
 </body>

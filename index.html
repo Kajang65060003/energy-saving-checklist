@@ -10,19 +10,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <script>
-    // Force auto-cache refresh across all mobile/tablet devices
-    (function() {
-      var currentVer = "1.1.0";
-      var urlParams = new URLSearchParams(window.location.search);
-      if (urlParams.get("v") !== currentVer) {
-        urlParams.set("v", currentVer);
-        window.location.replace(window.location.pathname + "?" + urlParams.toString());
-      }
-    })();
-  </script>
-
   <style>
     :root {
       --bg: #f1f5f9;
@@ -80,6 +67,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    /* Background Video Layer */
     #appBgVideo {
       position: fixed;
       inset: 0;
@@ -90,6 +78,7 @@
       pointer-events: none;
     }
 
+    /* Topbar (Enlarged Header Bar) */
     .topbar {
       position: sticky;
       top: 0;
@@ -201,6 +190,7 @@
       gap: 10px;
     }
 
+    /* Header Tabs (Record / Dashboard) inside Topbar */
     .header-tabs {
       display: inline-flex;
       align-items: center;
@@ -304,6 +294,7 @@
     .btn-topbar:hover { background: rgba(56, 189, 248, 0.36); }
     .btn-topbar:disabled { opacity: 0.6; cursor: wait; }
 
+    /* Version Update Banner */
     .version-banner {
       background: linear-gradient(90deg, #0284c7, #0d9488);
       color: #ffffff;
@@ -329,6 +320,7 @@
       cursor: pointer;
       text-decoration: none;
     }
+    .version-banner-btn:hover { background: rgba(255, 255, 255, 0.3); }
 
     #toast {
       position: fixed;
@@ -349,11 +341,13 @@
 
     .hid { display: none !important; }
 
+    /* Main Layout */
     .container {
       max-width: 1400px;
       margin: 0 auto;
       padding: 18px 16px 40px;
     }
+
     @media (min-width: 1024px) {
       .container { padding: 22px 24px 44px; }
       .topbar-inner { padding: 20px 24px; }
@@ -443,6 +437,7 @@
     .status-pill.teal { background: var(--teal-bg); color: var(--teal-dark); border-color: var(--teal-border); }
     .status-pill.muted { background: var(--track); color: var(--muted); border-color: var(--border-strong); }
 
+    /* Buttons & Inputs */
     .btn {
       font: inherit;
       font-size: 12.5px;
@@ -468,6 +463,7 @@
     .btn-danger { background: var(--fail-bg); border-color: var(--fail-border); color: var(--fail-dark); }
     .btn-danger:hover { background: var(--fail); color: #ffffff; }
 
+    /* Checklist Toolbar */
     .checklist-toolbar {
       padding: 12px 18px;
       background: var(--surface-subtle);
@@ -526,15 +522,21 @@
       flex: 1; font: inherit; font-size: 12.5px; padding: 6px 8px;
       border: 1px solid var(--border-strong); border-radius: 6px; background: #fff;
     }
+    .search-input:focus, .inspector-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
 
+    /* Checklist Cards */
     .checklist-list {
       padding: 16px;
       display: grid;
       grid-template-columns: 1fr;
       gap: 12px;
     }
-    @media (min-width: 640px) { .checklist-list { grid-template-columns: repeat(2, 1fr); } }
-    @media (min-width: 1024px) { .checklist-list { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 640px) { grid-template-columns: repeat(2, 1fr); }
+    @media (min-width: 1024px) { grid-template-columns: repeat(3, 1fr); }
 
     .machine-item {
       border: 1.5px solid var(--border);
@@ -543,27 +545,81 @@
       background: var(--surface);
       transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
     }
+
     .machine-item.is-stopped {
       border-color: var(--teal-border);
       background: #f0fdfa;
     }
 
-    .machine-top { display: flex; align-items: flex-start; gap: 10px; }
-    .mc-badge {
-      width: 30px; height: 30px; border-radius: 50%;
-      background: var(--navy); color: #ffffff;
-      font-weight: 700; font-size: 13px;
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0; margin-top: 2px;
+    .machine-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
     }
+
+    .mc-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
     .machine-item.is-stopped .mc-badge { background: var(--teal); }
     .mc-info { flex: 1; min-width: 0; }
-    .mc-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
-    .mc-title { margin: 0; font-size: 15px; font-weight: 700; color: var(--ink); }
-    .mc-meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 3px; font-size: 12px; color: var(--muted); }
-    .mc-tag { font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px; background: #e2e8f0; color: #334155; }
-    .mc-saving-tag { font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--teal-bg); color: var(--teal-dark); border: 1px solid var(--teal-border); }
 
+    .mc-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .mc-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .mc-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 3px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .mc-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .mc-saving-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--teal-bg);
+      color: var(--teal-dark);
+      border: 1px solid var(--teal-border);
+    }
+
+    /* Stop Time Recording Row */
     .stop-controls {
       margin-top: 10px;
       padding-top: 10px;
@@ -573,6 +629,7 @@
       gap: 8px;
       align-items: end;
     }
+
     @media (max-width: 480px) {
       .stop-controls { grid-template-columns: 1fr 1fr; }
       .stop-toggle-wrap { grid-column: 1 / -1; }
@@ -598,107 +655,409 @@
       transition: all 0.15s ease;
     }
     .stop-toggle-btn:hover { background: #cbd5e1; color: #1e293b; }
-    .stop-toggle-btn.ready { background: var(--pass); border-color: var(--pass-dark); color: #ffffff; }
-    .stop-toggle-btn.saved { background: #f97316; border-color: #ea580c; color: #ffffff; }
+    .stop-toggle-btn.ready {
+      background: var(--pass);
+      border-color: var(--pass-dark);
+      color: #ffffff;
+    }
+    .stop-toggle-btn.ready:hover { background: var(--pass-dark); color: #ffffff; }
+    .stop-toggle-btn.saved {
+      background: #f97316;
+      border-color: #ea580c;
+      color: #ffffff;
+    }
+    .stop-toggle-btn.saved:hover { background: #ea580c; color: #ffffff; }
 
-    .time-field { display: flex; flex-direction: column; gap: 2px; }
-    .time-field label { font-size: 11px; font-weight: 600; color: var(--muted); }
-    .time-field input {
-      font: inherit; height: 38px; padding: 0 10px;
-      border: 1px solid var(--border-strong); border-radius: 8px;
-      background: #ffffff; color: var(--ink); font-size: 13.5px; font-weight: 600; width: 100%;
+    .time-field {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
 
+    .time-field label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .time-field input {
+      font: inherit;
+      height: 38px;
+      padding: 0 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 600;
+      width: 100%;
+    }
+    .time-field input:focus {
+      outline: none;
+      border-color: var(--teal);
+      box-shadow: 0 0 0 2px var(--teal-bg);
+    }
+
+    /* Admin Inline Editor */
     .editor-box {
-      margin-top: 10px; padding: 12px; background: var(--surface-subtle);
-      border: 1px solid var(--border-strong); border-radius: 10px;
-      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      margin-top: 10px;
+      padding: 12px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
     }
     .editor-box .full { grid-column: 1 / -1; }
     .editor-field { display: flex; flex-direction: column; gap: 3px; }
     .editor-field label { font-size: 11px; font-weight: 700; color: var(--muted); }
-    .editor-field input { font: inherit; font-size: 13px; padding: 7px 9px; border: 1px solid var(--border-strong); border-radius: 6px; background: #ffffff; }
-    .editor-actions { grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+    .editor-field input {
+      font: inherit;
+      font-size: 13px;
+      padding: 7px 9px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background: #ffffff;
+    }
+    .editor-actions {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 4px;
+    }
 
     .record-header-editor {
-      padding: 12px 18px; background: var(--accent-soft); border-bottom: 1px solid var(--border);
-      display: none; gap: 10px; flex-wrap: wrap; align-items: end;
+      padding: 12px 18px;
+      background: var(--accent-soft);
+      border-bottom: 1px solid var(--border);
+      display: none;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: end;
     }
     .record-header-editor.open { display: flex; }
 
+    /* Admin visibility control */
     body:not(.admin) .adm { display: none !important; }
 
-    /* Dashboard & Charts */
-    .analytics-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-    .dashboard-charts-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
-    @media (min-width: 980px) { .dashboard-charts-grid { grid-template-columns: repeat(2, 1fr); } }
-    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    @media (max-width: 720px) { .kpi-grid { grid-template-columns: 1fr; } }
-    .kpi-card { background: var(--surface); border: 1px solid var(--border); border-top: 3.5px solid var(--teal); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow); }
+    /* Dashboard Page */
+    .analytics-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .dashboard-charts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 980px) {
+      .dashboard-charts-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 720px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3.5px solid var(--teal);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
     .kpi-card.orange { border-top-color: var(--warn); }
     .kpi-card.blue { border-top-color: var(--accent); }
-    .kpi-label { font-size: 12.5px; font-weight: 600; color: var(--muted); display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-    .kpi-val { font-size: 26px; font-weight: 700; margin: 6px 0 2px; color: var(--ink); }
+
+    .kpi-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .kpi-val {
+      font-size: 26px;
+      font-weight: 700;
+      margin: 6px 0 2px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
     .kpi-val small { font-size: 12.5px; font-weight: 500; color: var(--muted); }
     .kpi-sub { font-size: 12px; color: var(--muted); }
-    .kpi-bar { height: 7px; background: var(--track); border-radius: 99px; margin: 8px 0 6px; overflow: hidden; }
+    .kpi-bar {
+      height: 7px;
+      background: var(--track);
+      border-radius: 99px;
+      margin: 8px 0 6px;
+      overflow: hidden;
+    }
     .kpi-bar i { display: block; height: 100%; background: var(--teal); border-radius: 99px; }
 
-    .tb { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--surface-subtle); }
-    .tb button { border: 0; background: none; padding: 4px 10px; font-size: 11.5px; font-weight: 600; cursor: pointer; color: var(--muted); }
-    .tb button.on { background: var(--teal-bg); color: var(--teal-dark); }
+    /* Chart Controls */
+    .tb {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--surface-subtle);
+    }
+    .tb button {
+      border: 0;
+      background: none;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .tb button.on {
+      background: var(--teal-bg);
+      color: var(--teal-dark);
+    }
+
     .chart-body { padding: 14px 16px; }
-    .lgd { display: flex; gap: 14px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); margin-bottom: 8px; }
-    .lgd i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; }
+    .lgd {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .lgd i {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      margin-right: 4px;
+    }
     svg.chart-svg { width: 100%; height: auto; display: block; }
 
-    .ov { display: grid; grid-template-columns: minmax(105px, 155px) 1fr 185px; gap: 8px; align-items: center; margin: 7px 0; font-size: 12px; }
-    .ov .n { text-align: right; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .ov .r { background: var(--track); border-radius: 4px; height: 14px; overflow: hidden; }
-    .ov .r i { display: block; height: 100%; background: linear-gradient(90deg, var(--teal), var(--accent)); border-radius: 4px; }
+    /* Machine Horizontal Bars */
+    .ov {
+      display: grid;
+      grid-template-columns: minmax(105px, 155px) 1fr 185px;
+      gap: 8px;
+      align-items: center;
+      margin: 7px 0;
+      font-size: 12px;
+    }
+    .ov .n {
+      text-align: right;
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .ov .r {
+      background: var(--track);
+      border-radius: 4px;
+      height: 14px;
+      overflow: hidden;
+    }
+    .ov .r i {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--teal), var(--accent));
+      border-radius: 4px;
+    }
     .ov .v { color: var(--muted); font-size: 11.5px; text-align: right; }
 
-    .table-wrap { overflow-x: auto; max-height: 340px; overflow-y: auto; border-top: 1px solid var(--border); }
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      max-height: 340px;
+      overflow-y: auto;
+      border-top: 1px solid var(--border);
+    }
     table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
-    th, td { padding: 8px 12px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
-    th { position: sticky; top: 0; background: var(--surface-subtle); font-weight: 700; color: var(--muted); z-index: 1; }
+    th, td {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      white-space: nowrap;
+    }
+    th {
+      position: sticky;
+      top: 0;
+      background: var(--surface-subtle);
+      font-weight: 700;
+      color: var(--muted);
+      z-index: 1;
+    }
     th:first-child, td:first-child { text-align: left; }
     tr.total-row td { background: #fef9c3; font-weight: 700; }
     .up { color: var(--teal-dark); font-weight: 700; }
     .dn { color: var(--warn); font-weight: 700; }
 
     /* Modal */
-    .modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
     .modal-overlay.open { display: flex; }
-    .modal-card { background: #ffffff; border-radius: 16px; max-width: 540px; width: 100%; padding: 22px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2); max-height: 90vh; overflow-y: auto; }
-    .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .modal-card {
+      background: #ffffff;
+      border-radius: 16px;
+      max-width: 540px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
     .modal-header h3 { margin: 0; font-size: 17px; font-weight: 700; }
-    .modal-close { background: var(--surface-subtle); border: 1px solid var(--border); width: 32px; height: 32px; border-radius: 8px; font-size: 18px; cursor: pointer; }
-    .setting-section { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
-    .setting-section h4 { margin: 0 0 6px; font-size: 14px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .modal-close {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .setting-section {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .setting-section h4 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
     .setting-section p { margin: 0 0 10px; font-size: 12px; color: var(--muted); }
-    .input-field { width: 100%; padding: 8px 10px; border: 1px solid var(--border-strong); border-radius: 8px; font: inherit; font-size: 13px; background: #ffffff; margin-bottom: 8px; }
+    .input-field {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      font: inherit;
+      font-size: 13px;
+      background: #ffffff;
+      margin-bottom: 8px;
+    }
     .input-row { display: flex; gap: 8px; align-items: center; }
     .input-row .input-field { margin-bottom: 0; }
     .param-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .inline-err { color: var(--fail); font-size: 12px; font-weight: 600; margin-top: 6px; display: none; }
     .inline-err.show { display: block; }
-    .admin-badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--pass-bg); color: var(--pass-dark); }
+    .admin-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--pass-bg);
+      color: var(--pass-dark);
+    }
     .admin-badge.locked { background: var(--track); color: var(--muted); }
 
-    /* Login Gate */
+    /* App Access Login Gate */
     body.app-locked { overflow: hidden; }
-    body.app-locked .topbar, body.app-locked .version-banner, body.app-locked main.container { visibility: hidden; }
-    .login-gate-overlay { position: fixed; inset: 0; background: linear-gradient(145deg, #0f2942 0%, #163a5c 55%, #0d9488 100%); display: none; align-items: center; justify-content: center; z-index: 200; padding: 16px; }
+    body.app-locked .topbar,
+    body.app-locked .version-banner,
+    body.app-locked main.container { visibility: hidden; }
+    .login-gate-overlay {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(145deg, #0f2942 0%, #163a5c 55%, #0d9488 100%);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 16px;
+    }
     body.app-locked .login-gate-overlay { display: flex; }
-    .login-gate-card { background: #ffffff; border-radius: 18px; max-width: 400px; width: 100%; padding: 28px 24px; box-shadow: 0 24px 48px rgba(15, 23, 42, 0.35); text-align: center; }
-    .login-gate-logo { width: 56px; height: 56px; border-radius: 14px; background: var(--navy); color: #ffffff; font-size: 28px; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 10px; }
+    .login-gate-card {
+      background: #ffffff;
+      border-radius: 18px;
+      max-width: 400px;
+      width: 100%;
+      padding: 28px 24px;
+      box-shadow: 0 24px 48px rgba(15, 23, 42, 0.35);
+    }
+    .login-gate-head {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .login-gate-logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+    .login-gate-head h2 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .login-gate-head p {
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .login-gate-field { margin-bottom: 12px; }
+    .login-gate-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .login-gate-btn {
+      width: 100%;
+      height: 42px;
+      font-size: 14px;
+      justify-content: center;
+      margin-top: 4px;
+    }
   </style>
 </head>
 <body class="app-locked">
   <video id="appBgVideo" autoplay loop muted playsinline hidden></video>
 
-  <script id="app-data" type="application/json">{"2026-12": {"T": 125000.0, "W": 29, "C": 3.2, "m": [["GA 37 FF ( Atlas) NO 2", 29.6, 37.0, "2"], ["GA 37 FF ( Atlas) NO 3", 29.6, 37.0, "3"], ["LG air plus GMS 37 NO 4", 29.6, 37.0, "4"], ["LG air plus GMS 37 NO 5", 29.6, 37.0, "5"], ["Air Comp PS2", 60.0, 75.0, "11"], ["Return System", 24.0, 30.0, "AC3"], ["CDP", 24.0, 30.0, "5"], ["CHP", 14.8, 18.5, "5"], ["CT -1", 6.0, 7.5, "1.3"], ["CT -2", 6.0, 7.5, "2.2"], ["CT-3", 6.0, 7.5, "1.3"], ["Chiller", 259.2, 37.5, "1"], ["Rpf card 3", 37.5, 21.0, "3"], ["เครื่องที่ 14 (NO.2)", 0.0, 21.0, "2"], ["เครื่องที่ 15 (NO.3)", 0.0, 21.0, "3"], ["เครื่องที่ 16", 0.0, 7.5, ""], ["เครื่องที่ 17", 0.0, 324.0, ""]], "d": {"1": {"GA 37 FF ( Atlas) NO 2": [24.0, 710.4], "GA 37 FF ( Atlas) NO 3": [24.0, 710.4], "Air Comp PS2": [24.0, 1440.0], "Return System": [24.0, 576.0], "CDP": [24.0, 576.0], "CHP": [24.0, 355.2], "CT -1": [24.0, 144.0], "CT -2": [24.0, 144.0], "CT-3": [24.0, 144.0]}, "25": {"GA 37 FF ( Atlas) NO 2": [24.0, 710.4], "GA 37 FF ( Atlas) NO 3": [24.0, 710.4], "Air Comp PS2": [24.0, 1440.0], "Return System": [24.0, 576.0], "CDP": [24.0, 576.0], "CT -1": [24.0, 144.0], "CT -2": [24.0, 144.0]}}}}</script>
+  <script id="app-data" type="application/json">{"2026-12": {"T": 125000.0, "W": 29, "C": 3.2, "m": [["GA 37 FF ( Atlas) NO 2", 29.6, 37.0, "2"], ["GA 37 FF ( Atlas) NO 3", 29.6, 37.0, "3"], ["LG air plus GMS 37 NO 4", 29.6, 37.0, "4"], ["LG air plus GMS 37 NO 5", 29.6, 37.0, "5"], ["Air Comp PS2", 60.0, 75.0, "11"], ["Return System", 24.0, 30.0, "AC3"], ["CDP", 24.0, 30.0, "5"], ["CHP", 14.8, 18.5, "5"], ["CT -1", 6.0, 7.5, "1.3"], ["CT -2", 6.0, 7.5, "2.2"], ["CT-3", 6.0, 7.5, "1.3"], ["Chiller", 259.2, 37.5, "1"], ["Rpf card 3", 37.5, 21.0, "3"], ["เครื่องที่ 14 (NO.2)", 0.0, 21.0, "2"], ["เครื่องที่ 15 (NO.3)", 0.0, 21.0, "3"], ["เครื่องที่ 16", 0.0, 7.5, ""], ["เครื่องที่ 17", 0.0, 324.0, ""]], "d": {"1": {"GA 37 FF ( Atlas) NO 2": [24.0, 710.4], "GA 37 FF ( Atlas) NO 3": [24.0, 710.4], "Air Comp PS2": [24.0, 1440.0], "Return System": [24.0, 576.0], "CDP": [24.0, 576.0], "CHP": [24.0, 355.2], "CT -1": [24.0, 144.0], "CT -2": [24.0, 144.0], "CT-3": [24.0, 144.0]}, "2": {"GA 37 FF ( Atlas) NO 2": [24.0, 710.4], "GA 37 FF ( Atlas) NO 3": [24.0, 710.4], "Air Comp PS2": [24.0, 1440.0], "Return System": [24.0, 576.0], "CDP": [24.0, 576.0], "CHP": [24.0, 355.2], "CT -1": [24.0, 144.0], "CT -2": [24.0, 144.0], "CT-3": [24.0, 144.0]}, "3": {"GA 37 FF ( Atlas) NO 2": [24.0, 710.4], "GA 37 FF ( Atlas) NO 3": [24.0, 710.4], "Air Comp PS2": [24.0, 1440.0], "Return System": [24.0, 576.0], "CDP": [24.0, 576.0], "CHP": [24.0, 355.2], "CT -1": [24.0, 144.0], "CT -2": [24.0, 144.0], "CT-3": [24.0, 144.0]}, "4": {"GA 37 FF ( Atlas) NO 2": [24.0, 710.4], "GA 37 FF ( Atlas) NO 3": [24.0, 710.4], "Air Comp PS2": [24.0, 1440.0], "Return System": [24.0, 576.0], "CDP": [24.0, 576.0], "CHP": [24.0, 355.2], "CT -1": [24.0, 144.0], "CT -2": [24.0, 144.0], "CT-3": [24.0, 144.0], "Chiller": [4.0, 1036.8]}, "6": {"GA 37 FF ( Atlas) NO 2": [24.0, 710.4], "GA 37 FF ( Atlas) NO 3": [24.0, 710.4], "Air Comp PS2": [24.0, 1440.0], "Return System": [24.0, 576.0], "CT -1": [24.0, 144.0], "CT -2": [24.0, 144.0]}, "7": {"GA 37 FF ( Atlas) NO 2": [24.0, 710.4], "GA 37 FF ( Atlas) NO 3": [24.0, 710.4], "Air Comp PS2": [24.0, 1440.0], "Return System": [24.0, 576.0], "CT -1": [24.0, 144.0], "CT -2": [24.0, 144.0]}, "8": {"GA 37 FF ( Atlas) NO 2": [24.0, 710.4], "GA 37 FF ( Atlas) NO 3": [24.0, 710.4], "Air Comp PS2": [24.0, 1440.0], "Return System": [24.0, 576.0], "CT -1": [24.0, 144.0], "CT -2": [24.0, 144.0]}, "9": {"GA 37 FF ( Atlas) NO 2": [24.0, 710.4], "GA 37 FF ( Atlas) NO 3": [24.0, 710.4], "Air Comp PS2": [24.0, 1440.0], "Return System": [24.0, 576.0], "CT -1": [24.0, 144.0], "CT -2": [24.0, 144.0]}, "10": {"GA 37 FF ( Atlas) NO 2": [24.0, 710.4], "GA 37 FF ( Atlas) NO 3": [24.0, 710.4], "Air Comp PS2": [24.0, 1440.0], "Return System": [24.0, 576.0], "CT -1": [24.0, 144.0], "CT -2": [24.0, 144.0]}, "11": {"GA 37 FF ( Atlas) NO 2": [24.0, 710.4], "GA 37 FF ( Atlas) NO 3": [24.0, 710.4], "Air Comp PS2": [24.0, 1440.0], "Return System": [24.0, 576.0], "CT -1": [24.0, 144.0], "CT -2": [24.0, 144.0]}, "12": {"GA 37 FF ( Atlas) NO 2": [24.0, 710.4], "GA 37 FF ( Atlas) NO 3": [24.0, 710.4], "Air Comp PS2": [24.0, 1440.0], "Return System": [24.0, 576.0], "CT -1": [24.0, 144.0], "CT -2": [24.0, 144.0]}, "13": {"GA 37 FF ( Atlas) NO 2": [24.0, 710.4], "GA 37 FF ( Atlas) NO 3": [24.0, 710.4], "Air Comp PS2": [24.0, 1440.0], "Return System": [24.0, 576.0], "CT -1": [24.0, 144.0], "CT -2": [24.0, 144.0]}, "14": {"GA 37 FF ( Atlas) NO 2": [24.0, 710.4], "GA 37 FF ( Atlas) NO 3": [24.0, 710.4], "Air Comp PS2": [24.0, 1440.0], "Return System": [24.0, 576.0], "CT -1": [24.0, 144.0], "CT -2": [24.0, 144.0]}, "15": {"GA 37 FF ( Atlas) NO 2": [24.0, 710.4], "GA 37 FF ( Atlas) NO 3": [24.0, 710.4], "Air Comp PS2": [24.0, 1440.0], "Return System": [24.0, 576.0], "CT -1": [24.0, 144.0], "CT -2": [24.0, 144.0]}, "16": {"GA 37 FF ( Atlas) NO 2": [24.0, 710.4], "GA 37 FF ( Atlas) NO 3": [24.0, 710.4], "Air Comp PS2": [24.0, 1440.0], "Return System": [24.0, 576.0], "CT -1": [24.0, 144.0], "CT -2": [24.0, 144.0]}, "17": {"GA 37 FF ( Atlas) NO 2": [24.0, 710.4], "GA 37 FF ( Atlas) NO 3": [24.0, 710.4], "Air Comp PS2": [24.0, 1440.0], "Return System": [24.0, 576.0], "CT -1": [24.0, 144.0], "CT -2": [24.0, 144.0]}, "18": {"GA 37 FF ( Atlas) NO 2": [24.0, 710.4], "GA 37 FF ( Atlas) NO 3": [24.0, 710.4], "Air Comp PS2": [24.0, 1440.0], "Return System": [24.0, 576.0], "CT -1": [24.0, 144.0], "CT -2": [24.0, 144.0]}, "19": {"GA 37 FF ( Atlas) NO 2": [24.0, 710.4], "GA 37 FF ( Atlas) NO 3": [24.0, 710.4], "LG air plus GMS 37 NO 5": [1.0, 29.6], "Air Comp PS2": [24.0, 1440.0], "Return System": [24.0, 576.0], "CT -1": [24.0, 144.0], "CT -2": [24.0, 144.0], "Rpf card 3": [2.0, 75.0]}, "20": {"GA 37 FF ( Atlas) NO 2": [24.0, 710.4], "GA 37 FF ( Atlas) NO 3": [24.0, 710.4], "Air Comp PS2": [24.0, 1440.0], "Return System": [24.0, 576.0], "CT -1": [24.0, 144.0], "CT -2": [24.0, 144.0]}, "21": {"GA 37 FF ( Atlas) NO 2": [24.0, 710.4], "GA 37 FF ( Atlas) NO 3": [24.0, 710.4], "Air Comp PS2": [24.0, 1440.0], "Return System": [24.0, 576.0], "CT -1": [24.0, 144.0], "CT -2": [24.0, 144.0]}, "22": {"GA 37 FF ( Atlas) NO 2": [24.0, 710.4], "GA 37 FF ( Atlas) NO 3": [24.0, 710.4], "Air Comp PS2": [24.0, 1440.0], "Return System": [24.0, 576.0], "CT -1": [24.0, 144.0], "CT -2": [24.0, 144.0]}, "23": {"GA 37 FF ( Atlas) NO 2": [24.0, 710.4], "GA 37 FF ( Atlas) NO 3": [24.0, 710.4], "Air Comp PS2": [24.0, 1440.0], "Return System": [24.0, 576.0], "CT -1": [24.0, 144.0], "CT -2": [24.0, 144.0]}, "24": {"GA 37 FF ( Atlas) NO 2": [24.0, 710.4], "GA 37 FF ( Atlas) NO 3": [24.0, 710.4], "Air Comp PS2": [24.0, 1440.0], "Return System": [24.0, 576.0], "CDP": [24.0, 576.0], "CT -1": [24.0, 144.0], "CT -2": [24.0, 144.0]}, "25": {"GA 37 FF ( Atlas) NO 2": [24.0, 710.4], "GA 37 FF ( Atlas) NO 3": [24.0, 710.4], "Air Comp PS2": [24.0, 1440.0], "Return System": [24.0, 576.0], "CDP": [24.0, 576.0], "CT -1": [24.0, 144.0], "CT -2": [24.0, 144.0]}}}}</script>
 
   <header class="topbar" id="appTopbar">
     <div class="topbar-inner">
@@ -741,7 +1100,8 @@
   </div>
 
   <main class="container">
-    <!-- หน้า 1: Record -->
+
+    <!-- หน้า 1: หน้าบันทึกข้อมูล (Record) -->
     <section id="viewChecklist" class="checklist-page-wrap">
       <div class="mini-summary-strip" id="checklistMiniStats"></div>
 
@@ -791,11 +1151,12 @@
       </article>
     </section>
 
-    <!-- หน้า 2: Dashboard -->
+    <!-- หน้า 2: หน้าแดชบอร์ด (Dashboard) -->
     <section id="viewDashboard" class="analytics-col hid">
       <div class="kpi-grid" id="kpiGrid"></div>
 
       <div class="dashboard-charts-grid">
+        <!-- กราฟ 1: รายวัน -->
         <article class="card">
           <div class="card-header">
             <div class="card-title-wrap">
@@ -814,10 +1175,11 @@
               <span><i style="background:var(--warn)"></i>ต่ำกว่าเป้า</span>
               <span style="color:var(--fail); font-weight:600;">- - - Target/Day</span>
             </div>
-            <svg id="dailyChart" class="chart-svg" viewBox="0 0 680 290" role="img"></svg>
+            <svg id="dailyChart" class="chart-svg" viewBox="0 0 680 290" role="img" aria-label="กราฟสรุปการลดพลังงานรายวัน"></svg>
           </div>
         </article>
 
+        <!-- กราฟ 2: Target vs Actual รายเดือน -->
         <article class="card">
           <div class="card-header">
             <div class="card-title-wrap">
@@ -829,16 +1191,19 @@
             <div class="lgd">
               <span><i style="background:var(--accent)"></i>Actual/Month</span>
               <span style="color:var(--fail); font-weight:600;">- - - Target/Month</span>
+              <span><i style="background:var(--teal)"></i>ถึงเป้าเดือน</span>
+              <span><i style="background:var(--warn)"></i>ต่ำกว่าเป้าเดือน</span>
             </div>
-            <svg id="trendChart" class="chart-svg" viewBox="0 0 680 260" role="img"></svg>
+            <svg id="trendChart" class="chart-svg" viewBox="0 0 680 260" role="img" aria-label="กราฟเทียบ Target vs Actual รายเดือน"></svg>
           </div>
         </article>
 
+        <!-- กราฟ 3: ภาพรวมเครื่องจักร -->
         <article class="card">
           <div class="card-header">
             <div class="card-title-wrap">
-              <h2>อันดับเครื่องจักรที่ลดพลังงาน</h2>
-              <p>คำนวณสะสมจากเวลาหยุดเดินเครื่อง</p>
+              <h2>อันดับเครื่องจักรที่ลดพลังงาน (เดือนที่เลือก)</h2>
+              <p>คำนวณสะสมจากเวลาหยุดเดินเครื่องที่บันทึกในเช็กลิสต์</p>
             </div>
             <div style="display:flex; gap:6px; align-items:center;">
               <select id="mcLimit" style="padding:4px 8px; border-radius:6px; font-size:11.5px; border:1px solid var(--border-strong); background:#fff;">
@@ -856,6 +1221,7 @@
           <div class="chart-body" id="machineRanking"></div>
         </article>
 
+        <!-- ตารางสรุป -->
         <article class="card">
           <div class="card-header">
             <div class="card-title-wrap">
@@ -873,9 +1239,10 @@
         </article>
       </div>
     </section>
+
   </main>
 
-  <!-- Setting Modal -->
+  <!-- Modal Setting / Admin -->
   <div class="modal-overlay" id="settingModal" role="dialog" aria-modal="true">
     <div class="modal-card">
       <div class="modal-header">
@@ -888,27 +1255,26 @@
           <span>🔐 สิทธิ์ผู้ดูแลระบบ (Admin)</span>
           <span class="admin-badge locked" id="adminStatusBadge">ยังไม่ปลดล็อก</span>
         </h4>
-        <p>ปลดล็อกเพื่อแก้ไขข้อมูลเครื่องจักร, Target, Flow URLs, พื้นหลัง และสร้างไฟล์แจกจ่าย</p>
+        <p>ปลดล็อกเพื่อแก้ไขชื่อเครื่องจักร ค่า KW, เพิ่ม/ลบเครื่องจักร, ปรับ Target, ตั้งค่า Power Automate, พื้นหลัง และอัปเดตเวอร์ชั่น</p>
         <div id="adminLockBox">
           <div class="input-row">
-            <input type="password" id="adminPasswordInput" class="input-field" placeholder="ใส่รหัส Admin (ci2026)...">
+            <input type="password" id="adminPasswordInput" class="input-field" placeholder="ใส่รหัส Admin...">
             <button type="button" class="btn btn-navy" id="adminLoginBtn">ยืนยัน</button>
           </div>
           <div class="inline-err" id="adminErr">รหัสผ่าน Admin ไม่ถูกต้อง</div>
         </div>
         <div id="adminUnlockBox" style="display:none; justify-content:space-between; align-items:center;">
-          <span style="font-size:13px; color:var(--pass-dark); font-weight:700;">✓ อยู่ในโหมด Admin แล้ว</span>
+          <span style="font-size:13px; color:var(--pass-dark); font-weight:700;">✓ อยู่ในโหมด Admin (แก้ไขข้อมูลได้)</span>
           <button type="button" class="btn" id="adminLogoutBtn">ออกจากโหมด Admin</button>
         </div>
       </div>
 
-      <!-- 1. อัปเดตเวอร์ชั่นแอปทุกอุปกรณ์ -->
       <div class="setting-section adm">
         <h4>🚀 อัปเดตเวอร์ชั่นแอปทุกอุปกรณ์ (Admin)</h4>
-        <p>เวอร์ชั่นของไฟล์นี้: <b id="currentFileVerText">V 1.1.0</b> — กำหนดเลขเวอร์ชั่นและประกาศแจ้งเตือนทุกเครื่อง</p>
-        <input type="text" id="verNumInput" class="input-field" placeholder="เลขเวอร์ชั่น เช่น 1.1.1" value="1.1.0">
-        <input type="text" id="verNoteInput" class="input-field" placeholder="รายละเอียดการอัปเดต" value="อัปเดตเวอร์ชั่น V1.1.0">
-        <input type="url" id="verUrlInput" class="input-field" placeholder="ลิงก์แอปใหม่ เช่น https://..." value="https://kajang65060003.github.io/energy-saving-checklist/?v=1.1.0">
+        <p>เวอร์ชั่นของไฟล์นี้: <b id="currentFileVerText">V 1.1.0</b> — กำหนดเลขเวอร์ชั่นและสร้างไฟล์อัปเดต (.html) หรือประกาศอัปเดต</p>
+        <input type="text" id="verNumInput" class="input-field" placeholder="เลขเวอร์ชั่น เช่น 1.0.1">
+        <input type="text" id="verNoteInput" class="input-field" placeholder="รายละเอียดการอัปเดต เช่น เพิ่มฟีเจอร์ใหม่">
+        <input type="url" id="verUrlInput" class="input-field" placeholder="ลิงก์แอปใหม่ (ถ้ามี) เช่น https://...">
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
           <button type="button" class="btn btn-navy" id="announceVerBtn">📢 ประกาศอัปเดตไปยังทุกอุปกรณ์</button>
           <button type="button" class="btn" id="clearVerBtn">ล้างแจ้งเตือนเวอร์ชั่น</button>
@@ -919,23 +1285,6 @@
         </div>
       </div>
 
-      <!-- 2. Power Automate Flow URLs -->
-      <div class="setting-section adm">
-        <h4>⚡ Power Automate Flow URLs (SharePoint)</h4>
-        <p>เชื่อมต่อ Flow บันทึก ดึงข้อมูล และลบข้อมูล (ค่าเริ่มต้นถูกฝังไว้แล้ว)</p>
-        <label style="display:block; font-size:11px; font-weight:700; color:var(--muted); margin-bottom:2px;">Flow 1: Save / Upsert URL</label>
-        <input type="url" id="saveFlowUrl" class="input-field">
-        <label style="display:block; font-size:11px; font-weight:700; color:var(--muted); margin-bottom:2px;">Flow 2: Read / Sync URL</label>
-        <input type="url" id="readFlowUrl" class="input-field">
-        <label style="display:block; font-size:11px; font-weight:700; color:var(--muted); margin-bottom:2px;">Flow 3: Delete by Date URL</label>
-        <input type="url" id="deleteFlowUrl" class="input-field">
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-navy" id="saveFlowUrlsBtn">บันทึก Flow URLs</button>
-          <button type="button" class="btn" id="resetFlowUrlsBtn">คืนค่า Flow เริ่มต้น</button>
-        </div>
-      </div>
-
-      <!-- 3. ภาพพื้นหลังแถบหัวข้อด้านบน -->
       <div class="setting-section adm">
         <h4>🖼️ ภาพพื้นหลังแถบหัวข้อด้านบน (Admin)</h4>
         <p>อัปโหลดรูปภาพเพื่อแสดงเป็นพื้นหลังของแถบหัวข้อด้านบน</p>
@@ -946,7 +1295,6 @@
         <div id="headerBgStatus" style="font-size:11.5px; color:var(--muted); margin-top:6px;">กำลังใช้สีพื้นหลังเริ่มต้นของแถบหัวข้อ</div>
       </div>
 
-      <!-- 4. พื้นหลังแอป (สี / รูปภาพ / วิดีโอ) -->
       <div class="setting-section adm">
         <h4>🎨 พื้นหลังแอป (สี / รูปภาพ / วิดีโอ - Admin)</h4>
         <p>เลือกสีพื้นหลัง หรืออัปโหลดไฟล์รูปภาพ (JPG, PNG, WEBP, GIF) หรือวิดีโอ (MP4, WEBM) เพื่อใช้เป็นพื้นหลัง</p>
@@ -963,7 +1311,21 @@
         <div id="appBgMediaStatus" style="font-size:11.5px; color:var(--muted); margin-top:6px;">ยังไม่ได้เลือกรูปหรือวิดีโอพื้นหลัง</div>
       </div>
 
-      <!-- 5. ลบข้อมูลตามวันที่ -->
+      <div class="setting-section adm">
+        <h4>⚡ Power Automate Flow URLs (SharePoint)</h4>
+        <p>เชื่อมต่อ Flow 1 (บันทึก), Flow 2 (ดึงข้อมูล) และ Flow 3 (ลบตามวันที่)</p>
+        <label style="display:block; font-size:11px; font-weight:700; color:var(--muted); margin-bottom:2px;">Flow 1: Save / Upsert URL</label>
+        <input type="url" id="saveFlowUrl" class="input-field" placeholder="https://...">
+        <label style="display:block; font-size:11px; font-weight:700; color:var(--muted); margin-bottom:2px;">Flow 2: Read / Sync URL</label>
+        <input type="url" id="readFlowUrl" class="input-field" placeholder="https://...">
+        <label style="display:block; font-size:11px; font-weight:700; color:var(--muted); margin-bottom:2px;">Flow 3: Delete by Date URL</label>
+        <input type="url" id="deleteFlowUrl" class="input-field" placeholder="https://...">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-navy" id="saveFlowUrlsBtn">บันทึก Flow URLs</button>
+          <button type="button" class="btn" id="resetFlowUrlsBtn">คืนค่า Flow เริ่มต้น</button>
+        </div>
+      </div>
+
       <div class="setting-section adm">
         <h4>🗑️ ลบข้อมูลตามวันที่ (SharePoint &amp; ในเครื่อง)</h4>
         <p>เลือกวันที่ต้องการลบข้อมูลออกจาก SharePoint List และในเครื่องนี้ (กด 2 ครั้งเพื่อยืนยัน)</p>
@@ -973,7 +1335,6 @@
         </div>
       </div>
 
-      <!-- 6. พารามิเตอร์ & สูตรคำนวณกำลังไฟ -->
       <div class="setting-section adm">
         <h4>📊 พารามิเตอร์ &amp; สูตรคำนวณกำลังไฟประจำเดือน</h4>
         <p>ปรับค่าเป้าหมาย (Target), จำนวนวันทำงาน, ค่าไฟต่อหน่วย และสูตร % กำลังไฟที่ใช้คำนวณ</p>
@@ -1001,7 +1362,6 @@
         <div id="formulaPreview" style="font-size:11.5px; color:var(--muted); margin-top:6px;">สูตร: กำลังไฟที่ใช้คำนวณ = พิกัดเต็ม (KW 100%) × 80%</div>
       </div>
 
-      <!-- 7. จัดการรายชื่อผู้บันทึก -->
       <div class="setting-section adm">
         <h4>👥 จัดการรายชื่อผู้บันทึก</h4>
         <p>เพิ่ม ลบ หรือแก้ไขรายชื่อผู้บันทึกสำหรับตัวกรองในหน้า Record</p>
@@ -1012,7 +1372,6 @@
         </div>
       </div>
 
-      <!-- 8. ไอคอนแอป & ดาวน์โหลดข้อมูล CSV -->
       <div class="setting-section adm">
         <h4>🖼️ ไอคอนแอป &amp; 📥 ดาวน์โหลดข้อมูล (CSV)</h4>
         <p>อัปโหลดรูปไอคอนแอปที่มุมซ้ายบน หรือส่งออกข้อมูลเป็นไฟล์ CSV</p>
@@ -1024,7 +1383,6 @@
         <button type="button" class="btn btn-navy" id="csvModalBtn">📥 ดาวน์โหลด CSV</button>
       </div>
 
-      <!-- 9. คืนค่าข้อมูลตั้งต้น -->
       <div class="setting-section adm">
         <h4>🔄 คืนค่าข้อมูลตั้งต้น</h4>
         <p>รีเซ็ตข้อมูลเครื่องจักรและประวัติทั้งหมดกลับไปเป็นค่าเริ่มต้นจากไฟล์ Energy Saving</p>
@@ -1033,32 +1391,60 @@
     </div>
   </div>
 
-  <!-- Login Gate -->
-  <div class="login-gate-overlay" id="appLoginOverlay">
+  <!-- หน้าจอเข้าสู่ระบบก่อนใช้งาน -->
+  <div class="login-gate-overlay" id="appLoginOverlay" role="dialog" aria-modal="true" aria-labelledby="loginGateTitle">
     <form class="login-gate-card" id="loginGateForm" autocomplete="off">
-      <div class="login-gate-logo">⚡</div>
-      <h2 style="margin:0 0 4px; font-size:19px;">Energy Saving Checklist</h2>
-      <p style="margin:0 0 16px; font-size:12.5px; color:var(--muted);">กรุณากรอกชื่อผู้ใช้และรหัสผ่านเพื่อเข้าใช้งาน</p>
-      <input type="text" id="loginUserInput" class="input-field" placeholder="Name (ut)..." required>
-      <input type="password" id="loginPassInput" class="input-field" placeholder="Password (nytp2026)..." required>
+      <div class="login-gate-head">
+        <div class="login-gate-logo">⚡</div>
+        <h2 id="loginGateTitle">Energy Saving Checklist</h2>
+        <p>กรุณากรอกชื่อผู้ใช้และรหัสผ่านเพื่อเข้าใช้งานระบบ</p>
+      </div>
+      <div class="login-gate-field">
+        <label for="loginUserInput">Name</label>
+        <input type="text" id="loginUserInput" class="input-field" placeholder="กรอก Name..." autocomplete="username" required>
+      </div>
+      <div class="login-gate-field">
+        <label for="loginPassInput">Password</label>
+        <input type="password" id="loginPassInput" class="input-field" placeholder="กรอก Password..." autocomplete="current-password" required>
+      </div>
       <div class="inline-err" id="loginGateErr" style="margin-bottom:10px;">Name หรือ Password ไม่ถูกต้อง</div>
-      <button type="submit" class="btn btn-navy" style="width:100%; height:40px;">เข้าสู่ระบบ</button>
+      <button type="submit" class="btn btn-navy login-gate-btn" id="loginGateBtn">เข้าสู่ระบบ</button>
     </form>
   </div>
 
-  <div id="toast"></div>
+  <div id="toast" role="status"></div>
 
   <script>
-    (function() {
+    (function () {
       const APP_USER = 'ut';
       const APP_PASS = 'nytp2026';
+      const STORAGE_APP_AUTH = 'es_checklist_app_auth_v2';
       const ADMIN_PASS = 'ci2026';
-      let APP_VERSION = '1.1.0';
 
-      // Power Automate Flow URLs (Hardcoded Defaults)
-      const DEFAULT_SAVE_URL = 'https://default5eee0a798e044820afe9907a209c04.eb.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/13/workflows/d79ef0d4a4a24e36bf6e2109e80f57b2/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=YEi8tb6goeZjFaVOTYv8JliCZG6B59sxCxgZKTefcRo';
-      const DEFAULT_READ_URL = 'https://default5eee0a798e044820afe9907a209c04.eb.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/20/workflows/abb13e733a34415db63ddad76cedfadf/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=_kjQr-hirsarBcJ8ofjvEo4Mr_CiRJ1xAH-wRxoMfJ4';
-      const DEFAULT_DELETE_URL = 'https://default5eee0a798e044820afe9907a209c04.eb.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/20/workflows/ae9142dcf43849a4ad04687c22cabafd/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=72rBy7mLIR3zbeX3idXTemPuJznBZFbISDfA3xeLgMw';
+      function unlockApp() {
+        document.body.classList.remove('app-locked');
+      }
+      try {
+        if (sessionStorage.getItem(STORAGE_APP_AUTH) === '1') unlockApp();
+      } catch (e) {}
+
+      const loginForm = document.getElementById('loginGateForm');
+      if (loginForm) {
+        loginForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const u = (document.getElementById('loginUserInput').value || '').trim();
+          const p = (document.getElementById('loginPassInput').value || '').trim();
+          const errEl = document.getElementById('loginGateErr');
+          if (u === APP_USER && p === APP_PASS) {
+            errEl.classList.remove('show');
+            unlockApp();
+            try { sessionStorage.setItem(STORAGE_APP_AUTH, '1'); } catch (err) {}
+          } else {
+            errEl.classList.add('show');
+            document.getElementById('loginPassInput').focus();
+          }
+        });
+      }
 
       const STORAGE_DATA = 'es_checklist_data_v2';
       const STORAGE_ADMIN = 'es_checklist_admin_v1';
@@ -1073,13 +1459,39 @@
       const STORAGE_ICON = 'es_checklist_icon_v1';
       const STORAGE_RECORD_HEADER = 'es_checklist_record_header_v1';
 
+      let APP_VERSION = '1.1.0';
+
+      const DEFAULT_SAVE_URL = 'https://default5eee0a798e044820afe9907a209c04.eb.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/13/workflows/d79ef0d4a4a24e36bf6e2109e80f57b2/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=YEi8tb6goeZjFaVOTYv8JliCZG6B59sxCxgZKTefcRo';
+      const DEFAULT_READ_URL = 'https://default5eee0a798e044820afe9907a209c04.eb.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/20/workflows/abb13e733a34415db63ddad76cedfadf/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=_kjQr-hirsarBcJ8ofjvEo4Mr_CiRJ1xAH-wRxoMfJ4';
+      const DEFAULT_DELETE_URL = 'https://default5eee0a798e044820afe9907a209c04.eb.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/20/workflows/ae9142dcf43849a4ad04687c22cabafd/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=72rBy7mLIR3zbeX3idXTemPuJznBZFbISDfA3xeLgMw';
+
       const MN = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
       const MS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+
+      let SEED_DATA = {};
+      try {
+        const raw = JSON.parse(document.getElementById('app-data').textContent);
+        if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
+          SEED_DATA = raw;
+        }
+      } catch (e) {}
 
       const $ = id => document.getElementById(id);
       const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
       const fmt = (n, d = 1) => (+n || 0).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
       const pad2 = n => String(n).padStart(2, '0');
+      const todayStr = () => {
+        const d = new Date();
+        return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+      };
+      function toast(t) {
+        const el = $('toast');
+        if (!el) return;
+        el.textContent = t;
+        el.style.display = 'block';
+        clearTimeout(el._t);
+        el._t = setTimeout(() => { el.style.display = 'none'; }, 4000);
+      }
 
       let DATA = null;
       try {
@@ -1087,29 +1499,52 @@
         if (saved) DATA = JSON.parse(saved);
       } catch (e) {}
       if (!DATA || typeof DATA !== 'object' || !Object.keys(DATA).length) {
-        DATA = JSON.parse(document.getElementById('app-data').textContent);
+        DATA = JSON.parse(JSON.stringify(SEED_DATA));
       }
 
       let selectedDate = '2026-12-25';
-      let searchQuery = '';
-      let dm = 'k', om = 'k', tableMode = 'daily';
       let editingMachineIdx = null;
+      let dm = 'k';
+      let om = 'k';
+      let tableMode = 'daily';
+      let searchQuery = '';
 
-      function toast(t) {
-        const el = $('toast');
-        if (!el) return;
-        el.textContent = t;
-        el.style.display = 'block';
-        clearTimeout(el._t);
-        el._t = setTimeout(() => { el.style.display = 'none'; }, 3500);
+      // Record Section Editable Title & Subtitle
+      const DEFAULT_RECORD_TITLE = 'รายการเครื่องจักรลดการใช้พลังงาน';
+      const DEFAULT_RECORD_SUB = 'บันทึกเวลาหยุดเดินเครื่องเพื่อคำนวณ kWh และค่าไฟที่ประหยัดได้';
+      let recordHeaderCustom = { title: DEFAULT_RECORD_TITLE, sub: '' };
+      try {
+        const rh = JSON.parse(localStorage.getItem(STORAGE_RECORD_HEADER) || 'null');
+        if (rh && typeof rh === 'object') {
+          recordHeaderCustom.title = rh.title || DEFAULT_RECORD_TITLE;
+          recordHeaderCustom.sub = rh.sub || '';
+        }
+      } catch (e) {}
+
+      function switchPage(view) {
+        const isChecklist = view === 'checklist';
+        $('viewChecklist').classList.toggle('hid', !isChecklist);
+        $('viewDashboard').classList.toggle('hid', isChecklist);
+        $('tabChecklistBtn').classList.toggle('active', isChecklist);
+        $('tabDashboardBtn').classList.toggle('active', !isChecklist);
+        $('tabChecklistBtn').setAttribute('aria-selected', String(isChecklist));
+        $('tabDashboardBtn').setAttribute('aria-selected', String(!isChecklist));
       }
+
+      $('tabChecklistBtn').onclick = () => switchPage('checklist');
+      $('tabDashboardBtn').onclick = () => switchPage('dashboard');
 
       function saveData() {
         try { localStorage.setItem(STORAGE_DATA, JSON.stringify(DATA)); } catch (e) {}
       }
 
-      function getYM(dateStr) { return dateStr.slice(0, 7); }
-      function getDayNum(dateStr) { return String(parseInt(dateStr.slice(8, 10), 10)); }
+      function getYM(dateStr) {
+        return dateStr.slice(0, 7);
+      }
+
+      function getDayNum(dateStr) {
+        return String(parseInt(dateStr.slice(8, 10), 10));
+      }
 
       function ensureMonth(ym) {
         if (!DATA[ym]) {
@@ -1127,34 +1562,565 @@
         return DATA[ym];
       }
 
-      // Login Gate
-      if (sessionStorage.getItem('es_auth') === '1') document.body.classList.remove('app-locked');
-      $('loginGateForm').onsubmit = (e) => {
-        e.preventDefault();
-        if ($('loginUserInput').value.trim() === APP_USER && $('loginPassInput').value.trim() === APP_PASS) {
-          document.body.classList.remove('app-locked');
-          sessionStorage.setItem('es_auth', '1');
+      function updateMachineStop(machineName, kw80, hrs, startTime, endTime, isSynced = false) {
+        const ym = getYM(selectedDate);
+        const dn = getDayNum(selectedDate);
+        const mObj = ensureMonth(ym);
+        if (!mObj.d[dn]) mObj.d[dn] = {};
+
+        const cleanHrs = Math.max(0, Math.min(24, Number(hrs) || 0));
+        if (cleanHrs <= 0 && !startTime && !endTime) {
+          delete mObj.d[dn][machineName];
+          if (Object.keys(mObj.d[dn]).length === 0) delete mObj.d[dn];
         } else {
-          $('loginGateErr').classList.add('show');
+          const kwh = Math.round(cleanHrs * kw80 * 100) / 100;
+          mObj.d[dn][machineName] = [cleanHrs, kwh, startTime || '', endTime || '', isSynced ? 1 : 0];
         }
-      };
-
-      // Navigation
-      $('tabChecklistBtn').onclick = () => {
-        $('viewChecklist').classList.remove('hid');
-        $('viewDashboard').classList.add('hid');
-        $('tabChecklistBtn').classList.add('active');
-        $('tabDashboardBtn').classList.remove('active');
-      };
-      $('tabDashboardBtn').onclick = () => {
-        $('viewDashboard').classList.remove('hid');
-        $('viewChecklist').classList.add('hid');
-        $('tabDashboardBtn').classList.add('active');
-        $('tabChecklistBtn').classList.remove('active');
+        saveData();
         renderAnalytics();
+      }
+
+      function renderChecklist() {
+        const ym = getYM(selectedDate);
+        const dn = getDayNum(selectedDate);
+        const mObj = ensureMonth(ym);
+        const dayRec = mObj.d[dn] || {};
+        const cost = +mObj.C || 0;
+        const pct = +mObj.P || 80;
+
+        const [y, m, d] = selectedDate.split('-');
+        const dateLabel = `วันที่ ${parseInt(d, 10)} ${MN[parseInt(m, 10) - 1]} ${y}`;
+        $('recordTitleText').textContent = recordHeaderCustom.title || DEFAULT_RECORD_TITLE;
+        $('checklistSub').textContent = recordHeaderCustom.sub
+          ? `${recordHeaderCustom.sub} • ${dateLabel} • ค่าไฟ ฿${fmt(cost, 2)}/Unit`
+          : `${dateLabel} • ค่าไฟ ฿${fmt(cost, 2)}/Unit`;
+
+        let activeCount = 0;
+        let todayHrs = 0;
+        let todayKwh = 0;
+        mObj.m.forEach(mc => {
+          const rec = dayRec[mc[0]];
+          if (rec && rec[0] > 0) {
+            activeCount++;
+            todayHrs += +rec[0] || 0;
+            todayKwh += +rec[1] || 0;
+          }
+        });
+        const todayBaht = todayKwh * cost;
+
+        $('checklistCountPill').textContent = `หยุดเครื่อง ${activeCount} / ${mObj.m.length} เครื่อง`;
+        $('checklistCountPill').className = `status-pill ${activeCount > 0 ? 'teal' : 'muted'}`;
+
+        $('checklistMiniStats').innerHTML = `
+          <div class="mini-stat">
+            <div class="mini-stat-label">เครื่องจักรที่หยุดเดินเครื่อง (${parseInt(d, 10)} ${MS[parseInt(m, 10) - 1]})</div>
+            <div class="mini-stat-val">${activeCount} <small>/ ${mObj.m.length} เครื่อง</small></div>
+          </div>
+          <div class="mini-stat blue">
+            <div class="mini-stat-label">รวมชั่วโมงหยุดวันนี้</div>
+            <div class="mini-stat-val">${fmt(todayHrs, 1)} <small>ชั่วโมง</small></div>
+          </div>
+          <div class="mini-stat orange">
+            <div class="mini-stat-label">พลังงานที่ลดได้วันนี้</div>
+            <div class="mini-stat-val">${fmt(todayKwh, 1)} <small>kWh (฿${fmt(todayBaht, 0)})</small></div>
+          </div>
+        `;
+
+        const listEl = $('machineChecklist');
+        if (editingMachineIdx !== null && listEl.querySelector('.editor-box')) return;
+        listEl.innerHTML = '';
+
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = mObj.m
+          .map((mc, idx) => ({ mc, idx }))
+          .filter(({ mc }) => !q || mc[0].toLowerCase().includes(q) || String(mc[3] || '').toLowerCase().includes(q));
+
+        if (!filtered.length) {
+          listEl.innerHTML = `<div style="text-align:center; padding:32px 16px; color:var(--muted);">ไม่พบเครื่องจักรที่ตรงกับคำค้นหา</div>`;
+          return;
+        }
+
+        filtered.forEach(({ mc, idx }) => {
+          const [name, kw80, kw100, mcNo] = mc;
+          const rec = dayRec[name];
+          const hrs = rec ? (+rec[0] || 0) : 0;
+          const kwh = rec ? (+rec[1] || 0) : 0;
+          const baht = kwh * cost;
+          const isStopped = hrs > 0;
+          const isSaved = isStopped && rec[4] !== 0;
+          const btnStateClass = isSaved ? 'saved' : (isStopped ? 'ready' : '');
+          const btnLabel = isSaved ? 'บันทึกแล้ว' : 'บันทึก';
+          const isEditing = editingMachineIdx === idx;
+
+          const card = document.createElement('div');
+          card.className = `machine-item ${isStopped ? 'is-stopped' : ''}`;
+          card.dataset.idx = idx;
+
+          let html = `
+            <div class="machine-top">
+              <div class="mc-badge">${idx + 1}</div>
+              <div class="mc-info">
+                <div class="mc-header">
+                  <h3 class="mc-title">${esc(name)}</h3>
+                  <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                    ${isStopped ? `<span class="mc-saving-tag">⚡ ${fmt(kwh, 1)} kWh · ฿${fmt(baht, 0)}</span>` : ''}
+                    <button type="button" class="btn btn-accent adm btn-edit-mc" data-idx="${idx}" style="padding:3px 8px; font-size:11.5px;">✏️ แก้ไข</button>
+                    <button type="button" class="btn btn-danger adm btn-del-mc" data-idx="${idx}" style="padding:3px 8px; font-size:11.5px;">🗑️ ลบ</button>
+                  </div>
+                </div>
+                <div class="mc-meta-row">
+                  ${mcNo ? `<span class="mc-tag">NO. ${esc(mcNo)}</span>` : ''}
+                  <span>กำลังไฟ (${pct}%): <b>${fmt(kw80, 1)} kW</b></span>
+                  <span>•</span>
+                  <span>พิกัดเต็ม: ${fmt(kw100, 1)} kW</span>
+                </div>
+          `;
+
+          if (isEditing) {
+            html += `
+              <div class="editor-box">
+                <div class="editor-field full">
+                  <label>ชื่อเครื่องจักร</label>
+                  <input type="text" id="ed-name-${idx}" value="${esc(name)}">
+                </div>
+                <div class="editor-field">
+                  <label>หมายเลขเครื่อง (NO.)</label>
+                  <input type="text" id="ed-no-${idx}" value="${esc(mcNo)}">
+                </div>
+                <div class="editor-field">
+                  <label>KW (${pct}% ใช้คำนวณ kWh)</label>
+                  <input type="number" step="0.1" min="0" id="ed-kw80-${idx}" value="${kw80}">
+                </div>
+                <div class="editor-field full">
+                  <label>KW (100% พิกัดเต็ม)</label>
+                  <input type="number" step="0.1" min="0" id="ed-kw100-${idx}" value="${kw100}" oninput="const p=${pct}; const t=document.getElementById('ed-kw80-${idx}'); if(t) t.value=(Math.round((+this.value||0)*p)/100).toFixed(1);">
+                </div>
+                <div class="editor-actions">
+                  <button type="button" class="btn btn-cancel-ed">ยกเลิก</button>
+                  <button type="button" class="btn btn-navy btn-save-ed" data-idx="${idx}">บันทึกข้อมูลเครื่อง</button>
+                </div>
+              </div>
+            `;
+          }
+
+          const totalMins = Math.round(hrs * 60);
+          const hrPart = hrs > 0 ? Math.floor(totalMins / 60) : '';
+          const minPart = hrs > 0 ? (totalMins % 60) : '';
+
+          html += `
+              </div>
+            </div>
+            <div class="stop-controls">
+              <div class="stop-toggle-wrap">
+                <button type="button" class="stop-toggle-btn ${btnStateClass}" data-idx="${idx}">
+                  ${btnLabel}
+                </button>
+              </div>
+              <div class="time-field">
+                <label>ชั่วโมง</label>
+                <input type="number" class="inp-hr" data-idx="${idx}" min="0" max="24" step="1" placeholder="0" value="${hrPart}">
+              </div>
+              <div class="time-field">
+                <label>นาที</label>
+                <input type="number" class="inp-min" data-idx="${idx}" min="0" max="59" step="1" placeholder="0" value="${minPart}">
+              </div>
+            </div>
+          `;
+
+          card.innerHTML = html;
+          listEl.appendChild(card);
+        });
+      }
+
+      // Record Header Editor (Admin)
+      $('editRecordHeaderBtn').onclick = () => {
+        $('recordTitleInput').value = recordHeaderCustom.title || DEFAULT_RECORD_TITLE;
+        $('recordSubInput').value = recordHeaderCustom.sub || '';
+        $('recordHeaderEditor').classList.toggle('open');
+      };
+      $('cancelRecordHeaderBtn').onclick = () => $('recordHeaderEditor').classList.remove('open');
+      $('saveRecordHeaderBtn').onclick = () => {
+        recordHeaderCustom.title = $('recordTitleInput').value.trim() || DEFAULT_RECORD_TITLE;
+        recordHeaderCustom.sub = $('recordSubInput').value.trim();
+        try { localStorage.setItem(STORAGE_RECORD_HEADER, JSON.stringify(recordHeaderCustom)); } catch (e) {}
+        $('recordHeaderEditor').classList.remove('open');
+        renderChecklist();
+        toast('บันทึกหัวข้อหน้า Record เรียบร้อยแล้ว ✓');
       };
 
-      // Flow URL helper
+      // Checklist Event Delegation
+      $('machineChecklist').addEventListener('click', (e) => {
+        const ym = getYM(selectedDate);
+        const mObj = ensureMonth(ym);
+
+        const editBtn = e.target.closest('.btn-edit-mc');
+        if (editBtn) {
+          editingMachineIdx = Number(editBtn.dataset.idx);
+          renderChecklist();
+          return;
+        }
+
+        const cancelBtn = e.target.closest('.btn-cancel-ed');
+        if (cancelBtn) {
+          editingMachineIdx = null;
+          renderChecklist();
+          return;
+        }
+
+        const saveBtn = e.target.closest('.btn-save-ed');
+        if (saveBtn) {
+          const idx = Number(saveBtn.dataset.idx);
+          const oldName = mObj.m[idx][0];
+          const newName = $(`ed-name-${idx}`).value.trim();
+          const newNo = $(`ed-no-${idx}`).value.trim();
+          const newKw80 = Math.max(0, +$(`ed-kw80-${idx}`).value || 0);
+          const newKw100 = Math.max(0, +$(`ed-kw100-${idx}`).value || 0);
+          if (!newName) return;
+
+          mObj.m[idx] = [newName, newKw80, newKw100, newNo];
+          if (oldName !== newName) {
+            Object.values(mObj.d).forEach(dayObj => {
+              if (dayObj[oldName]) {
+                dayObj[newName] = dayObj[oldName];
+                delete dayObj[oldName];
+              }
+            });
+          }
+          Object.values(mObj.d).forEach(dayObj => {
+            if (dayObj[newName]) {
+              const h = +dayObj[newName][0] || 0;
+              dayObj[newName][1] = Math.round(h * newKw80 * 100) / 100;
+            }
+          });
+
+          editingMachineIdx = null;
+          saveData();
+          renderAll();
+          toast('บันทึกข้อมูลเครื่องจักรเรียบร้อยแล้ว ✓');
+          return;
+        }
+
+        const delBtn = e.target.closest('.btn-del-mc');
+        if (delBtn) {
+          if (!delBtn.dataset.arm) {
+            delBtn.dataset.arm = '1';
+            delBtn.textContent = 'ยืนยันลบ?';
+            setTimeout(() => {
+              if (delBtn.isConnected) {
+                delete delBtn.dataset.arm;
+                delBtn.textContent = '🗑️ ลบ';
+              }
+            }, 2500);
+            return;
+          }
+          const idx = Number(delBtn.dataset.idx);
+          const removedName = mObj.m[idx][0];
+          mObj.m.splice(idx, 1);
+          Object.values(mObj.d).forEach(dayObj => { delete dayObj[removedName]; });
+          editingMachineIdx = null;
+          saveData();
+          renderAll();
+          toast(`ลบเครื่องจักร ${removedName} แล้ว`);
+          return;
+        }
+
+        const toggleBtn = e.target.closest('.stop-toggle-btn');
+        if (toggleBtn) {
+          const idx = Number(toggleBtn.dataset.idx);
+          const card = toggleBtn.closest('.machine-item');
+          const [name, kw80] = mObj.m[idx];
+          const hrVal = Math.max(0, Math.min(24, parseInt(card.querySelector('.inp-hr')?.value, 10) || 0));
+          const minVal = hrVal >= 24 ? 0 : Math.max(0, Math.min(59, parseInt(card.querySelector('.inp-min')?.value, 10) || 0));
+          const hrs = Math.round((hrVal + minVal / 60) * 10000) / 10000;
+          if (hrs <= 0) {
+            toast('กรุณาระบุเวลา (ชั่วโมง / นาที) ก่อนกดบันทึกข้อมูล');
+            card.querySelector('.inp-hr')?.focus();
+            return;
+          }
+          const dn = getDayNum(selectedDate);
+          const prevRec = (mObj.d[dn] || {})[name];
+          const wasSaved = prevRec && prevRec[0] === hrs && prevRec[4] !== 0;
+          updateMachineStop(name, kw80, hrs, '', '', wasSaved);
+          renderChecklist();
+          const freshBtn = $('machineChecklist').querySelector(`.stop-toggle-btn[data-idx="${idx}"]`);
+          sendMachineToSharePoint(idx, freshBtn);
+        }
+      });
+
+      $('machineChecklist').addEventListener('input', (e) => {
+        if (!e.target.classList.contains('inp-hr') && !e.target.classList.contains('inp-min')) return;
+        const card = e.target.closest('.machine-item');
+        if (!card) return;
+        const hrVal = Math.max(0, Math.min(24, parseInt(card.querySelector('.inp-hr')?.value, 10) || 0));
+        const minVal = hrVal >= 24 ? 0 : Math.max(0, Math.min(59, parseInt(card.querySelector('.inp-min')?.value, 10) || 0));
+        const hasTime = hrVal > 0 || minVal > 0;
+        const btn = card.querySelector('.stop-toggle-btn');
+        if (btn) {
+          btn.classList.toggle('ready', hasTime);
+          btn.classList.remove('saved');
+          btn.textContent = 'บันทึก';
+        }
+      });
+
+      $('machineChecklist').addEventListener('change', (e) => {
+        if (!e.target.classList.contains('inp-hr') && !e.target.classList.contains('inp-min')) return;
+        const ym = getYM(selectedDate);
+        const mObj = ensureMonth(ym);
+        const idx = Number(e.target.dataset.idx);
+        if (isNaN(idx) || !mObj.m[idx]) return;
+        const [name, kw80] = mObj.m[idx];
+        const card = e.target.closest('.machine-item');
+        const hrVal = Math.max(0, Math.min(24, parseInt(card.querySelector('.inp-hr')?.value, 10) || 0));
+        const minVal = hrVal >= 24 ? 0 : Math.max(0, Math.min(59, parseInt(card.querySelector('.inp-min')?.value, 10) || 0));
+        const h = Math.round((hrVal + minVal / 60) * 10000) / 10000;
+        updateMachineStop(name, kw80, h, '', '', false);
+        renderChecklist();
+      });
+
+      // Analytics Calculations & Charts
+      function calcMonthStats() {
+        const ym = getYM(selectedDate);
+        const mObj = ensureMonth(ym);
+        const [yy, mm] = ym.split('-').map(Number);
+        const dim = new Date(yy, mm, 0).getDate();
+        const T = +mObj.T || 125000;
+        const W = +mObj.W || 29;
+        const C = +mObj.C || 3.2;
+        const td = T / W;
+
+        const D = {};
+        const MC = {};
+        mObj.m.forEach(mc => { MC[mc[0]] = { h: 0, k: 0, kw80: mc[1] || 0 }; });
+
+        for (let d = 1; d <= dim; d++) {
+          const rec = mObj.d[String(d)];
+          if (!rec) continue;
+          let dh = 0, dk = 0;
+          mObj.m.forEach(mc => {
+            const v = rec[mc[0]];
+            if (v) {
+              dh += +v[0] || 0;
+              dk += +v[1] || 0;
+              MC[mc[0]].h += +v[0] || 0;
+              MC[mc[0]].k += +v[1] || 0;
+            }
+          });
+          if (dh > 0 || dk > 0) {
+            D[d] = { h: dh, k: dk, b: dk * C };
+          }
+        }
+
+        const recDays = Object.keys(D).map(Number).sort((a, b) => a - b);
+        const tk = recDays.reduce((s, d) => s + D[d].k, 0);
+        const th = recDays.reduce((s, d) => s + D[d].h, 0);
+        const selDayNum = parseInt(getDayNum(selectedDate), 10);
+        const todayData = D[selDayNum] || { h: 0, k: 0, b: 0 };
+
+        return { ym, yy, mm, dim, T, W, C, td, D, MC, recDays, tk, th, selDayNum, todayData };
+      }
+
+      function nice(mx) {
+        const p = Math.pow(10, Math.floor(Math.log10(Math.max(mx, 1) / 4)));
+        const st = [1, 2, 2.5, 5, 10].map(x => x * p).find(x => mx / x <= 5) || p * 10;
+        return [Math.ceil(mx / st) * st, st];
+      }
+
+      function svgGrid(top, st, L, R, y) {
+        let s = '';
+        for (let v = 0; v <= top + 1e-6; v += st) {
+          s += `<line x1="${L}" x2="${R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--border)"/>`;
+          s += `<text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" font-size="10" fill="var(--muted-light)">${fmt(v, st < 1 ? 1 : 0)}</text>`;
+        }
+        return s;
+      }
+
+      function renderAnalytics() {
+        const c = calcMonthStats();
+        const mName = MN[c.mm - 1];
+        const mShort = MS[c.mm - 1];
+
+        const todayPct = c.td ? (c.todayData.k / c.td) * 100 : 0;
+        const monthPct = c.T ? (c.tk / c.T) * 100 : 0;
+        const avgDaily = c.recDays.length ? c.tk / c.recDays.length : 0;
+        const ytdDays = c.recDays.filter(d => d <= c.selDayNum);
+        const ytdDaysCount = ytdDays.length;
+        const ytdActual = ytdDays.reduce((s, d) => s + c.D[d].k, 0);
+        const ytdTarget = ytdDaysCount * c.td;
+        const ytdPct = ytdTarget ? (ytdActual / ytdTarget) * 100 : 0;
+        const ytdDiff = ytdActual - ytdTarget;
+
+        $('kpiGrid').innerHTML = `
+          <div class="kpi-card">
+            <div class="kpi-label"><span>บันทึกวันนี้ (${c.selDayNum} ${mShort})</span></div>
+            <div class="kpi-val">${fmt(c.todayData.k, 1)} <small>/ ${fmt(c.td, 1)} kWh = <b>${fmt(todayPct, 1)}%</b></small></div>
+            <div class="kpi-bar"><i style="width:${Math.min(todayPct, 100)}%"></i></div>
+            <div class="kpi-sub">ลดเวลา ${fmt(c.todayData.h, 1)} ชม. • ประหยัด <b>฿${fmt(c.todayData.b, 0)}</b></div>
+          </div>
+          <div class="kpi-card blue">
+            <div class="kpi-label"><span>สะสมเดือน ${mName}</span></div>
+            <div class="kpi-val">${fmt(c.tk, 1)} <small>/ ${fmt(c.T, 0)} kWh = <b>${fmt(monthPct, 1)}%</b></small></div>
+            <div class="kpi-bar"><i style="width:${Math.min(monthPct, 100)}%; background:var(--accent)"></i></div>
+            <div class="kpi-sub">ประหยัดสะสม <b>฿${fmt(c.tk * c.C, 0)}</b> • เฉลี่ย ${fmt(avgDaily, 1)} kWh/วัน</div>
+          </div>
+          <div class="kpi-card orange">
+            <div class="kpi-label"><span>Year to Date (ถึง ${c.selDayNum} ${mShort})</span></div>
+            <div class="kpi-val">${fmt(ytdActual, 1)} <small>/ ${fmt(ytdTarget, 1)} kWh = <b>${fmt(ytdPct, 1)}%</b></small></div>
+            <div class="kpi-bar"><i style="width:${Math.min(ytdPct, 100)}%; background:${ytdActual >= ytdTarget ? 'var(--teal)' : 'var(--warn)'}"></i></div>
+            <div class="kpi-sub">Target สะสม ${ytdDaysCount} วันที่มีข้อมูล • <span class="${ytdDiff >= 0 ? 'up' : 'dn'}">${ytdDiff >= 0 ? '+' : '−'}${fmt(Math.abs(ytdDiff), 1)} kWh</span></div>
+          </div>
+        `;
+
+        // 1. Daily Bar Chart
+        const tl = dm === 'k' ? c.td : dm === 'b' ? c.td * c.C : null;
+        const unitLabel = { k: 'kWh', b: '฿', h: 'ชม.' }[dm];
+        const vals = c.recDays.map(d => c.D[d][dm]);
+        const [top1, st1] = nice(Math.max(tl || 0, ...vals, 1) * 1.15);
+        const L = 52, R = 670, Tp = 58, B = 260;
+        const y1 = v => B - (v / top1) * (B - Tp);
+        const sw = (R - L) / c.dim;
+
+        let s1 = svgGrid(top1, st1, L, R, y1);
+        for (let d = 1; d <= c.dim; d++) {
+          const cx = L + (d - 0.5) * sw;
+          const x = cx - sw * 0.36;
+          const w = sw * 0.72;
+          const isSel = d === c.selDayNum;
+          s1 += `<rect x="${x}" y="${Tp}" width="${w}" height="${B - Tp}" fill="${isSel ? 'var(--accent-soft)' : 'var(--track)'}" opacity="${isSel ? '0.9' : '0.45'}"/>`;
+          if (c.D[d]) {
+            const v = c.D[d][dm];
+            const col = tl == null || v >= tl ? 'var(--teal)' : 'var(--warn)';
+            const barTop = y1(v);
+            const lblTxt = dm === 'b' ? `฿${fmt(v, 0)}` : dm === 'h' ? `${fmt(v, 0)} ชม.` : fmt(v, 0);
+            const lblY = Math.max(barTop - 4, 48);
+            s1 += `<rect x="${x}" y="${barTop}" width="${w}" height="${B - barTop}" rx="2" fill="${col}" ${isSel ? 'stroke="var(--ink)" stroke-width="1.5"' : ''}><title>วันที่ ${d}: ${fmt(v, 1)} ${unitLabel}</title></rect>`;
+            s1 += `<text x="${cx}" y="${lblY}" transform="rotate(-90, ${cx}, ${lblY})" text-anchor="start" dominant-baseline="central" font-size="9" font-weight="700" fill="${col}">${lblTxt}</text>`;
+          }
+          if (d % 2 === 1 || isSel) {
+            s1 += `<text x="${cx}" y="${B + 15}" text-anchor="middle" font-size="9.5" font-weight="${isSel ? '700' : '400'}" fill="${isSel ? 'var(--ink)' : 'var(--muted-light)'}">${d}</text>`;
+          }
+        }
+        if (tl != null) {
+          s1 += `<line x1="${L}" x2="${R}" y1="${y1(tl)}" y2="${y1(tl)}" stroke="var(--fail)" stroke-width="1.6" stroke-dasharray="5 4"/>`;
+          s1 += `<text x="${R}" y="${y1(tl) - 5}" text-anchor="end" font-size="10" font-weight="700" fill="var(--fail)">Target/Day ${fmt(tl, 1)}</text>`;
+        }
+        $('dailyChart').innerHTML = s1;
+        $('dailyChartSub').textContent = `${mName} ${c.yy} • Target/Day ${fmt(c.td, 1)} kWh (${c.W} วันทำงาน)`;
+
+        // 2. Monthly Target vs Actual Chart
+        const monthPts = [];
+        for (let m = 1; m <= 12; m++) {
+          const ymKey = `${c.yy}-${pad2(m)}`;
+          const mo = DATA[ymKey];
+          let actKwh = 0;
+          let hasData = false;
+          const tgtKwh = mo ? (+mo.T || c.T) : c.T;
+          if (mo && mo.d) {
+            Object.values(mo.d).forEach(dayObj => {
+              mo.m.forEach(mc => {
+                const entry = dayObj[mc[0]];
+                if (entry && (+entry[1] || 0) > 0) {
+                  actKwh += +entry[1] || 0;
+                  hasData = true;
+                }
+              });
+            });
+          }
+          monthPts.push({ m, label: MS[m - 1], act: actKwh, tgt: tgtKwh, hasData, isCur: m === c.mm });
+        }
+        const [top2, st2] = nice(Math.max(...monthPts.map(p => Math.max(p.tgt, p.act)), 1) * 1.18);
+        const B2 = 230, Tp2 = 24;
+        const y2 = v => B2 - (v / top2) * (B2 - Tp2);
+        const sw2 = (R - L) / 12;
+        const X2 = i => L + (i + 0.5) * sw2;
+        let s2 = svgGrid(top2, st2, L, R, y2);
+
+        monthPts.forEach((p, i) => {
+          const cx = X2(i);
+          const bx = cx - sw2 * 0.28;
+          const bw = sw2 * 0.56;
+          s2 += `<rect x="${bx}" y="${Tp2}" width="${bw}" height="${B2 - Tp2}" fill="${p.isCur ? 'var(--accent-soft)' : 'var(--track)'}" opacity="${p.isCur ? '0.75' : '0.35'}"/>`;
+          if (p.hasData) {
+            const col = p.act >= p.tgt ? 'var(--teal)' : 'var(--warn)';
+            s2 += `<rect x="${bx}" y="${y2(p.act)}" width="${bw}" height="${B2 - y2(p.act)}" rx="3" fill="${col}" ${p.isCur ? 'stroke="var(--ink)" stroke-width="1.5"' : ''}><title>${p.label} ${c.yy}: Actual ${fmt(p.act, 1)} / Target ${fmt(p.tgt, 0)} kWh</title></rect>`;
+            s2 += `<text x="${cx}" y="${y2(p.act) - 6}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${col}">${fmt(p.act, 0)}</text>`;
+          }
+          s2 += `<text x="${cx}" y="${B2 + 15}" text-anchor="middle" font-size="10" font-weight="${p.isCur ? '700' : '400'}" fill="${p.isCur ? 'var(--ink)' : 'var(--muted-light)'}">${p.label}</text>`;
+        });
+
+        s2 += `<polyline points="${monthPts.map((p, i) => `${X2(i)},${y2(p.tgt)}`).join(' ')}" fill="none" stroke="var(--fail)" stroke-width="1.8" stroke-dasharray="5 4"/>`;
+        s2 += `<text x="${R}" y="${y2(c.T) - 6}" text-anchor="end" font-size="10" font-weight="700" fill="var(--fail)">Target/Month ${fmt(c.T, 0)} kWh</text>`;
+
+        const activeMonths = monthPts.map((p, i) => ({ ...p, i })).filter(p => p.hasData);
+        if (activeMonths.length > 1) {
+          s2 += `<polyline points="${activeMonths.map(p => `${X2(p.i)},${y2(p.act)}`).join(' ')}" fill="none" stroke="var(--accent)" stroke-width="2.2"/>`;
+        }
+        activeMonths.forEach(p => {
+          s2 += `<circle cx="${X2(p.i)}" cy="${y2(p.act)}" r="4.5" fill="${p.act >= p.tgt ? 'var(--teal)' : 'var(--warn)'}" stroke="#fff" stroke-width="1.5"><title>${p.label} ${c.yy}: Actual ${fmt(p.act, 1)} kWh (${fmt(p.tgt ? (p.act / p.tgt) * 100 : 0, 1)}%)</title></circle>`;
+        });
+
+        $('trendChart').innerHTML = s2;
+        $('trendChartSub').textContent = `เป้าเดือน ${mName} ${c.yy}: ${fmt(c.T, 0)} kWh • Actual ที่ทำได้: ${fmt(c.tk, 1)} kWh (${fmt(monthPct, 1)}%)`;
+
+        // 3. Machine Ranking
+        const mcArr = Object.entries(c.MC)
+          .map(([n, v]) => ({ n, h: v.h, k: v.k, b: v.k * c.C, kw80: v.kw80 }))
+          .sort((a, b) => b[om] - a[om]);
+        const limitVal = $('mcLimit').value;
+        const shownMc = limitVal === 'all' ? mcArr : mcArr.slice(0, parseInt(limitVal, 10));
+        const mxMc = Math.max(...mcArr.map(a => a[om]), 1);
+        $('machineRanking').innerHTML = shownMc.map(a => {
+          const kTxt = om === 'k' ? `<b>${fmt(a.k, 1)} kWh</b>` : `${fmt(a.k, 0)} kWh`;
+          const bTxt = om === 'b' ? `<b>฿${fmt(a.b, 0)}</b>` : `฿${fmt(a.b, 0)}`;
+          const hTxt = om === 'h' ? `<b>${fmt(a.h, 1)} ชม.</b>` : `${fmt(a.h, 0)} ชม.`;
+          const valLine = om === 'b' ? `${bTxt} · ${kTxt} · ${hTxt}` : om === 'h' ? `${hTxt} · ${kTxt} · ${bTxt}` : `${kTxt} · ${bTxt} · ${hTxt}`;
+          return `
+            <div class="ov">
+              <div class="n" title="${esc(a.n)}">${esc(a.n)}</div>
+              <div class="r"><i style="width:${(a[om] / mxMc) * 100}%"></i></div>
+              <div class="v">${valLine}</div>
+            </div>
+          `;
+        }).join('');
+
+        // 4. Summary Table
+        if (tableMode === 'daily') {
+          $('tableSub').textContent = `สรุปรายวันเดือน ${mName} ${c.yy}`;
+          const lastDay = Math.max(c.selDayNum, ...(c.recDays.length ? c.recDays : [0]));
+          let rows = '';
+          for (let d = 1; d <= lastDay; d++) {
+            const r = c.D[d];
+            if (!r) continue;
+            const df = r.k - c.td;
+            rows += `<tr>
+              <td>${d} ${mShort}</td>
+              <td>${fmt(r.k, 1)}</td>
+              <td>${fmt(c.td, 1)}</td>
+              <td class="${df >= 0 ? 'up' : 'dn'}">${df >= 0 ? '+' : '−'}${fmt(Math.abs(df), 1)}</td>
+              <td>฿${fmt(r.b, 0)}</td>
+              <td>${fmt(r.h, 1)}</td>
+            </tr>`;
+          }
+          if (!rows) rows = `<tr><td colspan="6" style="text-align:center; color:var(--muted); padding:20px;">ยังไม่มีข้อมูลที่บันทึกในเดือนนี้</td></tr>`;
+          $('summaryTable').innerHTML = `<thead><tr><th>วันที่</th><th>Actual (kWh)</th><th>Target/Day</th><th>ผลต่าง</th><th>ประหยัด (฿)</th><th>เวลาหยุด (ชม.)</th></tr></thead><tbody>${rows}</tbody>`;
+        } else {
+          $('tableSub').textContent = `สะสมแยกตามเครื่องจักร เดือน ${mName} ${c.yy}`;
+          const rows = mcArr.map(a => `<tr>
+            <td>${esc(a.n)}</td>
+            <td>${fmt(a.kw80, 1)}</td>
+            <td>${fmt(a.h, 1)}</td>
+            <td>${fmt(a.k, 1)}</td>
+            <td>฿${fmt(a.b, 0)}</td>
+          </tr>`).join('') + `<tr class="total-row"><td>รวมทั้งหมด</td><td>-</td><td>${fmt(c.th, 1)}</td><td>${fmt(c.tk, 1)}</td><td>฿${fmt(c.tk * c.C, 0)}</td></tr>`;
+          $('summaryTable').innerHTML = `<thead><tr><th>เครื่องจักร</th><th>KW (80%)</th><th>เวลาหยุด (ชม.)</th><th>ลดพลังงาน (kWh)</th><th>ประหยัด (฿)</th></tr></thead><tbody>${rows}</tbody>`;
+        }
+      }
+
+      function renderAll() {
+        renderChecklist();
+        renderAnalytics();
+      }
+
+      // Power Automate URLs helper
       function getFlowUrl(type) {
         const pick = (key, fallback) => {
           try {
@@ -1168,223 +2134,920 @@
         return pick(STORAGE_DELETE_URL, DEFAULT_DELETE_URL);
       }
 
-      // Admin Modal
+      async function sendMachineToSharePoint(idx, btn) {
+        const inspector = ($('inspectorName').value || '').trim();
+        if (!inspector) {
+          toast('กรุณาเลือกหรือกรอกชื่อผู้บันทึกก่อนส่งข้อมูลเข้า SharePoint');
+          $('inspectorName').focus();
+          return;
+        }
+        const saveUrl = (getFlowUrl('save') || '').trim();
+        if (!saveUrl) {
+          toast('ยังไม่ได้ตั้งค่า Flow 1 URL');
+          return;
+        }
+        const ym = getYM(selectedDate);
+        const dn = getDayNum(selectedDate);
+        const mObj = ensureMonth(ym);
+        const mc = mObj.m[idx];
+        if (!mc) return;
+        const rec = (mObj.d[dn] || {})[mc[0]];
+        if (!rec || (+rec[0] <= 0 && +rec[1] <= 0)) {
+          toast('กรุณาระบุเวลา (ชั่วโมง / นาที) ก่อนกดบันทึกข้อมูล');
+          return;
+        }
+        const cost = +mObj.C || 0;
+        const hrs = +rec[0] || 0;
+        const kwh = +rec[1] || 0;
+        const baht = Math.round(kwh * cost * 100) / 100;
+        const row = {
+          RecordId: `${selectedDate}_M${idx + 1}`,
+          InspectionDate: selectedDate,
+          MachineNo: mc[3] || String(idx + 1),
+          MachineName: mc[0],
+          KW80: +mc[1] || 0,
+          StartTime: rec[2] || '',
+          EndTime: rec[3] || '',
+          StopHours: hrs,
+          EnergySavedKWh: kwh,
+          CostSavedBaht: baht,
+          Inspector: inspector,
+          RecordedAt: new Date().toLocaleString('th-TH')
+        };
+
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = 'กำลังบันทึก...';
+        }
+        toast(`กำลังบันทึกข้อมูล ${mc[0]} เข้า SharePoint...`);
+
+        const bodyStr = JSON.stringify(row);
+        let ok = false;
+        try {
+          const res = await fetch(saveUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: bodyStr
+          });
+          ok = res.ok;
+        } catch (err) {
+          try {
+            await fetch(saveUrl, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+              body: bodyStr
+            });
+            ok = true;
+          } catch (err2) {
+            ok = false;
+          }
+        }
+        if (ok) {
+          rec[4] = 1;
+          saveData();
+        }
+        if (btn && btn.isConnected) {
+          btn.disabled = false;
+          if (ok) {
+            btn.className = 'stop-toggle-btn saved';
+            btn.textContent = 'บันทึกแล้ว';
+          } else {
+            btn.className = 'stop-toggle-btn ready';
+            btn.textContent = 'บันทึก';
+          }
+        }
+        if (ok) {
+          toast(`บันทึกข้อมูล ${mc[0]} เข้า SharePoint สำเร็จ ✓`);
+          setTimeout(() => syncFromSharePoint(false), 2000);
+        } else {
+          toast(`ส่งข้อมูล ${mc[0]} ไม่สำเร็จ กรุณาตรวจสอบ Flow 1`);
+        }
+      }
+
+      let syncingCloud = false;
+      async function syncFromSharePoint(showFeedback) {
+        if (syncingCloud) return;
+        const readUrl = (getFlowUrl('read') || '').trim();
+        if (!readUrl) {
+          if (showFeedback) toast('ยังไม่ได้ตั้งค่า Flow 2 URL');
+          return;
+        }
+        syncingCloud = true;
+        const btn = $('syncNowBtn');
+        if (showFeedback && btn) btn.disabled = true;
+        if (showFeedback) toast('กำลังรีเฟรชข้อมูลและพื้นหลัง...');
+        try {
+          let res = await fetch(readUrl, { method: 'GET', cache: 'no-store' });
+          if (res.status === 405 || res.status === 400) {
+            res = await fetch(readUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+          }
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          let raw = await res.json();
+          if (typeof raw === 'string') { try { raw = JSON.parse(raw); } catch (e) {} }
+          const list = Array.isArray(raw)
+            ? raw
+            : (Array.isArray(raw?.value) ? raw.value
+              : (Array.isArray(raw?.body?.value) ? raw.body.value
+                : (Array.isArray(raw?.rows) ? raw.rows : [])));
+
+          let syncedRows = 0;
+          let deletedRows = 0;
+          let changed = false;
+          const cloudKeys = new Set();
+
+          list.forEach(row => {
+            if (!row || typeof row !== 'object') return;
+            const dStr = String(row.InspectionDate || row.Date || '').slice(0, 10);
+            const mcName = String(row.MachineName || '').trim();
+            const hrs = Number(row.StopHours);
+            const kwh = Number(row.EnergySavedKWh);
+            const st = String(row.StartTime || '').trim();
+            const et = String(row.EndTime || '').trim();
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(dStr) || !mcName || isNaN(hrs)) return;
+
+            cloudKeys.add(`${dStr}|${mcName}`);
+
+            const ym = getYM(dStr);
+            const dn = getDayNum(dStr);
+            const mObj = ensureMonth(ym);
+            if (!mObj.d[dn]) mObj.d[dn] = {};
+            const mcMeta = mObj.m.find(m => m[0] === mcName);
+            const calcKwh = !isNaN(kwh) && kwh > 0 ? Math.round(kwh * 100) / 100 : Math.round(hrs * (mcMeta ? mcMeta[1] : 0) * 100) / 100;
+            const entry = [Math.round(hrs * 100) / 100, calcKwh, st, et, 1];
+
+            const prev = mObj.d[dn][mcName];
+            if (!prev || prev[0] !== entry[0] || prev[1] !== entry[1] || (prev[2] || '') !== entry[2] || (prev[3] || '') !== entry[3] || prev[4] !== 1) {
+              mObj.d[dn][mcName] = entry;
+              changed = true;
+            }
+            syncedRows++;
+          });
+
+          Object.keys(DATA).forEach(ym => {
+            const mObj = DATA[ym];
+            if (!mObj || !mObj.d) return;
+            Object.keys(mObj.d).forEach(dn => {
+              const dayObj = mObj.d[dn];
+              if (!dayObj) return;
+              const dStr = `${ym}-${pad2(dn)}`;
+              Object.keys(dayObj).forEach(mcName => {
+                const rec = dayObj[mcName];
+                if (rec && rec[4] !== 0 && !cloudKeys.has(`${dStr}|${mcName}`)) {
+                  delete dayObj[mcName];
+                  deletedRows++;
+                  changed = true;
+                }
+              });
+              if (Object.keys(dayObj).length === 0) delete mObj.d[dn];
+            });
+          });
+
+          if (changed) {
+            saveData();
+            renderAll();
+          }
+          if (showFeedback) {
+            if (deletedRows > 0) {
+              toast(`รีเฟรชข้อมูลสำเร็จ (อัปเดต ${syncedRows} / ลบ ${deletedRows} รายการ) ✓`);
+            } else {
+              toast(`รีเฟรชข้อมูลสำเร็จ (${syncedRows} รายการ) ✓`);
+            }
+          }
+        } catch (err) {
+          if (showFeedback) toast(`รีเฟรชข้อมูลไม่สำเร็จ (${err?.message || 'ตรวจสอบ Flow 2 / CORS'})`);
+        } finally {
+          syncingCloud = false;
+          if (btn) btn.disabled = false;
+        }
+      }
+
+      async function deleteSharePointByDate(targetDate) {
+        const ym = getYM(targetDate);
+        const dn = getDayNum(targetDate);
+        const mObj = ensureMonth(ym);
+        if (mObj.d && mObj.d[dn]) {
+          delete mObj.d[dn];
+          saveData();
+          renderAll();
+        }
+        const delUrl = (getFlowUrl('delete') || '').trim();
+        if (!delUrl) {
+          toast(`ลบข้อมูลวันที่ ${targetDate} ในเครื่องแล้ว (ไม่มี Flow 3 URL)`);
+          return;
+        }
+        const payload = JSON.stringify({
+          action: 'delete_date',
+          Date: targetDate,
+          InspectionDate: targetDate
+        });
+        toast(`กำลังส่งคำสั่งลบข้อมูลวันที่ ${targetDate} ใน SharePoint...`);
+        try {
+          const res = await fetch(delUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: payload
+          });
+          if (res.ok) {
+            toast(`ลบข้อมูลวันที่ ${targetDate} ใน SharePoint เรียบร้อยแล้ว ✓`);
+          } else {
+            toast(`ลบในเครื่องแล้ว แต่ SharePoint ตอบกลับ HTTP ${res.status}`);
+          }
+        } catch (err) {
+          try {
+            await fetch(delUrl, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+              body: payload
+            });
+            toast(`ส่งคำสั่งลบข้อมูลวันที่ ${targetDate} ไปยัง SharePoint แล้ว ✓`);
+          } catch (err2) {
+            toast(`ส่งคำสั่งลบไม่สำเร็จ (${err2?.message || 'Network Error'})`);
+          }
+        }
+      }
+
+      // Refresh button: refreshes both backgrounds/theme & SharePoint data
+      $('syncNowBtn').onclick = () => {
+        applyAllVisualSettings();
+        syncFromSharePoint(true);
+      };
+
+      // Version Management & Export Updated File
+      function loadVersionInfo() {
+        try {
+          const info = JSON.parse(localStorage.getItem(STORAGE_VER_INFO) || 'null');
+          if (info && info.version) return info;
+        } catch (e) {}
+        return { version: APP_VERSION, note: '', url: '', active: false };
+      }
+
+      function renderVersionUI() {
+        const info = loadVersionInfo();
+        $('headerVerLabel').textContent = `V ${APP_VERSION}`;
+        $('currentFileVerText').textContent = `V ${APP_VERSION}`;
+        $('announcedVerStatus').textContent = `เวอร์ชั่นล่าสุดที่ประกาศไว้: V ${info.version || APP_VERSION}`;
+        if ($('verNumInput')) $('verNumInput').value = info.version || APP_VERSION;
+        if ($('verNoteInput')) $('verNoteInput').value = info.note || '';
+        if ($('verUrlInput')) $('verUrlInput').value = info.url || '';
+
+        const banner = $('versionBanner');
+        if (info.active && info.version) {
+          $('versionBannerText').textContent = `🚀 มีอัปเดตเวอร์ชั่นใหม่: V ${info.version}${info.note ? ' — ' + info.note : ''}`;
+          const linkEl = $('versionBannerLink');
+          if (info.url && info.url.startsWith('http')) {
+            linkEl.href = info.url;
+            linkEl.hidden = false;
+          } else {
+            linkEl.hidden = true;
+          }
+          banner.classList.add('show');
+        } else {
+          banner.classList.remove('show');
+        }
+      }
+
+      $('announceVerBtn').onclick = () => {
+        const v = ($('verNumInput').value || '').trim() || APP_VERSION;
+        const note = ($('verNoteInput').value || '').trim();
+        const url = ($('verUrlInput').value || '').trim();
+        const info = { version: v, note, url, active: true };
+        try { localStorage.setItem(STORAGE_VER_INFO, JSON.stringify(info)); } catch (e) {}
+        renderVersionUI();
+        toast(`ประกาศอัปเดตเวอร์ชั่น V ${v} เรียบร้อยแล้ว ✓`);
+      };
+
+      $('clearVerBtn').onclick = () => {
+        const info = loadVersionInfo();
+        info.active = false;
+        try { localStorage.setItem(STORAGE_VER_INFO, JSON.stringify(info)); } catch (e) {}
+        renderVersionUI();
+        toast('ล้างแจ้งเตือนเวอร์ชั่นแล้ว');
+      };
+
+      $('exportVerFileBtn').onclick = () => {
+        const targetVer = ($('verNumInput').value || '').trim() || APP_VERSION;
+        const cloned = document.documentElement.cloneNode(true);
+        // Bake current data & version into cloned HTML
+        const dataScript = cloned.querySelector('#app-data');
+        if (dataScript) dataScript.textContent = JSON.stringify(DATA);
+        const verLabel = cloned.querySelector('#headerVerLabel');
+        if (verLabel) verLabel.textContent = `V ${targetVer}`;
+        // Reset locked state & transient UI on exported copy
+        const bodyEl = cloned.querySelector('body');
+        if (bodyEl) {
+          bodyEl.className = 'app-locked';
+        }
+        const modalEl = cloned.querySelector('#settingModal');
+        if (modalEl) modalEl.classList.remove('open');
+
+        let htmlStr = '<!doctype html>\n' + cloned.outerHTML;
+        htmlStr = htmlStr.replace(/let APP_VERSION = '[^']*';/, `let APP_VERSION = '${targetVer.replace(/'/g, '')}';`);
+        const blob = new Blob([htmlStr], { type: 'text/html;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `Energy_Saving_Dashboard_V${targetVer.replace(/[^a-zA-Z0-9._-]/g, '_')}.html`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        toast(`สร้างไฟล์อัปเดตเวอร์ชั่น V ${targetVer} เรียบร้อยแล้ว ✓`);
+      };
+
+      // Admin Mode & Modal
+      function syncAdminUI(isAdmin) {
+        document.body.classList.toggle('admin', isAdmin);
+        $('adminStatusBadge').textContent = isAdmin ? 'ปลดล็อก Admin แล้ว' : 'ยังไม่ปลดล็อก';
+        $('adminStatusBadge').classList.toggle('locked', !isAdmin);
+        $('adminLockBox').style.display = isAdmin ? 'none' : 'block';
+        $('adminUnlockBox').style.display = isAdmin ? 'flex' : 'none';
+      }
+
       $('settingBtn').onclick = () => {
         const mObj = ensureMonth(getYM(selectedDate));
         $('paramT').value = mObj.T;
         $('paramW').value = mObj.W;
         $('paramC').value = mObj.C;
-        $('saveFlowUrl').value = getFlowUrl('save');
-        $('readFlowUrl').value = getFlowUrl('read');
-        $('deleteFlowUrl').value = getFlowUrl('delete');
-        $('deleteSpDate').value = selectedDate;
-        renderAdminInspectors();
+        const pct = +mObj.P || 80;
+        if ($('paramPct')) $('paramPct').value = pct;
+        if ($('formulaPreview')) $('formulaPreview').textContent = `สูตร: กำลังไฟที่ใช้คำนวณ = พิกัดเต็ม (KW 100%) × ${pct}%`;
+        if ($('saveFlowUrl')) $('saveFlowUrl').value = getFlowUrl('save');
+        if ($('readFlowUrl')) $('readFlowUrl').value = getFlowUrl('read');
+        if ($('deleteFlowUrl')) $('deleteFlowUrl').value = getFlowUrl('delete');
+        if ($('deleteSpDate')) $('deleteSpDate').value = selectedDate;
         renderVersionUI();
+        renderAdminInspectors();
+        $('adminErr').classList.remove('show');
+        $('adminPasswordInput').value = '';
         $('settingModal').classList.add('open');
       };
-      $('closeSettingBtn').onclick = () => $('settingModal').classList.remove('open');
 
-      $('adminLoginBtn').onclick = () => {
+      if ($('saveFlowUrlsBtn')) {
+        $('saveFlowUrlsBtn').onclick = () => {
+          const su = $('saveFlowUrl').value.trim();
+          const ru = $('readFlowUrl').value.trim();
+          const du = $('deleteFlowUrl').value.trim();
+          try {
+            localStorage.setItem(STORAGE_SAVE_URL, su);
+            localStorage.setItem(STORAGE_READ_URL, ru);
+            localStorage.setItem(STORAGE_DELETE_URL, du);
+          } catch (e) {}
+          toast('บันทึก Power Automate Flow URLs เรียบร้อยแล้ว ✓');
+        };
+      }
+      if ($('resetFlowUrlsBtn')) {
+        $('resetFlowUrlsBtn').onclick = () => {
+          $('saveFlowUrl').value = DEFAULT_SAVE_URL;
+          $('readFlowUrl').value = DEFAULT_READ_URL;
+          $('deleteFlowUrl').value = DEFAULT_DELETE_URL;
+          try {
+            localStorage.removeItem(STORAGE_SAVE_URL);
+            localStorage.removeItem(STORAGE_READ_URL);
+            localStorage.removeItem(STORAGE_DELETE_URL);
+          } catch (e) {}
+          toast('คืนค่า Flow URLs เริ่มต้นแล้ว ✓');
+        };
+      }
+      if ($('deleteSpBtn')) {
+        $('deleteSpBtn').onclick = async (e) => {
+          const btn = e.currentTarget;
+          const targetDate = $('deleteSpDate').value || selectedDate;
+          if (!btn.dataset.arm) {
+            btn.dataset.arm = '1';
+            btn.textContent = 'กดอีกครั้งเพื่อยืนยันลบ';
+            setTimeout(() => {
+              delete btn.dataset.arm;
+              btn.textContent = '🗑️ ลบข้อมูลวันที่เลือก';
+            }, 3000);
+            return;
+          }
+          delete btn.dataset.arm;
+          btn.textContent = '🗑️ ลบข้อมูลวันที่เลือก';
+          await deleteSharePointByDate(targetDate);
+        };
+      }
+
+      if ($('paramPct')) {
+        $('paramPct').addEventListener('input', () => {
+          const pct = Math.max(1, Math.min(100, +$('paramPct').value || 80));
+          if ($('formulaPreview')) $('formulaPreview').textContent = `สูตร: กำลังไฟที่ใช้คำนวณ = พิกัดเต็ม (KW 100%) × ${pct}%`;
+        });
+      }
+
+      if ($('applyPctBtn')) {
+        $('applyPctBtn').onclick = () => {
+          const ym = getYM(selectedDate);
+          const mObj = ensureMonth(ym);
+          const pct = Math.max(1, Math.min(100, +$('paramPct').value || 80));
+          mObj.P = pct;
+          mObj.m.forEach(mc => {
+            if (+mc[2] > 0) {
+              mc[1] = Math.round((+mc[2] * pct / 100) * 100) / 100;
+            }
+          });
+          Object.values(mObj.d || {}).forEach(dayObj => {
+            mObj.m.forEach(mc => {
+              if (dayObj[mc[0]]) {
+                const h = +dayObj[mc[0]][0] || 0;
+                dayObj[mc[0]][1] = Math.round(h * mc[1] * 100) / 100;
+              }
+            });
+          });
+          if ($('formulaPreview')) $('formulaPreview').textContent = `✓ นำสูตร × ${pct}% ไปใช้กับทุกเครื่องแล้ว`;
+          saveData();
+          renderAll();
+        };
+      }
+
+      $('closeSettingBtn').onclick = () => $('settingModal').classList.remove('open');
+      $('settingModal').onclick = (e) => {
+        if (e.target === $('settingModal')) $('settingModal').classList.remove('open');
+      };
+
+      function tryAdminLogin() {
         if ($('adminPasswordInput').value.trim() === ADMIN_PASS) {
-          document.body.classList.add('admin');
-          $('adminLockBox').style.display = 'none';
-          $('adminUnlockBox').style.display = 'flex';
-          $('adminStatusBadge').textContent = 'ปลดล็อก Admin แล้ว';
-          $('adminStatusBadge').classList.remove('locked');
+          syncAdminUI(true);
+          try { sessionStorage.setItem(STORAGE_ADMIN, '1'); } catch (e) {}
           toast('เข้าสู่โหมด Admin เรียบร้อยแล้ว');
         } else {
           $('adminErr').classList.add('show');
         }
-      };
+      }
+      $('adminLoginBtn').onclick = tryAdminLogin;
+      $('adminPasswordInput').onkeydown = (e) => { if (e.key === 'Enter') tryAdminLogin(); };
       $('adminLogoutBtn').onclick = () => {
-        document.body.classList.remove('admin');
-        $('adminLockBox').style.display = 'block';
-        $('adminUnlockBox').style.display = 'none';
-        $('adminStatusBadge').textContent = 'ยังไม่ปลดล็อก';
-        $('adminStatusBadge').classList.add('locked');
+        syncAdminUI(false);
+        try { sessionStorage.removeItem(STORAGE_ADMIN); } catch (e) {}
+        toast('ออกจากโหมด Admin แล้ว');
       };
 
-      // Save Flow URLs
-      $('saveFlowUrlsBtn').onclick = () => {
-        localStorage.setItem(STORAGE_SAVE_URL, $('saveFlowUrl').value.trim());
-        localStorage.setItem(STORAGE_READ_URL, $('readFlowUrl').value.trim());
-        localStorage.setItem(STORAGE_DELETE_URL, $('deleteFlowUrl').value.trim());
-        toast('บันทึก Flow URLs เรียบร้อยแล้ว ✓');
-      };
-      $('resetFlowUrlsBtn').onclick = () => {
-        $('saveFlowUrl').value = DEFAULT_SAVE_URL;
-        $('readFlowUrl').value = DEFAULT_READ_URL;
-        $('deleteFlowUrl').value = DEFAULT_DELETE_URL;
-        localStorage.removeItem(STORAGE_SAVE_URL);
-        localStorage.removeItem(STORAGE_READ_URL);
-        localStorage.removeItem(STORAGE_DELETE_URL);
-        toast('คืนค่า Flow URLs เริ่มต้นแล้ว ✓');
-      };
-
-      // Render Record
-      function renderChecklist() {
-        const ym = getYM(selectedDate);
-        const dn = getDayNum(selectedDate);
-        const mObj = ensureMonth(ym);
-        const dayRec = mObj.d[dn] || {};
-        const cost = +mObj.C || 3.2;
-
-        let activeCount = 0, totalHrs = 0, totalKwh = 0;
-        mObj.m.forEach(mc => {
-          const rec = dayRec[mc[0]];
-          if (rec && rec[0] > 0) {
-            activeCount++;
-            totalHrs += +rec[0] || 0;
-            totalKwh += +rec[1] || 0;
-          }
+      ['paramT', 'paramW', 'paramC'].forEach(id => {
+        $(id).addEventListener('input', () => {
+          const mObj = ensureMonth(getYM(selectedDate));
+          mObj.T = Math.max(0, +$('paramT').value || 0);
+          mObj.W = Math.max(1, +$('paramW').value || 1);
+          mObj.C = Math.max(0, +$('paramC').value || 0);
+          saveData();
+          renderAll();
         });
+      });
 
-        $('checklistMiniStats').innerHTML = `
-          <div class="mini-stat">
-            <div class="mini-stat-label">เครื่องจักรที่หยุดเดินเครื่อง</div>
-            <div class="mini-stat-val">${activeCount} <small>/ ${mObj.m.length} เครื่อง</small></div>
-          </div>
-          <div class="mini-stat blue">
-            <div class="mini-stat-label">รวมชั่วโมงหยุดวันนี้</div>
-            <div class="mini-stat-val">${fmt(totalHrs, 1)} <small>ชม.</small></div>
-          </div>
-          <div class="mini-stat orange">
-            <div class="mini-stat-label">พลังงานที่ลดได้วันนี้</div>
-            <div class="mini-stat-val">${fmt(totalKwh, 1)} <small>kWh (฿${fmt(totalKwh * cost, 0)})</small></div>
-          </div>
-        `;
-        $('checklistCountPill').textContent = `หยุดเครื่อง ${activeCount} / ${mObj.m.length} เครื่อง`;
-
-        const listEl = $('machineChecklist');
-        listEl.innerHTML = '';
-        const q = searchQuery.toLowerCase();
-
-        mObj.m.forEach((mc, idx) => {
-          if (q && !mc[0].toLowerCase().includes(q)) return;
-          const rec = dayRec[mc[0]];
-          const hrs = rec ? (+rec[0] || 0) : 0;
-          const kwh = rec ? (+rec[1] || 0) : 0;
-          const isStopped = hrs > 0;
-
-          const card = document.createElement('div');
-          card.className = `machine-item ${isStopped ? 'is-stopped' : ''}`;
-          card.innerHTML = `
-            <div class="machine-top">
-              <div class="mc-badge">${idx + 1}</div>
-              <div class="mc-info">
-                <div class="mc-header">
-                  <h3 class="mc-title">${mc[0]}</h3>
-                  ${isStopped ? `<span class="mc-saving-tag">⚡ ${fmt(kwh, 1)} kWh</span>` : ''}
-                </div>
-                <div class="mc-meta-row">
-                  <span>พิกัดเต็ม: ${mc[2]} kW</span>
-                  <span>•</span>
-                  <span>คำนวณ (${mc[1]} kW)</span>
-                </div>
-              </div>
-            </div>
-            <div class="stop-controls">
-              <button type="button" class="stop-toggle-btn ${isStopped ? 'saved' : ''}">${isStopped ? 'บันทึกแล้ว' : 'บันทึก'}</button>
-              <div class="time-field"><label>ชั่วโมง</label><input type="number" class="inp-hr" value="${hrs > 0 ? Math.floor(hrs) : ''}" placeholder="0"></div>
-              <div class="time-field"><label>นาที</label><input type="number" class="inp-min" value="${hrs > 0 ? Math.round((hrs % 1) * 60) : ''}" placeholder="0"></div>
-            </div>
-          `;
-          listEl.appendChild(card);
-        });
-      }
-
-      // Render Dashboard Analytics
-      function renderAnalytics() {
-        const ym = getYM(selectedDate);
-        const mObj = ensureMonth(ym);
-        const T = +mObj.T || 125000, W = +mObj.W || 29, C = +mObj.C || 3.2, td = T / W;
-
-        let totalMonthKwh = 0, totalMonthHrs = 0;
-        const MC = {};
-        mObj.m.forEach(mc => { MC[mc[0]] = { k: 0, h: 0, kw: mc[1] }; });
-
-        Object.values(mObj.d).forEach(dayObj => {
-          Object.entries(dayObj).forEach(([name, val]) => {
-            if (MC[name]) {
-              MC[name].h += +val[0] || 0;
-              MC[name].k += +val[1] || 0;
-              totalMonthHrs += +val[0] || 0;
-              totalMonthKwh += +val[1] || 0;
-            }
-          });
-        });
-
-        $('kpiGrid').innerHTML = `
-          <div class="kpi-card">
-            <div class="kpi-label">Target / Day (${W} วันทำงาน)</div>
-            <div class="kpi-val">${fmt(td, 1)} <small>kWh</small></div>
-            <div class="kpi-sub">เป้าหมายลดการใช้ไฟต่อวัน</div>
-          </div>
-          <div class="kpi-card blue">
-            <div class="kpi-label">สะสมเดือนธันวาคม</div>
-            <div class="kpi-val">${fmt(totalMonthKwh, 1)} <small>/ ${fmt(T, 0)} kWh</small></div>
-            <div class="kpi-bar"><i style="width:${Math.min((totalMonthKwh/T)*100, 100)}%"></i></div>
-            <div class="kpi-sub">ประหยัดสะสม <b>฿${fmt(totalMonthKwh * C, 0)}</b></div>
-          </div>
-          <div class="kpi-card orange">
-            <div class="kpi-label">รวมชั่วโมงหยุดสะสม</div>
-            <div class="kpi-val">${fmt(totalMonthHrs, 1)} <small>ชั่วโมง</small></div>
-            <div class="kpi-sub">คำนวณจากทุกเครื่องจักร</div>
-          </div>
-        `;
-
-        const mcArr = Object.entries(MC).map(([n, v]) => ({ n, k: v.k, h: v.h, b: v.k * C })).sort((a,b) => b.k - a.k);
-        const mx = Math.max(...mcArr.map(a => a.k), 1);
-        $('machineRanking').innerHTML = mcArr.slice(0, 5).map(a => `
-          <div class="ov">
-            <div class="n">${a.n}</div>
-            <div class="r"><i style="width:${(a.k/mx)*100}%"></i></div>
-            <div class="v"><b>${fmt(a.k, 1)} kWh</b> · ฿${fmt(a.b, 0)}</div>
-          </div>
-        `).join('');
-      }
-
-      // Version UI
-      function renderVersionUI() {
-        $('headerVerLabel').textContent = `V ${APP_VERSION}`;
-        $('currentFileVerText').textContent = `V ${APP_VERSION}`;
-      }
-
-      // Export Single HTML
-      $('exportVerFileBtn').onclick = () => {
-        const cloned = document.documentElement.cloneNode(true);
-        const blob = new Blob(['<!doctype html>\n' + cloned.outerHTML], { type: 'text/html;charset=utf-8;' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = 'index.html';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        toast('สร้างไฟล์ index.html เรียบร้อยแล้ว ✓');
+      $('addMachineBtn').onclick = () => {
+        const mObj = ensureMonth(getYM(selectedDate));
+        mObj.m.push([`New Machine ${mObj.m.length + 1}`, 20.0, 25.0, '']);
+        editingMachineIdx = mObj.m.length - 1;
+        saveData();
+        renderAll();
       };
 
-      // Refresh Button
-      $('syncNowBtn').onclick = () => {
-        toast('รีเฟรชข้อมูลเรียบร้อยแล้ว ✓');
+      $('clearDayBtn').onclick = (e) => {
+        const btn = e.currentTarget;
+        if (!btn.dataset.arm) {
+          btn.dataset.arm = '1';
+          btn.textContent = 'กดอีกครั้งเพื่อยืนยัน';
+          setTimeout(() => {
+            delete btn.dataset.arm;
+            btn.textContent = '🗑️ ล้างผลวันนี้';
+          }, 2500);
+          return;
+        }
+        delete btn.dataset.arm;
+        btn.textContent = '🗑️ ล้างผลวันนี้';
+        deleteSharePointByDate(selectedDate);
+      };
+
+      $('resetAllDataBtn').onclick = (e) => {
+        const btn = e.currentTarget;
+        if (!btn.dataset.arm) {
+          btn.dataset.arm = '1';
+          btn.textContent = 'กดอีกครั้งเพื่อยืนยันรีเซ็ตทั้งหมด';
+          setTimeout(() => {
+            delete btn.dataset.arm;
+            btn.textContent = 'คืนค่าข้อมูลตั้งต้นทั้งหมด';
+          }, 2500);
+          return;
+        }
+        delete btn.dataset.arm;
+        btn.textContent = 'คืนค่าข้อมูลตั้งต้นทั้งหมด';
+        DATA = JSON.parse(JSON.stringify(SEED_DATA));
+        selectedDate = '2026-12-25';
+        $('datePicker').value = selectedDate;
+        editingMachineIdx = null;
+        saveData();
+        renderAll();
+        $('settingModal').classList.remove('open');
+      };
+
+      // Date & Search Controls
+      $('datePicker').value = selectedDate;
+      $('datePicker').onchange = (e) => {
+        selectedDate = e.target.value || todayStr();
+        editingMachineIdx = null;
+        renderAll();
+      };
+      $('todayBtn').onclick = () => {
+        selectedDate = todayStr();
+        $('datePicker').value = selectedDate;
+        editingMachineIdx = null;
+        renderAll();
+      };
+      $('searchMachine').oninput = (e) => {
+        searchQuery = e.target.value;
         renderChecklist();
       };
 
-      // Inspector admin list stub
-      const DEFAULT_INSPECTORS = ['ศิวโรจน์ มาลัย','ต้นกล้า แดงประดับ','ภานุพงษ์ สุกใส','วรรธนันทน์ หูไว','สุรสิทธิ์ ทับห้าง'];
+      // Inspector Filter Dropdown & Admin Management
+      const DEFAULT_INSPECTORS = [
+        'ศิวโรจน์ มาลัย',
+        'ต้นกล้า แดงประดับ',
+        'ภานุพงษ์ สุกใส',
+        'วรรธนันทน์ หูไว',
+        'สุรสิทธิ์ ทับห้าง',
+        'ขจร เที่ยงแท้'
+      ];
+      const STORAGE_INSPECTORS_LIST = 'es_checklist_inspectors_list_v1';
+      let INSPECTORS = null;
+      try {
+        const savedList = JSON.parse(localStorage.getItem(STORAGE_INSPECTORS_LIST) || 'null');
+        if (Array.isArray(savedList) && savedList.length) INSPECTORS = savedList;
+      } catch (e) {}
+      if (!INSPECTORS) INSPECTORS = DEFAULT_INSPECTORS.slice();
+
+      function saveInspectors() {
+        try { localStorage.setItem(STORAGE_INSPECTORS_LIST, JSON.stringify(INSPECTORS)); } catch (e) {}
+      }
+
+      function renderInspectorDropdown(filterText) {
+        const dd = $('inspectorDropdown');
+        if (!dd) return;
+        const q = (filterText || '').trim().toLowerCase();
+        const curVal = $('inspectorName').value.trim();
+        const matches = INSPECTORS.filter(n => !q || n.toLowerCase().includes(q));
+        if (!matches.length) {
+          dd.innerHTML = `<div class="inspector-empty">ไม่พบรายชื่อที่ตรงกัน</div>`;
+        } else {
+          dd.innerHTML = matches.map(n => `<div class="inspector-opt ${n === curVal ? 'selected' : ''}" data-name="${esc(n)}">${esc(n)}</div>`).join('');
+        }
+      }
+
+      function openInspectorDropdown(showAll) {
+        renderInspectorDropdown(showAll ? '' : $('inspectorName').value);
+        $('inspectorDropdown').classList.add('open');
+      }
+
       function renderAdminInspectors() {
-        $('adminInspectorList').innerHTML = DEFAULT_INSPECTORS.map(n => `
-          <div class="admin-insp-row"><input type="text" value="${n}"><button type="button" class="btn btn-danger" style="padding:4px 8px;">ลบ</button></div>
+        const box = $('adminInspectorList');
+        if (!box) return;
+        if (!INSPECTORS.length) {
+          box.innerHTML = `<div style="font-size:12px; color:var(--muted); padding:6px;">ยังไม่มีรายชื่อผู้บันทึก</div>`;
+          return;
+        }
+        box.innerHTML = INSPECTORS.map((name, idx) => `
+          <div class="admin-insp-row" data-idx="${idx}">
+            <input type="text" class="adm-insp-inp" value="${esc(name)}" data-idx="${idx}">
+            <button type="button" class="btn btn-danger adm-insp-del" data-idx="${idx}" style="padding:4px 8px; font-size:11.5px;">ลบ</button>
+          </div>
         `).join('');
       }
 
-      // Date Controls
-      $('datePicker').value = selectedDate;
-      $('datePicker').onchange = (e) => { selectedDate = e.target.value; renderChecklist(); };
-      $('todayBtn').onclick = () => { selectedDate = new Date().toISOString().slice(0, 10); $('datePicker').value = selectedDate; renderChecklist(); };
-      $('searchMachine').oninput = (e) => { searchQuery = e.target.value; renderChecklist(); };
+      if ($('adminInspectorList')) {
+        $('adminInspectorList').addEventListener('change', (e) => {
+          if (!e.target.classList.contains('adm-insp-inp')) return;
+          const idx = Number(e.target.dataset.idx);
+          const val = e.target.value.trim();
+          if (val && !isNaN(idx)) {
+            INSPECTORS[idx] = val;
+            saveInspectors();
+            renderInspectorDropdown('');
+          }
+        });
+        $('adminInspectorList').addEventListener('click', (e) => {
+          const del = e.target.closest('.adm-insp-del');
+          if (!del) return;
+          const idx = Number(del.dataset.idx);
+          if (!isNaN(idx)) {
+            INSPECTORS.splice(idx, 1);
+            saveInspectors();
+            renderAdminInspectors();
+            renderInspectorDropdown('');
+          }
+        });
+      }
 
-      renderChecklist();
+      if ($('addInspectorBtn')) {
+        $('addInspectorBtn').onclick = () => {
+          const val = ($('newInspectorInput').value || '').trim();
+          if (!val) return;
+          if (!INSPECTORS.includes(val)) {
+            INSPECTORS.push(val);
+            saveInspectors();
+          }
+          $('newInspectorInput').value = '';
+          renderAdminInspectors();
+          renderInspectorDropdown('');
+        };
+      }
+
+      try { $('inspectorName').value = localStorage.getItem(STORAGE_INSP) || ''; } catch (e) {}
+      $('inspectorName').addEventListener('focus', () => openInspectorDropdown(true));
+      $('inspectorName').addEventListener('input', (e) => {
+        try { localStorage.setItem(STORAGE_INSP, e.target.value); } catch (x) {}
+        openInspectorDropdown(false);
+      });
+      if ($('inspectorToggle')) {
+        $('inspectorToggle').onclick = (e) => {
+          e.stopPropagation();
+          const dd = $('inspectorDropdown');
+          if (dd.classList.contains('open')) dd.classList.remove('open');
+          else { openInspectorDropdown(true); $('inspectorName').focus(); }
+        };
+      }
+      if ($('inspectorDropdown')) {
+        $('inspectorDropdown').addEventListener('click', (e) => {
+          const opt = e.target.closest('.inspector-opt');
+          if (!opt) return;
+          const val = opt.dataset.name;
+          $('inspectorName').value = val;
+          try { localStorage.setItem(STORAGE_INSP, val); } catch (x) {}
+          $('inspectorDropdown').classList.remove('open');
+        });
+      }
+      document.addEventListener('click', (e) => {
+        const wrap = $('inspectorWrap');
+        if (wrap && !wrap.contains(e.target)) {
+          $('inspectorDropdown')?.classList.remove('open');
+        }
+      });
+
+      $('tDaily').onclick = (e) => {
+        const v = e.target.dataset.v;
+        if (!v) return;
+        dm = v;
+        [...$('tDaily').children].forEach(b => b.classList.toggle('on', b.dataset.v === v));
+        renderAnalytics();
+      };
+      $('tOverview').onclick = (e) => {
+        const v = e.target.dataset.v;
+        if (!v) return;
+        om = v;
+        [...$('tOverview').children].forEach(b => b.classList.toggle('on', b.dataset.v === v));
+        renderAnalytics();
+      };
+      $('mcLimit').onchange = () => renderAnalytics();
+      $('tTableMode').onclick = (e) => {
+        const v = e.target.dataset.v;
+        if (!v) return;
+        tableMode = v;
+        [...$('tTableMode').children].forEach(b => b.classList.toggle('on', b.dataset.v === v));
+        renderAnalytics();
+      };
+
+      try {
+        if (sessionStorage.getItem(STORAGE_ADMIN) === '1') syncAdminUI(true);
+      } catch (e) {}
+
+      // CSV Download (Admin)
+      function downloadCsv() {
+        const ym = getYM(selectedDate);
+        const mObj = ensureMonth(ym);
+        const cost = +mObj.C || 0;
+        const q = v => '"' + String(v ?? '').replace(/^[=+\-@]/, c => "'" + c).replace(/"/g, '""') + '"';
+        const rows = [['วันที่', 'เครื่องจักร', 'หมายเลขเครื่อง', 'KW (80%)', 'เวลาเริ่มหยุด', 'เวลาเดินเครื่อง', 'เวลาหยุด (ชม.)', 'ลดพลังงาน (kWh)', 'ประหยัด (บาท)']];
+        const dayKeys = Object.keys(mObj.d || {}).map(Number).sort((a, b) => a - b);
+        dayKeys.forEach(d => {
+          const dayRec = mObj.d[String(d)];
+          if (!dayRec) return;
+          const dateStr = `${ym}-${pad2(d)}`;
+          mObj.m.forEach(mc => {
+            const rec = dayRec[mc[0]];
+            if (!rec || (+rec[0] <= 0 && +rec[1] <= 0)) return;
+            const hrs = +rec[0] || 0;
+            const kwh = +rec[1] || 0;
+            const startT = rec[2] || '';
+            const endT = rec[3] || '';
+            const baht = Math.round(kwh * cost * 100) / 100;
+            rows.push([dateStr, mc[0], mc[3] || '', mc[1] || 0, startT, endT, hrs, kwh, baht]);
+          });
+        });
+        const csvData = '\ufeff' + rows.map(r => r.map(q).join(',')).join('\r\n');
+        const blob = new Blob([csvData], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `Energy_Saving_${ym}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }
+      if ($('csvTopBtn')) $('csvTopBtn').onclick = downloadCsv;
+      if ($('csvModalBtn')) $('csvModalBtn').onclick = downloadCsv;
+
+      // Header Background Image (Admin)
+      function applyHeaderBg(dataUrl) {
+        const bar = $('appTopbar');
+        if (dataUrl && dataUrl.startsWith('data:image/')) {
+          bar.style.backgroundImage = `url("${dataUrl}")`;
+          bar.classList.add('has-header-bg');
+          $('headerBgStatus').textContent = 'กำลังใช้ภาพพื้นหลังแถบหัวข้อ ✓';
+        } else {
+          bar.style.backgroundImage = '';
+          bar.classList.remove('has-header-bg');
+          $('headerBgStatus').textContent = 'กำลังใช้สีพื้นหลังเริ่มต้นของแถบหัวข้อ';
+        }
+      }
+
+      if ($('headerBgFile')) {
+        $('headerBgFile').onchange = (e) => {
+          const f = e.target.files[0];
+          if (!f) return;
+          const rd = new FileReader();
+          rd.onload = () => {
+            const dataUrl = rd.result;
+            try { localStorage.setItem(STORAGE_HEADER_BG, dataUrl); } catch (err) {}
+            applyHeaderBg(dataUrl);
+            toast('อัปเดตภาพพื้นหลังแถบหัวข้อแล้ว ✓');
+          };
+          rd.readAsDataURL(f);
+          e.target.value = '';
+        };
+      }
+      if ($('clearHeaderBgBtn')) {
+        $('clearHeaderBgBtn').onclick = () => {
+          try { localStorage.removeItem(STORAGE_HEADER_BG); } catch (err) {}
+          applyHeaderBg('');
+          toast('ล้างภาพพื้นหลังแถบหัวข้อแล้ว');
+        };
+      }
+
+      // Background Color & Media (Image / Video) Picker (Admin)
+      function mixWithWhite(hex, ratio) {
+        const m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex || '');
+        if (!m) return '#ffffff';
+        const r = Math.round(parseInt(m[1], 16) + (255 - parseInt(m[1], 16)) * ratio);
+        const g = Math.round(parseInt(m[2], 16) + (255 - parseInt(m[2], 16)) * ratio);
+        const b = Math.round(parseInt(m[3], 16) + (255 - parseInt(m[3], 16)) * ratio);
+        return `#${[r, g, b].map(x => x.toString(16).padStart(2, '0')).join('')}`;
+      }
+      function setBg(v) {
+        const root = document.documentElement.style;
+        root.setProperty('--bg', v);
+        if (v.toLowerCase() === '#f1f5f9') {
+          root.setProperty('--surface', '#ffffff');
+          root.setProperty('--surface-subtle', '#f8fafc');
+          root.setProperty('--border', '#e2e8f0');
+          root.setProperty('--border-strong', '#cbd5e1');
+        } else {
+          root.setProperty('--surface', mixWithWhite(v, 0.72));
+          root.setProperty('--surface-subtle', mixWithWhite(v, 0.52));
+          root.setProperty('--border', mixWithWhite(v, 0.28));
+          root.setProperty('--border-strong', mixWithWhite(v, 0.14));
+        }
+        if ($('bgPick')) $('bgPick').value = v;
+      }
+
+      function applyAppBgMedia(mediaObj) {
+        const vid = $('appBgVideo');
+        if (mediaObj && mediaObj.dataUrl) {
+          if (mediaObj.type === 'video') {
+            document.body.style.backgroundImage = '';
+            vid.src = mediaObj.dataUrl;
+            vid.hidden = false;
+            vid.play().catch(() => {});
+            $('appBgMediaStatus').textContent = `กำลังใช้วิดีโอพื้นหลัง: ${mediaObj.name || 'video'}`;
+          } else {
+            vid.hidden = true;
+            vid.removeAttribute('src');
+            document.body.style.backgroundImage = `url("${mediaObj.dataUrl}")`;
+            $('appBgMediaStatus').textContent = `กำลังใช้รูปภาพพื้นหลัง: ${mediaObj.name || 'image'}`;
+          }
+        } else {
+          document.body.style.backgroundImage = '';
+          vid.hidden = true;
+          vid.removeAttribute('src');
+          $('appBgMediaStatus').textContent = 'ยังไม่ได้เลือกรูปหรือวิดีโอพื้นหลัง';
+        }
+      }
+
+      function applyAllVisualSettings() {
+        try {
+          const savedBg = localStorage.getItem(STORAGE_BG);
+          setBg(savedBg || '#f1f5f9');
+        } catch (e) {}
+        try {
+          const savedHeaderBg = localStorage.getItem(STORAGE_HEADER_BG);
+          applyHeaderBg(savedHeaderBg || '');
+        } catch (e) {}
+        try {
+          const savedMedia = JSON.parse(localStorage.getItem(STORAGE_BG_MEDIA) || 'null');
+          applyAppBgMedia(savedMedia);
+        } catch (e) {}
+        try {
+          const savedIcon = localStorage.getItem(STORAGE_ICON);
+          if (savedIcon) applyAppIcon(savedIcon);
+        } catch (e) {}
+      }
+
+      if ($('bgPick')) {
+        $('bgPick').oninput = (e) => {
+          setBg(e.target.value);
+          try { localStorage.setItem(STORAGE_BG, e.target.value); } catch (x) {}
+        };
+      }
+      if ($('bgResetBtn')) {
+        $('bgResetBtn').onclick = () => {
+          setBg('#f1f5f9');
+          try { localStorage.removeItem(STORAGE_BG); } catch (x) {}
+          toast('คืนค่าสีพื้นหลังเดิมแล้ว');
+        };
+      }
+      if ($('refreshBgBtn')) {
+        $('refreshBgBtn').onclick = () => {
+          applyAllVisualSettings();
+          renderVersionUI();
+          toast('รีเฟรชพื้นหลังและหน้าจอเรียบร้อยแล้ว ✓');
+        };
+      }
+      if ($('appBgMediaFile')) {
+        $('appBgMediaFile').onchange = (e) => {
+          const f = e.target.files[0];
+          if (!f) return;
+          const isVideo = f.type.startsWith('video/');
+          const rd = new FileReader();
+          rd.onload = () => {
+            const mediaObj = { type: isVideo ? 'video' : 'image', name: f.name, dataUrl: rd.result };
+            try { localStorage.setItem(STORAGE_BG_MEDIA, JSON.stringify(mediaObj)); } catch (err) {}
+            applyAppBgMedia(mediaObj);
+            toast(`อัปเดต${isVideo ? 'วิดีโอ' : 'รูปภาพ'}พื้นหลังแอปแล้ว ✓`);
+          };
+          rd.readAsDataURL(f);
+          e.target.value = '';
+        };
+      }
+      if ($('clearAppBgMediaBtn')) {
+        $('clearAppBgMediaBtn').onclick = () => {
+          try { localStorage.removeItem(STORAGE_BG_MEDIA); } catch (err) {}
+          applyAppBgMedia(null);
+          toast('ล้างรูป/วิดีโอพื้นหลังแล้ว');
+        };
+      }
+
+      // App Icon Upload (Admin)
+      function applyAppIcon(dataUrl) {
+        if (typeof dataUrl === 'string' && dataUrl.startsWith('data:image/')) {
+          $('appIcon').src = dataUrl;
+          $('appIcon').hidden = false;
+          $('appIcon').removeAttribute('hidden');
+          if ($('iconPreview')) {
+            $('iconPreview').src = dataUrl;
+            $('iconPreview').hidden = false;
+            $('iconPreview').removeAttribute('hidden');
+          }
+        }
+      }
+      function resetAppIcon() {
+        $('appIcon').hidden = true;
+        $('appIcon').removeAttribute('src');
+        if ($('iconPreview')) {
+          $('iconPreview').hidden = true;
+          $('iconPreview').removeAttribute('src');
+        }
+      }
+      if ($('iconFile')) {
+        $('iconFile').onchange = (e) => {
+          const f = e.target.files[0];
+          if (!f) return;
+          const rd = new FileReader();
+          rd.onload = () => {
+            const im = new Image();
+            im.onload = () => {
+              const cv = document.createElement('canvas');
+              cv.width = cv.height = 192;
+              const d = Math.min(im.width, im.height);
+              cv.getContext('2d').drawImage(im, (im.width - d) / 2, (im.height - d) / 2, d, d, 0, 0, 192, 192);
+              const dataUrl = cv.toDataURL('image/png');
+              applyAppIcon(dataUrl);
+              try { localStorage.setItem(STORAGE_ICON, dataUrl); } catch (err) {}
+            };
+            im.src = rd.result;
+          };
+          rd.readAsDataURL(f);
+          e.target.value = '';
+        };
+      }
+      if ($('iconResetBtn')) {
+        $('iconResetBtn').onclick = () => {
+          resetAppIcon();
+          try { localStorage.removeItem(STORAGE_ICON); } catch (err) {}
+        };
+      }
+
+      applyAllVisualSettings();
       renderVersionUI();
+      renderAll();
+      syncFromSharePoint(false);
+      setInterval(() => syncFromSharePoint(false), 30000);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) syncFromSharePoint(false);
+      });
     })();
   </script>
 </body>

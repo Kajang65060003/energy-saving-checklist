@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <script>
-    // Force latest version on all client devices
+    // Force auto-cache refresh across all mobile/tablet devices
     (function() {
       var currentVer = "1.1.0";
       var urlParams = new URLSearchParams(window.location.search);
@@ -33,25 +33,31 @@
       --ink: #0f172a;
       --muted: #475569;
       --muted-light: #64748b;
+
       --navy: #0f2942;
       --navy-hover: #163a5c;
       --accent: #0284c7;
       --accent-soft: #e0f2fe;
+
       --teal: #0d9488;
       --teal-dark: #0f766e;
       --teal-bg: #ccfbf1;
       --teal-border: #5eead4;
+
       --pass: #16a34a;
       --pass-dark: #15803d;
       --pass-bg: #dcfce7;
       --pass-border: #86efac;
+
       --warn: #d97706;
       --warn-bg: #fef3c7;
       --warn-border: #fcd34d;
+
       --fail: #dc2626;
       --fail-dark: #b91c1c;
       --fail-bg: #fee2e2;
       --fail-border: #fca5a5;
+
       --track: #f1f5f9;
       --radius: 14px;
       --radius-sm: 10px;
@@ -60,6 +66,7 @@
     }
 
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
       font-family: var(--font);
@@ -73,6 +80,16 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    #appBgVideo {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+      pointer-events: none;
+    }
+
     .topbar {
       position: sticky;
       top: 0;
@@ -83,28 +100,44 @@
       color: #ffffff;
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.22);
     }
+    .topbar.has-header-bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 41, 66, 0.62);
+      z-index: 0;
+    }
+
     .topbar-inner {
+      position: relative;
+      z-index: 1;
       max-width: 1400px;
       margin: 0 auto;
-      padding: 16px 20px;
+      padding: 18px 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
     }
-    .brand { display: flex; align-items: center; gap: 12px; }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
     .brand-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
       background: rgba(255, 255, 255, 0.14);
       border: 1px solid rgba(255, 255, 255, 0.24);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      font-size: 24px;
+      font-size: 26px;
       overflow: hidden;
     }
     #appIcon { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
@@ -112,30 +145,47 @@
 
     .brand-text h1 {
       margin: 0;
-      font-size: 21px;
+      font-size: 23px;
       font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 8px;
     }
-    .brand-sub { font-size: 12.5px; color: #cbd5e1; margin-top: 2px; }
+
+    .brand-sub {
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-top: 3px;
+    }
 
     .btn-gear-inline {
+      font: inherit;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
       border: 1px solid rgba(255, 255, 255, 0.28);
       background: rgba(255, 255, 255, 0.14);
-      color: #fff;
-      border-radius: 8px;
+      color: #ffffff;
+      font-size: 17px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
-      padding: 4px 8px;
-      font-size: 16px;
-      transition: background 0.15s ease;
+      transition: background 0.15s ease, transform 0.15s ease;
+      flex-shrink: 0;
     }
-    .btn-gear-inline:hover { background: rgba(255, 255, 255, 0.28); }
+    .btn-gear-inline:hover {
+      background: rgba(255, 255, 255, 0.28);
+      transform: rotate(25deg);
+    }
 
     .admin-pill-top {
       font-size: 11px;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 999px;
       background: rgba(16, 185, 129, 0.22);
       color: #6ee7b7;
@@ -144,65 +194,188 @@
     }
     body.admin .admin-pill-top { display: inline-flex; }
 
-    .header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .header-tabs {
-      display: inline-flex;
-      background: rgba(255, 255, 255, 0.12);
-      padding: 3px;
-      border-radius: 10px;
-    }
-    .header-tab-btn {
-      border: none;
-      background: transparent;
-      color: #cbd5e1;
-      padding: 6px 14px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .header-tab-btn:hover { color: #fff; background: rgba(255,255,255,0.1); }
-    .header-tab-btn.active { background: #fff; color: var(--navy); }
-
-    .date-box {
+    .header-controls {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .header-tabs {
+      display: inline-flex;
+      align-items: center;
       gap: 6px;
-      background: rgba(255, 255, 255, 0.12);
-      padding: 4px 8px;
-      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
     }
-    .date-input { border: 1px solid #cbd5e1; border-radius: 6px; padding: 4px 8px; font-weight: 600; font-size: 13px; }
-    .btn-today {
-      border: none;
-      background: rgba(255, 255, 255, 0.22);
-      color: #fff;
-      border-radius: 6px;
-      padding: 4px 10px;
+
+    .header-tab-btn {
+      font: inherit;
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 13.5px;
       font-weight: 700;
-      font-size: 12px;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
     }
-    .btn-topbar {
-      border: 1px solid rgba(56, 189, 248, 0.55);
-      background: rgba(56, 189, 248, 0.22);
-      color: #fff;
-      border-radius: 8px;
-      padding: 7px 12px;
-      font-weight: 700;
+    .header-tab-btn:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .header-tab-btn.active {
+      background: #ffffff;
+      color: var(--navy);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.22);
+    }
+
+    .date-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 44px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 10px;
+      padding: 4px 10px;
+    }
+
+    .date-box label {
       font-size: 13px;
+      font-weight: 700;
+      color: #e2e8f0;
+      white-space: nowrap;
       cursor: pointer;
     }
 
-    .container { max-width: 1400px; margin: 0 auto; padding: 18px 16px 40px; }
+    .date-input {
+      font: inherit;
+      height: 34px;
+      padding: 0 10px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 7px;
+      background-color: #ffffff;
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-today {
+      font: inherit;
+      height: 34px;
+      padding: 0 11px;
+      border: none;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+    .btn-today:hover { background: rgba(255, 255, 255, 0.34); }
+
+    .btn-topbar {
+      font: inherit;
+      height: 44px;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 0 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      background: rgba(56, 189, 248, 0.22);
+      color: #ffffff;
+      transition: background 0.15s ease;
+    }
+    .btn-topbar:hover { background: rgba(56, 189, 248, 0.36); }
+    .btn-topbar:disabled { opacity: 0.6; cursor: wait; }
+
+    .version-banner {
+      background: linear-gradient(90deg, #0284c7, #0d9488);
+      color: #ffffff;
+      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .version-banner.show { display: flex; }
+    .version-banner-btn {
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    #toast {
+      position: fixed;
+      left: 16px;
+      right: 16px;
+      bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 16px;
+      border-radius: 10px;
+      display: none;
+      z-index: 120;
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+    }
+
+    .hid { display: none !important; }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 18px 16px 40px;
+    }
+    @media (min-width: 1024px) {
+      .container { padding: 22px 24px 44px; }
+      .topbar-inner { padding: 20px 24px; }
+    }
+
+    .checklist-page-wrap {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
     .mini-summary-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
-      margin-bottom: 16px;
     }
-    @media (max-width: 640px) { .mini-summary-strip { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) {
+      .mini-summary-strip { grid-template-columns: 1fr; }
+    }
+
     .mini-stat {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -210,55 +383,322 @@
       border-radius: 12px;
       padding: 12px 16px;
       box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
     .mini-stat.blue { border-left-color: var(--accent); }
     .mini-stat.orange { border-left-color: var(--warn); }
     .mini-stat-label { font-size: 12px; font-weight: 600; color: var(--muted); }
     .mini-stat-val { font-size: 20px; font-weight: 700; color: var(--ink); }
+    .mini-stat-val small { font-size: 12px; font-weight: 500; color: var(--muted); }
 
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 16px; overflow: hidden; }
-    .card-header { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .checklist-toolbar { padding: 12px 18px; background: var(--surface-subtle); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .search-input { padding: 6px 10px; border: 1px solid var(--border-strong); border-radius: 8px; font-size: 13px; width: 220px; }
-    .checklist-list { padding: 16px; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
-    .machine-item { border: 1.5px solid var(--border); border-radius: 12px; padding: 12px 14px; background: var(--surface); }
-    .machine-item.is-stopped { border-color: var(--teal-border); background: #f0fdfa; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
 
-    .mc-badge { width: 28px; height: 28px; border-radius: 50%; background: var(--navy); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; flex-shrink: 0; }
-    .machine-item.is-stopped .mc-badge { background: var(--teal); }
-    .mc-saving-tag { font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--teal-bg); color: var(--teal-dark); border: 1px solid var(--teal-border); }
+    .card-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+    }
 
-    .stop-controls { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); display: grid; grid-template-columns: auto 1fr 1fr; gap: 8px; align-items: end; }
-    .stop-toggle-btn { height: 36px; padding: 0 14px; border-radius: 8px; border: 1.5px solid #cbd5e1; background: #e2e8f0; color: #475569; font-weight: 700; font-size: 12.5px; cursor: pointer; }
-    .stop-toggle-btn.saved { background: #f97316; border-color: #ea580c; color: #fff; }
-    .time-field label { font-size: 10.5px; font-weight: 600; color: var(--muted); display: block; }
-    .time-field input { height: 36px; width: 100%; border: 1px solid var(--border-strong); border-radius: 8px; padding: 0 8px; font-size: 13px; font-weight: 600; }
+    .card-title-wrap h2 {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
 
-    .btn { padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface); cursor: pointer; font-size: 12.5px; font-weight: 600; }
-    .btn-navy { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .card-title-wrap p {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .status-pill.teal { background: var(--teal-bg); color: var(--teal-dark); border-color: var(--teal-border); }
+    .status-pill.muted { background: var(--track); color: var(--muted); border-color: var(--border-strong); }
+
+    .btn {
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { background: var(--surface-subtle); }
     .btn-accent { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .btn-accent:hover { background: var(--accent); color: #ffffff; }
+    .btn-navy { background: var(--navy); border-color: var(--navy); color: #ffffff; }
+    .btn-navy:hover { background: var(--navy-hover); }
+    .btn-teal { background: var(--teal); border-color: var(--teal-dark); color: #ffffff; }
+    .btn-teal:hover { background: var(--teal-dark); }
     .btn-danger { background: var(--fail-bg); border-color: var(--fail-border); color: var(--fail-dark); }
+    .btn-danger:hover { background: var(--fail); color: #ffffff; }
+
+    .checklist-toolbar {
+      padding: 12px 18px;
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toolbar-left {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .search-input, .inspector-input {
+      font: inherit;
+      font-size: 13px;
+      padding: 7px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--ink);
+    }
+    .search-input { flex: 1; min-width: 180px; }
+    .inspector-combo { position: relative; width: 220px; }
+    .inspector-input { width: 100%; padding-right: 28px; cursor: text; }
+    .inspector-arrow {
+      position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+      border: 0; background: none; color: var(--muted); cursor: pointer;
+      font-size: 12px; padding: 2px 4px; line-height: 1;
+    }
+    .inspector-dropdown {
+      position: absolute; top: calc(100% + 4px); left: 0; right: 0;
+      background: #ffffff; border: 1px solid var(--border-strong);
+      border-radius: 8px; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
+      max-height: 220px; overflow-y: auto; z-index: 40; display: none;
+    }
+    .inspector-dropdown.open { display: block; }
+    .inspector-opt {
+      padding: 8px 10px; font-size: 13px; cursor: pointer;
+      border-bottom: 1px solid var(--border);
+    }
+    .inspector-opt:last-child { border-bottom: 0; }
+    .inspector-opt:hover, .inspector-opt.selected { background: var(--accent-soft); color: var(--navy); font-weight: 600; }
+    .inspector-empty { padding: 10px; font-size: 12px; color: var(--muted); text-align: center; }
+
+    .admin-insp-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; max-height: 200px; overflow-y: auto; }
+    .admin-insp-row { display: flex; gap: 6px; align-items: center; }
+    .admin-insp-row input {
+      flex: 1; font: inherit; font-size: 12.5px; padding: 6px 8px;
+      border: 1px solid var(--border-strong); border-radius: 6px; background: #fff;
+    }
+
+    .checklist-list {
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 640px) { .checklist-list { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .checklist-list { grid-template-columns: repeat(3, 1fr); } }
+
+    .machine-item {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 16px;
+      background: var(--surface);
+      transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+    .machine-item.is-stopped {
+      border-color: var(--teal-border);
+      background: #f0fdfa;
+    }
+
+    .machine-top { display: flex; align-items: flex-start; gap: 10px; }
+    .mc-badge {
+      width: 30px; height: 30px; border-radius: 50%;
+      background: var(--navy); color: #ffffff;
+      font-weight: 700; font-size: 13px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 2px;
+    }
+    .machine-item.is-stopped .mc-badge { background: var(--teal); }
+    .mc-info { flex: 1; min-width: 0; }
+    .mc-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+    .mc-title { margin: 0; font-size: 15px; font-weight: 700; color: var(--ink); }
+    .mc-meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 3px; font-size: 12px; color: var(--muted); }
+    .mc-tag { font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px; background: #e2e8f0; color: #334155; }
+    .mc-saving-tag { font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--teal-bg); color: var(--teal-dark); border: 1px solid var(--teal-border); }
+
+    .stop-controls {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: grid;
+      grid-template-columns: auto 1fr 1fr;
+      gap: 8px;
+      align-items: end;
+    }
+    @media (max-width: 480px) {
+      .stop-controls { grid-template-columns: 1fr 1fr; }
+      .stop-toggle-wrap { grid-column: 1 / -1; }
+    }
+
+    .stop-toggle-btn {
+      font: inherit;
+      height: 38px;
+      min-width: 112px;
+      padding: 0 16px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      background: #e2e8f0;
+      color: #475569;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .stop-toggle-btn:hover { background: #cbd5e1; color: #1e293b; }
+    .stop-toggle-btn.ready { background: var(--pass); border-color: var(--pass-dark); color: #ffffff; }
+    .stop-toggle-btn.saved { background: #f97316; border-color: #ea580c; color: #ffffff; }
+
+    .time-field { display: flex; flex-direction: column; gap: 2px; }
+    .time-field label { font-size: 11px; font-weight: 600; color: var(--muted); }
+    .time-field input {
+      font: inherit; height: 38px; padding: 0 10px;
+      border: 1px solid var(--border-strong); border-radius: 8px;
+      background: #ffffff; color: var(--ink); font-size: 13.5px; font-weight: 600; width: 100%;
+    }
+
+    .editor-box {
+      margin-top: 10px; padding: 12px; background: var(--surface-subtle);
+      border: 1px solid var(--border-strong); border-radius: 10px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    }
+    .editor-box .full { grid-column: 1 / -1; }
+    .editor-field { display: flex; flex-direction: column; gap: 3px; }
+    .editor-field label { font-size: 11px; font-weight: 700; color: var(--muted); }
+    .editor-field input { font: inherit; font-size: 13px; padding: 7px 9px; border: 1px solid var(--border-strong); border-radius: 6px; background: #ffffff; }
+    .editor-actions { grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+
+    .record-header-editor {
+      padding: 12px 18px; background: var(--accent-soft); border-bottom: 1px solid var(--border);
+      display: none; gap: 10px; flex-wrap: wrap; align-items: end;
+    }
+    .record-header-editor.open { display: flex; }
+
     body:not(.admin) .adm { display: none !important; }
-    .hid { display: none !important; }
+
+    /* Dashboard & Charts */
+    .analytics-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+    .dashboard-charts-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 980px) { .dashboard-charts-grid { grid-template-columns: repeat(2, 1fr); } }
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    @media (max-width: 720px) { .kpi-grid { grid-template-columns: 1fr; } }
+    .kpi-card { background: var(--surface); border: 1px solid var(--border); border-top: 3.5px solid var(--teal); border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow); }
+    .kpi-card.orange { border-top-color: var(--warn); }
+    .kpi-card.blue { border-top-color: var(--accent); }
+    .kpi-label { font-size: 12.5px; font-weight: 600; color: var(--muted); display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .kpi-val { font-size: 26px; font-weight: 700; margin: 6px 0 2px; color: var(--ink); }
+    .kpi-val small { font-size: 12.5px; font-weight: 500; color: var(--muted); }
+    .kpi-sub { font-size: 12px; color: var(--muted); }
+    .kpi-bar { height: 7px; background: var(--track); border-radius: 99px; margin: 8px 0 6px; overflow: hidden; }
+    .kpi-bar i { display: block; height: 100%; background: var(--teal); border-radius: 99px; }
+
+    .tb { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--surface-subtle); }
+    .tb button { border: 0; background: none; padding: 4px 10px; font-size: 11.5px; font-weight: 600; cursor: pointer; color: var(--muted); }
+    .tb button.on { background: var(--teal-bg); color: var(--teal-dark); }
+    .chart-body { padding: 14px 16px; }
+    .lgd { display: flex; gap: 14px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); margin-bottom: 8px; }
+    .lgd i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; }
+    svg.chart-svg { width: 100%; height: auto; display: block; }
+
+    .ov { display: grid; grid-template-columns: minmax(105px, 155px) 1fr 185px; gap: 8px; align-items: center; margin: 7px 0; font-size: 12px; }
+    .ov .n { text-align: right; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ov .r { background: var(--track); border-radius: 4px; height: 14px; overflow: hidden; }
+    .ov .r i { display: block; height: 100%; background: linear-gradient(90deg, var(--teal), var(--accent)); border-radius: 4px; }
+    .ov .v { color: var(--muted); font-size: 11.5px; text-align: right; }
+
+    .table-wrap { overflow-x: auto; max-height: 340px; overflow-y: auto; border-top: 1px solid var(--border); }
+    table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+    th, td { padding: 8px 12px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+    th { position: sticky; top: 0; background: var(--surface-subtle); font-weight: 700; color: var(--muted); z-index: 1; }
+    th:first-child, td:first-child { text-align: left; }
+    tr.total-row td { background: #fef9c3; font-weight: 700; }
+    .up { color: var(--teal-dark); font-weight: 700; }
+    .dn { color: var(--warn); font-weight: 700; }
 
     /* Modal */
     .modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
     .modal-overlay.open { display: flex; }
-    .modal-card { background: #fff; border-radius: 16px; max-width: 520px; width: 100%; padding: 20px; max-height: 90vh; overflow-y: auto; }
-    .setting-section { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 12px; }
-    .input-field { width: 100%; padding: 7px 10px; border: 1px solid var(--border-strong); border-radius: 8px; font-size: 13px; margin-bottom: 6px; }
+    .modal-card { background: #ffffff; border-radius: 16px; max-width: 540px; width: 100%; padding: 22px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2); max-height: 90vh; overflow-y: auto; }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .modal-header h3 { margin: 0; font-size: 17px; font-weight: 700; }
+    .modal-close { background: var(--surface-subtle); border: 1px solid var(--border); width: 32px; height: 32px; border-radius: 8px; font-size: 18px; cursor: pointer; }
+    .setting-section { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+    .setting-section h4 { margin: 0 0 6px; font-size: 14px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .setting-section p { margin: 0 0 10px; font-size: 12px; color: var(--muted); }
+    .input-field { width: 100%; padding: 8px 10px; border: 1px solid var(--border-strong); border-radius: 8px; font: inherit; font-size: 13px; background: #ffffff; margin-bottom: 8px; }
+    .input-row { display: flex; gap: 8px; align-items: center; }
+    .input-row .input-field { margin-bottom: 0; }
+    .param-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .inline-err { color: var(--fail); font-size: 12px; font-weight: 600; margin-top: 6px; display: none; }
+    .inline-err.show { display: block; }
+    .admin-badge { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--pass-bg); color: var(--pass-dark); }
+    .admin-badge.locked { background: var(--track); color: var(--muted); }
 
     /* Login Gate */
     body.app-locked { overflow: hidden; }
-    body.app-locked .topbar, body.app-locked .container { visibility: hidden; }
+    body.app-locked .topbar, body.app-locked .version-banner, body.app-locked main.container { visibility: hidden; }
     .login-gate-overlay { position: fixed; inset: 0; background: linear-gradient(145deg, #0f2942 0%, #163a5c 55%, #0d9488 100%); display: none; align-items: center; justify-content: center; z-index: 200; padding: 16px; }
     body.app-locked .login-gate-overlay { display: flex; }
-    .login-gate-card { background: #fff; border-radius: 18px; max-width: 380px; width: 100%; padding: 26px 22px; text-align: center; }
+    .login-gate-card { background: #ffffff; border-radius: 18px; max-width: 400px; width: 100%; padding: 28px 24px; box-shadow: 0 24px 48px rgba(15, 23, 42, 0.35); text-align: center; }
+    .login-gate-logo { width: 56px; height: 56px; border-radius: 14px; background: var(--navy); color: #ffffff; font-size: 28px; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 10px; }
   </style>
 </head>
 <body class="app-locked">
+  <video id="appBgVideo" autoplay loop muted playsinline hidden></video>
 
-  <script id="app-data" type="application/json">{"2026-12": {"T": 125000.0, "W": 29, "C": 3.2, "m": [["GA 37 FF ( Atlas) NO 2", 29.6, 37.0, "2"], ["GA 37 FF ( Atlas) NO 3", 29.6, 37.0, "3"], ["LG air plus GMS 37 NO 4", 29.6, 37.0, "4"], ["LG air plus GMS 37 NO 5", 29.6, 37.0, "5"], ["Air Comp PS2", 60.0, 75.0, "11"], ["Return System", 24.0, 30.0, "AC3"], ["CDP", 24.0, 30.0, "5"], ["CHP", 14.8, 18.5, "5"], ["CT -1", 6.0, 7.5, "1.3"], ["CT -2", 6.0, 7.5, "2.2"], ["CT-3", 6.0, 7.5, "1.3"], ["Chiller", 259.2, 37.5, "1"], ["Rpf card 3", 37.5, 21.0, "3"], ["เครื่องที่ 14 (NO.2)", 0.0, 21.0, "2"], ["เครื่องที่ 15 (NO.3)", 0.0, 21.0, "3"], ["เครื่องที่ 16", 0.0, 7.5, ""], ["เครื่องที่ 17", 0.0, 324.0, ""]], "d": {"1": {"GA 37 FF ( Atlas) NO 2": [24.0, 710.4], "GA 37 FF ( Atlas) NO 3": [24.0, 710.4]}, "25": {"GA 37 FF ( Atlas) NO 2": [24.0, 710.4], "GA 37 FF ( Atlas) NO 3": [24.0, 710.4], "Air Comp PS2": [24.0, 1440.0], "Return System": [24.0, 576.0], "CDP": [24.0, 576.0], "CT -1": [24.0, 144.0], "CT -2": [24.0, 144.0]}}}}</script>
+  <script id="app-data" type="application/json">{"2026-12": {"T": 125000.0, "W": 29, "C": 3.2, "m": [["GA 37 FF ( Atlas) NO 2", 29.6, 37.0, "2"], ["GA 37 FF ( Atlas) NO 3", 29.6, 37.0, "3"], ["LG air plus GMS 37 NO 4", 29.6, 37.0, "4"], ["LG air plus GMS 37 NO 5", 29.6, 37.0, "5"], ["Air Comp PS2", 60.0, 75.0, "11"], ["Return System", 24.0, 30.0, "AC3"], ["CDP", 24.0, 30.0, "5"], ["CHP", 14.8, 18.5, "5"], ["CT -1", 6.0, 7.5, "1.3"], ["CT -2", 6.0, 7.5, "2.2"], ["CT-3", 6.0, 7.5, "1.3"], ["Chiller", 259.2, 37.5, "1"], ["Rpf card 3", 37.5, 21.0, "3"], ["เครื่องที่ 14 (NO.2)", 0.0, 21.0, "2"], ["เครื่องที่ 15 (NO.3)", 0.0, 21.0, "3"], ["เครื่องที่ 16", 0.0, 7.5, ""], ["เครื่องที่ 17", 0.0, 324.0, ""]], "d": {"1": {"GA 37 FF ( Atlas) NO 2": [24.0, 710.4], "GA 37 FF ( Atlas) NO 3": [24.0, 710.4], "Air Comp PS2": [24.0, 1440.0], "Return System": [24.0, 576.0], "CDP": [24.0, 576.0], "CHP": [24.0, 355.2], "CT -1": [24.0, 144.0], "CT -2": [24.0, 144.0], "CT-3": [24.0, 144.0]}, "25": {"GA 37 FF ( Atlas) NO 2": [24.0, 710.4], "GA 37 FF ( Atlas) NO 3": [24.0, 710.4], "Air Comp PS2": [24.0, 1440.0], "Return System": [24.0, 576.0], "CDP": [24.0, 576.0], "CT -1": [24.0, 144.0], "CT -2": [24.0, 144.0]}}}}</script>
 
   <header class="topbar" id="appTopbar">
     <div class="topbar-inner">
@@ -270,87 +710,276 @@
         <div class="brand-text">
           <h1>
             <span>Energy Saving Checklist</span>
-            <button type="button" class="btn-gear-inline" id="settingBtn">⚙️</button>
+            <button type="button" class="btn-gear-inline" id="settingBtn" title="ตั้งค่า / Admin" aria-label="ตั้งค่า / Admin">⚙️</button>
             <span class="admin-pill-top">Admin Mode</span>
           </h1>
           <div class="brand-sub">บันทึกเวลาหยุดเดินเครื่องจักรเพื่อลดการใช้พลังงาน • แผนก Utility • <span id="headerVerLabel">V 1.1.0</span></div>
         </div>
       </div>
+
       <div class="header-controls">
-        <div class="header-tabs">
-          <button type="button" class="header-tab-btn active" id="tabChecklistBtn">📝 Record</button>
-          <button type="button" class="header-tab-btn" id="tabDashboardBtn">📊 Dashboard</button>
+        <div class="header-tabs" role="tablist" aria-label="สลับหน้า">
+          <button type="button" class="header-tab-btn active" id="tabChecklistBtn" role="tab" aria-selected="true">📝 Record</button>
+          <button type="button" class="header-tab-btn" id="tabDashboardBtn" role="tab" aria-selected="false">📊 Dashboard</button>
         </div>
+
         <div class="date-box">
+          <label for="datePicker">📅 Date:</label>
           <input type="date" id="datePicker" class="date-input">
           <button type="button" class="btn-today" id="todayBtn">วันนี้</button>
         </div>
-        <button type="button" class="btn-topbar" id="syncNowBtn">🔄 Refresh</button>
+
+        <button type="button" class="btn-topbar" id="syncNowBtn" title="รีเฟรชข้อมูลและพื้นหลัง">🔄 Refresh</button>
+        <button type="button" class="btn-topbar adm" id="csvTopBtn" title="ดาวน์โหลด CSV">📥 ดาวน์โหลด CSV</button>
       </div>
     </div>
   </header>
 
+  <div class="version-banner" id="versionBanner">
+    <span id="versionBannerText"></span>
+    <a id="versionBannerLink" class="version-banner-btn" href="#" target="_blank" rel="noopener" hidden>เปิดเวอร์ชั่นใหม่</a>
+  </div>
+
   <main class="container">
-    <section id="viewChecklist">
-      <div class="mini-summary-strip" id="miniStats"></div>
-      <div class="card">
+    <!-- หน้า 1: Record -->
+    <section id="viewChecklist" class="checklist-page-wrap">
+      <div class="mini-summary-strip" id="checklistMiniStats"></div>
+
+      <article class="card" id="checklistCard">
         <div class="card-header">
-          <h2 style="margin:0; font-size:16px;">รายการเครื่องจักรลดการใช้พลังงาน</h2>
-          <span id="checklistCountPill" style="font-size:12px; font-weight:700; color:var(--teal-dark);">17 เครื่อง</span>
+          <div class="card-title-wrap">
+            <h2>
+              <span id="recordTitleText">รายการเครื่องจักรลดการใช้พลังงาน</span>
+              <button type="button" class="btn btn-accent adm" id="editRecordHeaderBtn" style="padding:3px 9px; font-size:11.5px;">✏️ แก้ไขหัวข้อ</button>
+            </h2>
+            <p id="checklistSub">บันทึกเวลาหยุดเดินเครื่องเพื่อคำนวณ kWh และค่าไฟที่ประหยัดได้</p>
+          </div>
+          <span class="status-pill teal" id="checklistCountPill">หยุดเครื่อง 0 / 17 เครื่อง</span>
         </div>
-        <div class="checklist-toolbar">
-          <input type="text" id="searchMachine" class="search-input" placeholder="🔍 ค้นหาเครื่องจักร...">
+
+        <div class="record-header-editor adm" id="recordHeaderEditor">
+          <div class="editor-field" style="flex:1; min-width:200px;">
+            <label for="recordTitleInput">หัวข้อหน้า Record</label>
+            <input type="text" id="recordTitleInput">
+          </div>
+          <div class="editor-field" style="flex:1.4; min-width:240px;">
+            <label for="recordSubInput">คำอธิบายหน้า Record</label>
+            <input type="text" id="recordSubInput">
+          </div>
           <div style="display:flex; gap:6px;">
-            <button type="button" class="btn btn-accent adm" id="addMachineBtn">➕ เพิ่มเครื่องจักร</button>
+            <button type="button" class="btn" id="cancelRecordHeaderBtn">ยกเลิก</button>
+            <button type="button" class="btn btn-navy" id="saveRecordHeaderBtn">บันทึกหัวข้อ</button>
           </div>
         </div>
+
+        <div class="checklist-toolbar">
+          <div class="toolbar-left">
+            <input type="text" id="searchMachine" class="search-input" placeholder="🔍 ค้นหาชื่อหรือเบอร์เครื่อง...">
+            <div class="inspector-combo" id="inspectorWrap">
+              <input type="text" id="inspectorName" class="inspector-input" placeholder="🔍 เลือก/ค้นหาผู้บันทึก..." autocomplete="off">
+              <button type="button" class="inspector-arrow" id="inspectorToggle" aria-label="แสดงรายชื่อผู้บันทึก">▾</button>
+              <div class="inspector-dropdown" id="inspectorDropdown"></div>
+            </div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-accent adm" id="addMachineBtn">➕ เพิ่มเครื่องจักร</button>
+            <button type="button" class="btn btn-danger adm" id="clearDayBtn">🗑️ ล้างผลวันนี้</button>
+          </div>
+        </div>
+
         <div class="checklist-list" id="machineChecklist"></div>
-      </div>
+      </article>
     </section>
 
-    <section id="viewDashboard" class="hid">
-      <div class="card">
-        <div class="card-header"><h2 style="margin:0;">Dashboard Analytics</h2></div>
-        <div style="padding:20px; text-align:center;" id="dashboardContent">หน้าสรุปสถิติพลังงานสะสมรายเดือน</div>
+    <!-- หน้า 2: Dashboard -->
+    <section id="viewDashboard" class="analytics-col hid">
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <div class="dashboard-charts-grid">
+        <article class="card">
+          <div class="card-header">
+            <div class="card-title-wrap">
+              <h2>สรุปการลดพลังงานรายวัน (Daily Saving)</h2>
+              <p id="dailyChartSub"></p>
+            </div>
+            <span class="tb" id="tDaily">
+              <button data-v="k" class="on">kWh</button>
+              <button data-v="b">Baht (฿)</button>
+              <button data-v="h">ชั่วโมง</button>
+            </span>
+          </div>
+          <div class="chart-body">
+            <div class="lgd">
+              <span><i style="background:var(--teal)"></i>ถึงเป้า (≥ Target/Day)</span>
+              <span><i style="background:var(--warn)"></i>ต่ำกว่าเป้า</span>
+              <span style="color:var(--fail); font-weight:600;">- - - Target/Day</span>
+            </div>
+            <svg id="dailyChart" class="chart-svg" viewBox="0 0 680 290" role="img"></svg>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div class="card-title-wrap">
+              <h2>เปรียบเทียบ Target vs Actual รายเดือน</h2>
+              <p id="trendChartSub"></p>
+            </div>
+          </div>
+          <div class="chart-body">
+            <div class="lgd">
+              <span><i style="background:var(--accent)"></i>Actual/Month</span>
+              <span style="color:var(--fail); font-weight:600;">- - - Target/Month</span>
+            </div>
+            <svg id="trendChart" class="chart-svg" viewBox="0 0 680 260" role="img"></svg>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div class="card-title-wrap">
+              <h2>อันดับเครื่องจักรที่ลดพลังงาน</h2>
+              <p>คำนวณสะสมจากเวลาหยุดเดินเครื่อง</p>
+            </div>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <select id="mcLimit" style="padding:4px 8px; border-radius:6px; font-size:11.5px; border:1px solid var(--border-strong); background:#fff;">
+                <option value="5" selected>Top 5</option>
+                <option value="10">Top 10</option>
+                <option value="all">ทั้งหมด</option>
+              </select>
+              <span class="tb" id="tOverview">
+                <button data-v="k" class="on">kWh</button>
+                <button data-v="h">ชม.</button>
+                <button data-v="b">฿</button>
+              </span>
+            </div>
+          </div>
+          <div class="chart-body" id="machineRanking"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div class="card-title-wrap">
+              <h2>ตารางสรุปข้อมูล</h2>
+              <p id="tableSub"></p>
+            </div>
+            <span class="tb" id="tTableMode">
+              <button data-v="daily" class="on">รายวัน</button>
+              <button data-v="ytd">แยกตามเครื่อง (YTD)</button>
+            </span>
+          </div>
+          <div class="table-wrap">
+            <table id="summaryTable"></table>
+          </div>
+        </article>
       </div>
     </section>
   </main>
 
-  <div class="login-gate-overlay" id="appLoginOverlay">
-    <form class="login-gate-card" id="loginGateForm">
-      <div style="font-size:28px; margin-bottom:6px;">⚡</div>
-      <h2 style="margin:0 0 6px;">Energy Saving Checklist</h2>
-      <p style="font-size:12.5px; color:var(--muted); margin-bottom:14px;">กรุณากรอก User / Password เพื่อเข้าใช้งาน</p>
-      <input type="text" id="loginUserInput" class="input-field" placeholder="Name (ut)..." required>
-      <input type="password" id="loginPassInput" class="input-field" placeholder="Password (nytp2026)..." required>
-      <button type="submit" class="btn btn-navy" style="width:100%; padding:10px;">เข้าสู่ระบบ</button>
-    </form>
-  </div>
-
-  <div class="modal-overlay" id="settingModal">
+  <!-- Setting Modal -->
+  <div class="modal-overlay" id="settingModal" role="dialog" aria-modal="true">
     <div class="modal-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h3 style="margin:0;">⚙️ ตั้งค่าระบบ & สิทธิ์แอดมิน</h3>
-        <button type="button" class="btn" id="closeSettingBtn">×</button>
+      <div class="modal-header">
+        <h3>⚙️ ตั้งค่าระบบ &amp; สิทธิ์แอดมิน</h3>
+        <button type="button" class="modal-close" id="closeSettingBtn">×</button>
       </div>
+
       <div class="setting-section">
-        <h4 style="margin:0 0 6px;">🔐 ปลดล็อกโหมด Admin (รหัส ci2026)</h4>
-        <div id="adminLockBox" style="display:flex; gap:6px;">
-          <input type="password" id="adminPasswordInput" class="input-field" placeholder="ใส่รหัส Admin..." style="margin:0;">
-          <button type="button" class="btn btn-navy" id="adminLoginBtn">ยืนยัน</button>
+        <h4>
+          <span>🔐 สิทธิ์ผู้ดูแลระบบ (Admin)</span>
+          <span class="admin-badge locked" id="adminStatusBadge">ยังไม่ปลดล็อก</span>
+        </h4>
+        <p>ปลดล็อกเพื่อแก้ไขข้อมูลเครื่องจักร, Target, Flow URLs, พื้นหลัง และสร้างไฟล์แจกจ่าย</p>
+        <div id="adminLockBox">
+          <div class="input-row">
+            <input type="password" id="adminPasswordInput" class="input-field" placeholder="ใส่รหัส Admin (ci2026)...">
+            <button type="button" class="btn btn-navy" id="adminLoginBtn">ยืนยัน</button>
+          </div>
+          <div class="inline-err" id="adminErr">รหัสผ่าน Admin ไม่ถูกต้อง</div>
         </div>
-        <div id="adminUnlockBox" style="display:none; justify-content:space-between; align-items:center; margin-top:6px;">
-          <span style="color:var(--pass-dark); font-weight:700; font-size:12.5px;">✓ อยู่ในโหมด Admin แล้ว</span>
+        <div id="adminUnlockBox" style="display:none; justify-content:space-between; align-items:center;">
+          <span style="font-size:13px; color:var(--pass-dark); font-weight:700;">✓ อยู่ในโหมด Admin แล้ว</span>
           <button type="button" class="btn" id="adminLogoutBtn">ออกจากโหมด Admin</button>
         </div>
       </div>
+
       <div class="setting-section adm">
-        <h4 style="margin:0 0 6px;">💾 สร้างไฟล์อัปเดตเวอร์ชั่นสำหรับแจกจ่าย (.html)</h4>
-        <p style="font-size:11.5px; color:var(--muted); margin:0 0 8px;">ส่งออกไฟล์ที่มีการตั้งค่าและรูปพื้นหลังฝังในตัว เพื่อนำไปอัปเดตบน GitHub Pages</p>
-        <button type="button" class="btn btn-navy" id="exportHtmlBtn">💾 สร้างไฟล์อัปเดตเวอร์ชั่น (.html)</button>
+        <h4>⚡ Power Automate Flow URLs (SharePoint)</h4>
+        <p>เชื่อมต่อ Flow บันทึก ดึงข้อมูล และลบข้อมูล (ค่าเริ่มต้นถูกฝังไว้แล้ว)</p>
+        <label style="display:block; font-size:11px; font-weight:700; color:var(--muted); margin-bottom:2px;">Flow 1: Save / Upsert URL</label>
+        <input type="url" id="saveFlowUrl" class="input-field">
+        <label style="display:block; font-size:11px; font-weight:700; color:var(--muted); margin-bottom:2px;">Flow 2: Read / Sync URL</label>
+        <input type="url" id="readFlowUrl" class="input-field">
+        <label style="display:block; font-size:11px; font-weight:700; color:var(--muted); margin-bottom:2px;">Flow 3: Delete by Date URL</label>
+        <input type="url" id="deleteFlowUrl" class="input-field">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-navy" id="saveFlowUrlsBtn">บันทึก Flow URLs</button>
+          <button type="button" class="btn" id="resetFlowUrlsBtn">คืนค่า Flow เริ่มต้น</button>
+        </div>
+      </div>
+
+      <div class="setting-section adm">
+        <h4>📊 พารามิเตอร์ &amp; สูตรคำนวณกำลังไฟประจำเดือน</h4>
+        <div class="param-grid">
+          <div class="editor-field">
+            <label for="paramT">Target (kWh/เดือน)</label>
+            <input type="number" id="paramT" min="0">
+          </div>
+          <div class="editor-field">
+            <label for="paramW">วันทำงาน/เดือน</label>
+            <input type="number" id="paramW" min="1">
+          </div>
+          <div class="editor-field">
+            <label for="paramC">ค่าไฟ (฿/Unit)</label>
+            <input type="number" id="paramC" step="0.1" min="0">
+          </div>
+        </div>
+      </div>
+
+      <div class="setting-section adm">
+        <h4>👥 จัดการรายชื่อผู้บันทึก</h4>
+        <div class="admin-insp-list" id="adminInspectorList"></div>
+        <div class="input-row">
+          <input type="text" id="newInspectorInput" class="input-field" placeholder="พิมพ์ชื่อผู้บันทึกใหม่...">
+          <button type="button" class="btn btn-navy" id="addInspectorBtn">➕ เพิ่มชื่อ</button>
+        </div>
+      </div>
+
+      <div class="setting-section adm">
+        <h4>🎨 พื้นหลังแอป &amp; 🖼️ ไอคอนแอป</h4>
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+          <label for="bgPick" style="font-size:12.5px; font-weight:600;">สีพื้นหลัง:</label>
+          <input type="color" id="bgPick" value="#f1f5f9" style="width:42px; height:32px; border:1px solid var(--border-strong); border-radius:6px; cursor:pointer;">
+          <button type="button" class="btn" id="bgResetBtn">คืนค่าสีเดิม</button>
+          <button type="button" class="btn btn-accent" id="refreshBgBtn">🔄 รีเฟรชพื้นหลัง</button>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+          <input type="file" id="appBgMediaFile" accept="image/*,video/mp4,video/webm" style="font-size:12.5px; flex:1;">
+          <button type="button" class="btn btn-danger" id="clearAppBgMediaBtn">ล้างรูป/วิดีโอ</button>
+        </div>
+      </div>
+
+      <div class="setting-section adm">
+        <h4>💾 สร้างไฟล์อัปเดตเวอร์ชั่นสำหรับแจกจ่าย (.html)</h4>
+        <p>ส่งออกไฟล์ที่มีการตั้งค่าฝังในตัว เพื่อนำไป Commit ทับบน GitHub Pages</p>
+        <button type="button" class="btn btn-teal" id="exportVerFileBtn" style="width:100%; justify-content:center; padding:10px;">💾 สร้างไฟล์อัปเดตเวอร์ชั่น (.html)</button>
       </div>
     </div>
   </div>
+
+  <!-- Login Gate -->
+  <div class="login-gate-overlay" id="appLoginOverlay">
+    <form class="login-gate-card" id="loginGateForm" autocomplete="off">
+      <div class="login-gate-logo">⚡</div>
+      <h2 style="margin:0 0 4px; font-size:19px;">Energy Saving Checklist</h2>
+      <p style="margin:0 0 16px; font-size:12.5px; color:var(--muted);">กรุณากรอกชื่อผู้ใช้และรหัสผ่านเพื่อเข้าใช้งาน</p>
+      <input type="text" id="loginUserInput" class="input-field" placeholder="Name (ut)..." required>
+      <input type="password" id="loginPassInput" class="input-field" placeholder="Password (nytp2026)..." required>
+      <div class="inline-err" id="loginGateErr" style="margin-bottom:10px;">Name หรือ Password ไม่ถูกต้อง</div>
+      <button type="submit" class="btn btn-navy" style="width:100%; height:40px;">เข้าสู่ระบบ</button>
+    </form>
+  </div>
+
+  <div id="toast"></div>
 
   <script>
     (function() {
@@ -358,19 +987,33 @@
       const APP_PASS = 'nytp2026';
       const ADMIN_PASS = 'ci2026';
 
-      // Embedded Power Automate Flow URLs
+      // Power Automate Flow URLs (Hardcoded Defaults)
       const DEFAULT_SAVE_URL = 'https://default5eee0a798e044820afe9907a209c04.eb.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/13/workflows/d79ef0d4a4a24e36bf6e2109e80f57b2/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=YEi8tb6goeZjFaVOTYv8JliCZG6B59sxCxgZKTefcRo';
       const DEFAULT_READ_URL = 'https://default5eee0a798e044820afe9907a209c04.eb.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/20/workflows/abb13e733a34415db63ddad76cedfadf/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=_kjQr-hirsarBcJ8ofjvEo4Mr_CiRJ1xAH-wRxoMfJ4';
       const DEFAULT_DELETE_URL = 'https://default5eee0a798e044820afe9907a209c04.eb.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/20/workflows/ae9142dcf43849a4ad04687c22cabafd/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=72rBy7mLIR3zbeX3idXTemPuJznBZFbISDfA3xeLgMw';
 
-      let DATA = JSON.parse(document.getElementById('app-data').textContent);
-      let selectedDate = '2026-12-25';
-      let searchQuery = '';
+      const MN = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+      const MS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
 
       const $ = id => document.getElementById(id);
       const fmt = (n, d = 1) => (+n || 0).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+      const pad2 = n => String(n).padStart(2, '0');
 
-      // Unlock Login
+      let DATA = JSON.parse(document.getElementById('app-data').textContent);
+      let selectedDate = '2026-12-25';
+      let searchQuery = '';
+      let dm = 'k', om = 'k', tableMode = 'daily';
+
+      function toast(t) {
+        const el = $('toast');
+        if (!el) return;
+        el.textContent = t;
+        el.style.display = 'block';
+        clearTimeout(el._t);
+        el._t = setTimeout(() => { el.style.display = 'none'; }, 3500);
+      }
+
+      // Login
       if (sessionStorage.getItem('es_auth') === '1') document.body.classList.remove('app-locked');
       $('loginGateForm').onsubmit = (e) => {
         e.preventDefault();
@@ -378,29 +1021,59 @@
           document.body.classList.remove('app-locked');
           sessionStorage.setItem('es_auth', '1');
         } else {
-          alert('Name หรือ Password ไม่ถูกต้อง');
+          $('loginGateErr').classList.add('show');
         }
       };
 
-      // Admin Controls
-      $('settingBtn').onclick = () => $('settingModal').classList.add('open');
+      // Navigation
+      $('tabChecklistBtn').onclick = () => {
+        $('viewChecklist').classList.remove('hid');
+        $('viewDashboard').classList.add('hid');
+        $('tabChecklistBtn').classList.add('active');
+        $('tabDashboardBtn').classList.remove('active');
+      };
+      $('tabDashboardBtn').onclick = () => {
+        $('viewDashboard').classList.remove('hid');
+        $('viewChecklist').classList.add('hid');
+        $('tabDashboardBtn').classList.add('active');
+        $('tabChecklistBtn').classList.remove('active');
+        renderAnalytics();
+      };
+
+      // Admin
+      $('settingBtn').onclick = () => {
+        const mObj = DATA['2026-12'];
+        $('paramT').value = mObj.T;
+        $('paramW').value = mObj.W;
+        $('paramC').value = mObj.C;
+        $('saveFlowUrl').value = DEFAULT_SAVE_URL;
+        $('readFlowUrl').value = DEFAULT_READ_URL;
+        $('deleteFlowUrl').value = DEFAULT_DELETE_URL;
+        $('settingModal').classList.add('open');
+      };
       $('closeSettingBtn').onclick = () => $('settingModal').classList.remove('open');
+
       $('adminLoginBtn').onclick = () => {
         if ($('adminPasswordInput').value.trim() === ADMIN_PASS) {
           document.body.classList.add('admin');
           $('adminLockBox').style.display = 'none';
           $('adminUnlockBox').style.display = 'flex';
+          $('adminStatusBadge').textContent = 'ปลดล็อก Admin แล้ว';
+          $('adminStatusBadge').classList.remove('locked');
+          toast('เข้าสู่โหมด Admin เรียบร้อยแล้ว');
         } else {
-          alert('รหัสผ่าน Admin ไม่ถูกต้อง');
+          $('adminErr').classList.add('show');
         }
       };
       $('adminLogoutBtn').onclick = () => {
         document.body.classList.remove('admin');
-        $('adminLockBox').style.display = 'flex';
+        $('adminLockBox').style.display = 'block';
         $('adminUnlockBox').style.display = 'none';
+        $('adminStatusBadge').textContent = 'ยังไม่ปลดล็อก';
+        $('adminStatusBadge').classList.add('locked');
       };
 
-      // Render Checklist
+      // Render Record
       function renderChecklist() {
         const ym = selectedDate.slice(0, 7);
         const dn = String(parseInt(selectedDate.slice(8, 10), 10));
@@ -418,18 +1091,18 @@
           }
         });
 
-        $('miniStats').innerHTML = `
+        $('checklistMiniStats').innerHTML = `
           <div class="mini-stat">
-            <div class="mini-stat-label">เครื่องที่หยุดเดินเครื่อง</div>
-            <div class="mini-stat-val">${activeCount} / ${mObj.m.length} เครื่อง</div>
+            <div class="mini-stat-label">เครื่องจักรที่หยุดเดินเครื่อง</div>
+            <div class="mini-stat-val">${activeCount} <small>/ ${mObj.m.length} เครื่อง</small></div>
           </div>
           <div class="mini-stat blue">
             <div class="mini-stat-label">รวมชั่วโมงหยุดวันนี้</div>
-            <div class="mini-stat-val">${fmt(totalHrs, 1)} ชม.</div>
+            <div class="mini-stat-val">${fmt(totalHrs, 1)} <small>ชม.</small></div>
           </div>
           <div class="mini-stat orange">
             <div class="mini-stat-label">พลังงานที่ลดได้วันนี้</div>
-            <div class="mini-stat-val">${fmt(totalKwh, 1)} kWh (฿${fmt(totalKwh * cost, 0)})</div>
+            <div class="mini-stat-val">${fmt(totalKwh, 1)} <small>kWh (฿${fmt(totalKwh * cost, 0)})</small></div>
           </div>
         `;
         $('checklistCountPill').textContent = `หยุดเครื่อง ${activeCount} / ${mObj.m.length} เครื่อง`;
@@ -448,53 +1121,104 @@
           const card = document.createElement('div');
           card.className = `machine-item ${isStopped ? 'is-stopped' : ''}`;
           card.innerHTML = `
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-              <div style="display:flex; align-items:center; gap:8px;">
-                <div class="mc-badge">${idx + 1}</div>
-                <div>
-                  <div style="font-weight:700; font-size:14px;">${mc[0]}</div>
-                  <div style="font-size:11.5px; color:var(--muted);">พิกัด: ${mc[2]} kW • ใช้คำนวณ: ${mc[1]} kW</div>
+            <div class="machine-top">
+              <div class="mc-badge">${idx + 1}</div>
+              <div class="mc-info">
+                <div class="mc-header">
+                  <h3 class="mc-title">${mc[0]}</h3>
+                  ${isStopped ? `<span class="mc-saving-tag">⚡ ${fmt(kwh, 1)} kWh</span>` : ''}
+                </div>
+                <div class="mc-meta-row">
+                  <span>พิกัดเต็ม: ${mc[2]} kW</span>
+                  <span>•</span>
+                  <span>คำนวณ (${mc[1]} kW)</span>
                 </div>
               </div>
-              ${isStopped ? `<span class="mc-saving-tag">⚡ ${fmt(kwh, 1)} kWh</span>` : ''}
             </div>
             <div class="stop-controls">
               <button type="button" class="stop-toggle-btn ${isStopped ? 'saved' : ''}">${isStopped ? 'บันทึกแล้ว' : 'บันทึก'}</button>
-              <div class="time-field"><label>ชั่วโมง</label><input type="number" value="${hrs > 0 ? Math.floor(hrs) : ''}" placeholder="0"></div>
-              <div class="time-field"><label>นาที</label><input type="number" value="${hrs > 0 ? Math.round((hrs % 1) * 60) : ''}" placeholder="0"></div>
+              <div class="time-field"><label>ชั่วโมง</label><input type="number" class="inp-hr" value="${hrs > 0 ? Math.floor(hrs) : ''}" placeholder="0"></div>
+              <div class="time-field"><label>นาที</label><input type="number" class="inp-min" value="${hrs > 0 ? Math.round((hrs % 1) * 60) : ''}" placeholder="0"></div>
             </div>
           `;
           listEl.appendChild(card);
         });
       }
 
-      // Date Picker & Tabs
+      // Render Dashboard Analytics
+      function renderAnalytics() {
+        const ym = selectedDate.slice(0, 7);
+        const mObj = DATA[ym] || { m: [], d: {}, T: 125000, W: 29, C: 3.2 };
+        const T = +mObj.T || 125000, W = +mObj.W || 29, C = +mObj.C || 3.2, td = T / W;
+
+        let totalMonthKwh = 0, totalMonthHrs = 0;
+        const MC = {};
+        mObj.m.forEach(mc => { MC[mc[0]] = { k: 0, h: 0, kw: mc[1] }; });
+
+        Object.values(mObj.d).forEach(dayObj => {
+          Object.entries(dayObj).forEach(([name, val]) => {
+            if (MC[name]) {
+              MC[name].h += +val[0] || 0;
+              MC[name].k += +val[1] || 0;
+              totalMonthHrs += +val[0] || 0;
+              totalMonthKwh += +val[1] || 0;
+            }
+          });
+        });
+
+        $('kpiGrid').innerHTML = `
+          <div class="kpi-card">
+            <div class="kpi-label">Target / Day (${W} วันทำงาน)</div>
+            <div class="kpi-val">${fmt(td, 1)} <small>kWh</small></div>
+            <div class="kpi-sub">เป้าหมายลดการใช้ไฟต่อวัน</div>
+          </div>
+          <div class="kpi-card blue">
+            <div class="kpi-label">สะสมเดือนธันวาคม</div>
+            <div class="kpi-val">${fmt(totalMonthKwh, 1)} <small>/ ${fmt(T, 0)} kWh</small></div>
+            <div class="kpi-bar"><i style="width:${Math.min((totalMonthKwh/T)*100, 100)}%"></i></div>
+            <div class="kpi-sub">ประหยัดสะสม <b>฿${fmt(totalMonthKwh * C, 0)}</b></div>
+          </div>
+          <div class="kpi-card orange">
+            <div class="kpi-label">รวมชั่วโมงหยุดสะสม</div>
+            <div class="kpi-val">${fmt(totalMonthHrs, 1)} <small>ชั่วโมง</small></div>
+            <div class="kpi-sub">คำนวณจากทุกเครื่องจักร</div>
+          </div>
+        `;
+
+        const mcArr = Object.entries(MC).map(([n, v]) => ({ n, k: v.k, h: v.h, b: v.k * C })).sort((a,b) => b.k - a.k);
+        const mx = Math.max(...mcArr.map(a => a.k), 1);
+        $('machineRanking').innerHTML = mcArr.slice(0, 5).map(a => `
+          <div class="ov">
+            <div class="n">${a.n}</div>
+            <div class="r"><i style="width:${(a.k/mx)*100}%"></i></div>
+            <div class="v"><b>${fmt(a.k, 1)} kWh</b> · ฿${fmt(a.b, 0)}</div>
+          </div>
+        `).join('');
+      }
+
+      // Date Controls
       $('datePicker').value = selectedDate;
       $('datePicker').onchange = (e) => { selectedDate = e.target.value; renderChecklist(); };
       $('todayBtn').onclick = () => { selectedDate = new Date().toISOString().slice(0, 10); $('datePicker').value = selectedDate; renderChecklist(); };
       $('searchMachine').oninput = (e) => { searchQuery = e.target.value; renderChecklist(); };
 
-      $('tabChecklistBtn').onclick = () => {
-        $('viewChecklist').classList.remove('hid');
-        $('viewDashboard').classList.add('hid');
-        $('tabChecklistBtn').classList.add('active');
-        $('tabDashboardBtn').classList.remove('active');
-      };
-      $('tabDashboardBtn').onclick = () => {
-        $('viewDashboard').classList.remove('hid');
-        $('viewChecklist').classList.add('hid');
-        $('tabDashboardBtn').classList.add('active');
-        $('tabChecklistBtn').classList.remove('active');
-      };
-
-      // Export HTML for updates
-      $('exportHtmlBtn').onclick = () => {
+      // Export Single HTML
+      $('exportVerFileBtn').onclick = () => {
         const cloned = document.documentElement.cloneNode(true);
         const blob = new Blob(['<!doctype html>\n' + cloned.outerHTML], { type: 'text/html;charset=utf-8;' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
         a.download = 'index.html';
+        document.body.appendChild(a);
         a.click();
+        a.remove();
+        toast('สร้างไฟล์ index.html เรียบร้อยแล้ว ✓');
+      };
+
+      // Refresh Button
+      $('syncNowBtn').onclick = () => {
+        toast('รีเฟรชข้อมูลเรียบร้อยแล้ว ✓');
+        renderChecklist();
       };
 
       renderChecklist();
